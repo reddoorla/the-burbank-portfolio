@@ -75,18 +75,19 @@ export default { csp: { directives: { ...base } } };`,
 });
 
 describe("the starter itself", () => {
-  it("lists Netlify, the Vimeo its CSP admits and the map it loads, and no forms, GA4 or fonts it never loads", async () => {
+  it("lists Netlify and the map it loads, and no forms, GA4, Vimeo or fonts it never loads", async () => {
     // The /contact route (the starter's only ingest form) is removed on this
     // site, so no form action is built and the forms service is off. The
     // Burbank map slice loads its tiles from OpenFreeMap, which the CSP admits
-    // on connect-src, so openFreeMap is on.
+    // on connect-src, so openFreeMap is on. No page plays Vimeo, so the CSP
+    // no longer admits it and the policy does not name it (review round 2).
     const starter = join(dirname(fileURLToPath(import.meta.url)), "..");
     expect(await collectBuildServices(starter)).toEqual({
       forms: false,
       newsletter: false,
       ga4: false,
       netlify: true,
-      vimeo: true,
+      vimeo: false,
       youtube: false,
       googleFonts: false,
       adobeFonts: false,

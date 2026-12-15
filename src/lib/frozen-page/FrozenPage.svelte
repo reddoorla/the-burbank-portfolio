@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onDestroy, onMount } from "svelte";
+
+  import { afterNavigate } from "$app/navigation";
 
   import { enhanceFrozenHtml, FROZEN_ENHANCE_CSS } from "$lib/frozen-page/enhance";
   import { hydrateCarousels } from "$lib/frozen-page/carousel";
@@ -49,7 +51,9 @@
   // 1. Scroll-reveal: the freeze force-bakes every `.block-effects` element
   //    visible (right for no-JS/SEO/reduced-motion). With JS + motion allowed,
   //    re-arm a fade-up for elements still below the fold — never above-fold
-  //    ones, so nothing already visible ever flashes.
+  //    ones, so nothing already visible ever flashes. It runs in afterNavigate
+  //    (below), not onMount, so it can tell a Back/Forward from a visit
+  //    (review round 2).
   // 2. Map and slider: see the calls below.
   onMount(() => {
     const cleanups: (() => void)[] = [];
@@ -87,36 +91,6 @@
       cleanups.push(() => document.removeEventListener("click", closeMenu));
     }
 
-    const reduced =
-      typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced && typeof IntersectionObserver !== "undefined") {
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const el = entry.target as HTMLElement;
-            io.unobserve(el);
-            requestAnimationFrame(() => {
-              el.classList.add("rd-fx-run");
-              el.classList.remove("rd-fx-wait");
-            });
-          }
-        },
-        { rootMargin: "0px 0px -8% 0px" },
-      );
-      // Only elements FULLY below the viewport animate — anything partially
-      // visible at load stays put (hiding it would blink: wait-class, then an
-      // immediate IO reveal).
-      const foldLine = window.innerHeight;
-      for (const el of document.querySelectorAll<HTMLElement>(".block-effects")) {
-        if (el.getBoundingClientRect().top > foldLine) {
-          el.classList.add("rd-fx-wait");
-          io.observe(el);
-        }
-      }
-      cleanups.push(() => io.disconnect());
-    }
-
     // The Burbank map, drawn with MapLibre into the freeze's map mount, and
     // its legend chips (frozen-map.ts).
     cleanups.push(hydrateFrozenMap());
@@ -130,6 +104,47 @@
       for (const fn of cleanups) fn();
     };
   });
+
+  // Scroll-reveal, armed once per mount, after the navigation that mounted the
+  // page. On Back/Forward (`popstate`) nothing is armed: the visitor has seen
+  // the page, and the fold cannot be read here, because SvelteKit restores the
+  // scroll after this callback when the visit was short (scrollY read 0, then
+  // 3000; review round 2's fold). Arming at scrollY 0 faded in the blocks in
+  // view and left the blocks above it hidden until scrolled back to.
+  let revealArmed = false;
+  let io: IntersectionObserver | undefined;
+  afterNavigate((navigation) => {
+    if (revealArmed) return;
+    revealArmed = true;
+    if (navigation.type === "popstate") return;
+    const reduced =
+      typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") return;
+    io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          io?.unobserve(el);
+          requestAnimationFrame(() => {
+            el.classList.add("rd-fx-run");
+            el.classList.remove("rd-fx-wait");
+          });
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    // Only elements FULLY below the viewport animate — anything partially
+    // visible at load stays put (hiding it would blink: wait-class, then an
+    // immediate IO reveal).
+    for (const el of document.querySelectorAll<HTMLElement>(".block-effects")) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add("rd-fx-wait");
+        io.observe(el);
+      }
+    }
+  });
+  onDestroy(() => io?.disconnect());
 </script>
 
 <svelte:head>

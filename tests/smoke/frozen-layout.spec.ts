@@ -114,14 +114,27 @@ test(
     }));
     expect(got.loaded).toBe(true);
     expect(got.nav.replace(/"/g, "")).toMatch(/^Montserrat/);
-    const weights = await page.evaluate(() =>
-      [...document.fonts]
-        .filter((f) => f.family.replace(/"/g, "") === "Montserrat")
-        .map((f) => f.weight),
-    );
+    const weights = await page.evaluate(() => {
+      // Whether a unicodeRange ("U+41, U+4??, U+0-7F") covers code point 0x41.
+      const coversA = (range: string) =>
+        range.split(",").some((part) => {
+          const p = part.trim().replace(/^U\+/i, "");
+          const [lo, hi] = p.includes("?")
+            ? [parseInt(p.replace(/\?/g, "0"), 16), parseInt(p.replace(/\?/g, "F"), 16)]
+            : p.includes("-")
+              ? p.split("-").map((h) => parseInt(h, 16))
+              : [parseInt(p, 16), parseInt(p, 16)];
+          return lo <= 0x41 && 0x41 <= hi;
+        });
+      return [...document.fonts]
+        .filter((f) => f.family.replace(/"/g, "") === "Montserrat" && coversA(f.unicodeRange))
+        .map((f) => f.weight);
+    });
     // Live declares one face per weight (400, 500, 600) and none at 300, so its
     // font-weight:300 rules render at 400. A single "300 600" range face would
-    // render them at 300 (LEDGER "[fix] Montserrat faces").
+    // render them at 300 (LEDGER "[fix] Montserrat faces"). Each weight must
+    // have a face covering Latin capital A; a set of weights alone let a deleted
+    // latin face through (review round 2).
     expect([...new Set(weights)].sort()).toEqual(["400", "500", "600"]);
   },
 );
@@ -157,19 +170,28 @@ test(
         });
       // Live's links are full-width rows (its runtime swaps in the `-m` classes,
       // display:block). Each link fills its li, and the li fits the viewport
-      // (measured on live at 320: each link 294px wide, x=13).
+      // (live at 320: each link fills its row, 294px).
       const rows = await page.evaluate(() =>
         [...document.querySelectorAll<HTMLAnchorElement>(".navigation0h-d a.navigation0ullia")].map(
-          (a) => ({
-            link: a.getBoundingClientRect().width,
-            row: a.parentElement!.getBoundingClientRect().width,
-            fits: a.getBoundingClientRect().width <= document.documentElement.clientWidth,
-          }),
+          (a) => {
+            const box = a.getBoundingClientRect();
+            return {
+              link: box.width,
+              row: a.parentElement!.getBoundingClientRect().width,
+              left: box.left,
+              right: box.right,
+              vw: document.documentElement.clientWidth,
+            };
+          },
         ),
       );
       for (const r of rows) {
+        // A closed menu measures 0 against a 0-wide row, so the width match
+        // alone passes; a visible link must be wider than half the viewport.
+        expect(r.link, `link visible at ${width}px`).toBeGreaterThan(r.vw / 2);
         expect(Math.abs(r.link - r.row), `link width at ${width}px`).toBeLessThanOrEqual(1);
-        expect(r.fits, `link fits the viewport at ${width}px`).toBe(true);
+        expect(r.left).toBeGreaterThanOrEqual(0);
+        expect(r.right).toBeLessThanOrEqual(r.vw);
       }
     }
   },
@@ -436,4 +458,43 @@ test("the splash logo takes live's cut at each width", { tag: "@smoke" }, async 
       3,
     );
   }
+});
+
+// Not @smoke: it depends on motion (the fade-up and its timing), so it runs in
+// `test:scaffold` and never gates a merge.
+test("Back to a scrolled page shows the blocks in view without a fade", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await open(page, "/amenities", 1280);
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.querySelectorAll(".caslider[aria-roledescription]").length),
+    )
+    .toBe(4);
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(3000);
+  await page.locator('nav a[href$="/burbank"]').first().click();
+  await page.waitForURL(/\/burbank$/);
+  await page.goBack();
+  await page.waitForURL(/\/amenities$/);
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(3000);
+  // Every block in view or above it was on screen or passed: none may have
+  // been armed to fade (`rd-fx-wait`, then `rd-fx-run`, which stays). Reading
+  // opacity alone passed once the fade had finished (round 2's fold, its
+  // mutant), so the classes are what is checked, and opacity besides.
+  const inView = () =>
+    page.evaluate(() => {
+      const els = [...document.querySelectorAll<HTMLElement>(".block-effects")].filter(
+        (el) => el.getBoundingClientRect().top < window.innerHeight,
+      );
+      const visible = els.filter((el) => el.getBoundingClientRect().bottom > 0);
+      return {
+        count: visible.length,
+        armed: els
+          .filter((el) => el.classList.contains("rd-fx-wait") || el.classList.contains("rd-fx-run"))
+          .map((el) => el.id || el.className),
+        notOpaque: visible.map((el) => getComputedStyle(el).opacity).filter((o) => o !== "1"),
+      };
+    });
+  await expect.poll(inView).toMatchObject({ armed: [], notOpaque: [] });
+  expect((await inView()).count, "blocks in view").toBeGreaterThan(0);
 });
