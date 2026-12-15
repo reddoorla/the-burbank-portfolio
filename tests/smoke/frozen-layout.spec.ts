@@ -46,6 +46,24 @@ for (const path of PAGES) {
     },
   );
 
+  test(`${path}: every inline SVG keeps its own shapes`, { tag: "@smoke" }, async ({ page }) => {
+    // An SVG's presentation attributes are author style, so a revert that
+    // reaches inside an <svg> computes every path's `d` to none: the footer
+    // logo and the icon sprite drew nothing (12-15). Live draws them all.
+    await open(page, path, 390);
+    const got = await page.evaluate(() => {
+      const paths = [...document.querySelectorAll<SVGPathElement>(".frozen-root svg path[d]")];
+      // `/central-park`'s footer has no logo.
+      const logo = document.querySelector<SVGSVGElement>("footer svg");
+      return {
+        paths: paths.length > 0,
+        lost: paths.filter((el) => getComputedStyle(el).getPropertyValue("d") === "none").length,
+        logo: logo === null || logo.getBBox().width > 0,
+      };
+    });
+    expect(got).toEqual({ paths: true, lost: 0, logo: true });
+  });
+
   test(
     `${path}: no visible text runs past its column from 680 to 1010px`,
     { tag: "@smoke" },

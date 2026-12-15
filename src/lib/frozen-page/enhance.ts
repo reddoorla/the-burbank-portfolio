@@ -180,7 +180,13 @@ export const FROZEN_ENHANCE_CSS = [
   // inside the frozen page only; the template's own CSS is unlayered and still
   // wins over it. `properties` must come first, or older Safari and Firefox
   // rank it above the utilities (the Tower's review round 2).
-  "@layer properties,theme,base,components,utilities,frozen-ua;@layer frozen-ua{.frozen-root,.frozen-root *,.frozen-root ::before,.frozen-root ::after{all:revert}}",
+  //
+  // Not inside an `<svg>`: an SVG's presentation attributes (`d`, `transform`,
+  // `fill`) count as author style, so `all:revert` throws them away, every
+  // path computes `d: none`, and the footer's logo and the icon sprite draw
+  // nothing (found 12-15 on the round-1 screenshots; the Tower carries it too).
+  // Preflight sets nothing inside an SVG that the page relies on.
+  "@layer properties,theme,base,components,utilities,frozen-ua;@layer frozen-ua{.frozen-root,.frozen-root :not(svg *),.frozen-root ::before,.frozen-root ::after{all:revert}}",
   // The headline face: live's web-font family `lstb` is FreightText Pro Medium
   // (its name table, matching/spec/capture), an Adobe Fonts face this site
   // holds no licence to self-host. Until the operator settles that
