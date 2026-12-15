@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { render, cleanup } from "@testing-library/svelte";
 import { tick } from "svelte";
 import Page from "./[uid]/+page.svelte";
+import HomePage from "./+page.svelte";
 
 afterEach(() => cleanup());
 
@@ -20,12 +21,18 @@ const frozen = () => ({
 });
 
 describe("frozen route key", () => {
-  it("remounts the frozen markup when load returns new data for the same uid", async () => {
-    const { container, rerender } = render(Page, { props: { data: frozen() } });
-    const old = container.querySelector(".frozen-root");
-    expect(old).not.toBeNull();
-    await rerender({ data: frozen() });
-    await tick();
-    expect(container.querySelector(".frozen-root")).not.toBe(old);
-  });
+  it.each([
+    ["/[uid]", Page],
+    ["/ (home)", HomePage],
+  ])(
+    "%s remounts the frozen markup when load returns new data for the same uid",
+    async (_name, Route) => {
+      const { container, rerender } = render(Route, { props: { data: frozen() } });
+      const old = container.querySelector(".frozen-root");
+      expect(old).not.toBeNull();
+      await rerender({ data: frozen() });
+      await tick();
+      expect(container.querySelector(".frozen-root")).not.toBe(old);
+    },
+  );
 });

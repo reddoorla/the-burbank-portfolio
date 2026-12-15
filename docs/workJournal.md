@@ -853,3 +853,32 @@ CodeQL also flagged live's inline scripts inside the reference capture. The page
 - the PR said "two more" and listed three.
 
 The mutants for each fix were seen red. My first mutant for the key fix was malformed, an `{#if}` closed by `{/key}`, which fails to compile and so proves nothing. It was redone by removing the key.
+
+## 2026-12-15 — The Burbank Portfolio: review round 2's minors folded, round 3 clean (P1-145, `claude/p1-145-frozen`)
+
+A continuation session (the first handed off at 300k context) folded round 2's minors and had the fold reviewed on its own.
+
+**What changed, and why.** A visitor going Back to a page they had scrolled no longer sees the blocks on screen fade in, and the blocks above them are no longer left hidden until scrolled back to. A Prismic preview refresh now re-hydrates the page, because both routes key `FrozenPage` on the load result (`{#key data}`), not the uid; the refresh keeps the uid, so `{@html}` used to swap the DOM under sliders and a map that never re-bound. `/privacy` no longer names Vimeo: the policy names every embed host the CSP admits, and the CSP admitted `player.vimeo.com` and `*.vimeocdn.com` for starter components no page uses. Two tests that could not fail now can: the Montserrat test asks for a face covering Latin capital A at each of 400, 500 and 600, and the menu test fails on a closed menu.
+
+**The reveal fix took two tries.** The fixer moved the fold reading from `onMount` into `afterNavigate`, which SvelteKit's source runs after it restores the scroll. Its new test passed, and so did the old code: the test read opacity, and opacity is 1 again once the fade has run. With the test changed to read the `rd-fx-wait` and `rd-fx-run` classes, which stay, the old code failed with 8 blocks armed. The fixer's code then failed with 6. A logged run in which Back came straight after the click read scrollY 0 in the callback and 3000 a moment later. Round 3's reviewer, Back after a 500ms stay, read 3000 in the callback, as the source orders it. The fold therefore arms nothing on a `popstate` navigation. A Back is a page the visitor has seen, so nothing is lost. A fresh load still arms 7 blocks on `/amenities`, and a client-side visit to `/burbank` arms 5.
+
+**Beliefs corrected.** The 2026-12-15 entry above says the round-1 Montserrat test "now checks the face weights are exactly 400, 500 and 600". It did, but that killed only R3, the range face. A set of weights still let a deleted latin 500 face through: Latin text would have drawn 500 from another face. That mutant (F1) is red now. The same entry says "Four survived at first" and lists two seed tests under one bullet. In the PR's table that is one row, M12 (the sha lookup), plus M12b (a skipped upload), which was a test added and never a survivor. So three mutants survived on the first run, plus M12b's untested case.
+
+**Mutants, all red:** F1, the latin 500 face deleted; F2, the menu left closed; F3, the `[uid]` route keyed on `data.uid` (and the home route, after round 3); F4, the reveal back in `onMount`; F5, the reveal in `afterNavigate` without the popstate skip; F6, the CSP admitting `player.vimeo.com`.
+
+**Review round 3, on the fold commit alone (`c245992`): clean.** One Opus agent, reviewing the previous fix only. It found two minors, both prose, and both are folded:
+
+- the reveal comment stated the timing as a fact, when measurements disagree;
+- one LEDGER line still named `{#key data.uid}`.
+
+Nits:
+
+- The home route's key was untested. It now has a test case.
+- No test checks that the reveal still arms on a fresh load. That gap predates the fold.
+- A click on the page's own nav link now remounts the page, which matches live's full reload.
+
+The reviewer confirmed that hash links (Contact Us), `replaceState` and Back from a hash keep the same DOM node, and that the CSP change touches nothing that ships.
+
+**Checks.** `pnpm verify` is green: 850 unit tests and 74 `@smoke` tests. `frozen-layout.spec.ts` passes 32 of 32. The Back test passed 5 of 5 on repeat.
+
+**Fixtures without re-encoding.** The seed's `--fixtures` run needs the three films to hash as the uploaded ones do. A fresh ffmpeg encode will not, and a mismatch would upload a fourth copy for real. This session downloaded the uploaded files from the Asset API by filename instead. All three sha256 matched the assets' notes, and the run uploaded 0 of 99.

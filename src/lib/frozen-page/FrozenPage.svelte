@@ -107,10 +107,12 @@
 
   // Scroll-reveal, armed once per mount, after the navigation that mounted the
   // page. On Back/Forward (`popstate`) nothing is armed: the visitor has seen
-  // the page, and the fold cannot be read here, because SvelteKit restores the
-  // scroll after this callback when the visit was short (scrollY read 0, then
-  // 3000; review round 2's fold). Arming at scrollY 0 faded in the blocks in
-  // view and left the blocks above it hidden until scrolled back to.
+  // the page. Reading the fold here instead was not reliable in practice:
+  // kit's source restores the scroll before this callback, and a run with a
+  // 500ms stay read scrollY 3000 here, but a Back taken straight after the
+  // click read 0 here and 3000 afterwards (review rounds 2 and 3). Arming at
+  // scrollY 0 fades in the blocks in view and leaves the blocks above it
+  // hidden until scrolled back to.
   let revealArmed = false;
   let io: IntersectionObserver | undefined;
   afterNavigate((navigation) => {
