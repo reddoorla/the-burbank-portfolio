@@ -103,9 +103,9 @@ describe("the frozen seed", () => {
     const decode = (s: string) =>
       s
         .replace(/&nbsp;/g, " ")
-        .replace(/&amp;/g, "&")
         .replace(/&#39;|&apos;/g, "'")
-        .replace(/&quot;/g, '"');
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, "&");
     for (const slot of built.get(uid)!.filter((s) => s.kind === "text")) {
       const want = decode(manifest.get(slot.key) ?? "");
       expect(slot.text[0]?.text ?? "", slot.key).toBe(want.trim() ? want : "");

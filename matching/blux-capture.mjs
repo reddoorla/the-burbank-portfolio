@@ -77,7 +77,9 @@ for (const path of pagePaths) {
   const r = await get(ref + path);
   const html = r.buf.toString();
   const redacted = Buffer.from(html.replace(KEY, "REDACTED-GOOGLE-API-KEY"));
-  save(join("pages", path === "/" ? "" : path, "index.html"), redacted);
+  // Stored as text so code scanning does not read live's inline scripts as this
+  // repo's code (19 CodeQL alerts on #5).
+  save(join("pages", path === "/" ? "" : path, "index.html.txt"), redacted);
   // Each element names its own Blux site in data-base: shared assets (logos,
   // icons) live under another site's uuid, so never assume the page's.
   const pairs = [

@@ -114,6 +114,15 @@ test(
     }));
     expect(got.loaded).toBe(true);
     expect(got.nav.replace(/"/g, "")).toMatch(/^Montserrat/);
+    const weights = await page.evaluate(() =>
+      [...document.fonts]
+        .filter((f) => f.family.replace(/"/g, "") === "Montserrat")
+        .map((f) => f.weight),
+    );
+    // Live declares one face per weight (400, 500, 600) and none at 300, so its
+    // font-weight:300 rules render at 400. A single "300 600" range face would
+    // render them at 300 (LEDGER "[fix] Montserrat faces").
+    expect([...new Set(weights)].sort()).toEqual(["400", "500", "600"]);
   },
 );
 
@@ -146,6 +155,22 @@ test(
             ["Contact Us", "400"],
           ],
         });
+      // Live's links are full-width rows (its runtime swaps in the `-m` classes,
+      // display:block). Each link fills its li, and the li fits the viewport
+      // (measured on live at 320: each link 294px wide, x=13).
+      const rows = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLAnchorElement>(".navigation0h-d a.navigation0ullia")].map(
+          (a) => ({
+            link: a.getBoundingClientRect().width,
+            row: a.parentElement!.getBoundingClientRect().width,
+            fits: a.getBoundingClientRect().width <= document.documentElement.clientWidth,
+          }),
+        ),
+      );
+      for (const r of rows) {
+        expect(Math.abs(r.link - r.row), `link width at ${width}px`).toBeLessThanOrEqual(1);
+        expect(r.fits, `link fits the viewport at ${width}px`).toBe(true);
+      }
     }
   },
 );
@@ -169,6 +194,41 @@ test("keyboard focus shows on the slider arrows", { tag: "@smoke" }, async ({ pa
       ring: "rgb(75, 75, 110) 0px 0px 0px 4px",
     });
 });
+
+test(
+  "a page reached by a nav click hydrates like a fresh load",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    // Without the key on the frozen page's root, the router reused the
+    // component across the nav click and `onMount` never ran again, so the
+    // sliders never hydrated (round 1, 12-15).
+    await open(page, "/burbank", 1280);
+    // Wait for the router, so the click is a client-side navigation and not a
+    // full load (which would hydrate the new page whatever the key did).
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.querySelectorAll(".caslider[aria-roledescription]").length),
+      )
+      .toBe(2);
+    await page.evaluate(
+      () => ((window as unknown as { __sameDocument: boolean }).__sameDocument = true),
+    );
+    await page.locator('nav a[href$="/amenities"]').first().click();
+    await page.waitForURL(/\/amenities$/);
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          [...document.querySelectorAll(".caslider")].map((t) =>
+            t.getAttribute("aria-roledescription"),
+          ),
+        ),
+      )
+      .toEqual(["carousel", "carousel", "carousel", "carousel"]);
+    expect(
+      await page.evaluate(() => (window as unknown as { __sameDocument?: boolean }).__sameDocument),
+    ).toBe(true);
+  },
+);
 
 // Every slider the freeze settled, by page (src/lib/frozen-page/carousel.test.ts
 // counts them in the templates).

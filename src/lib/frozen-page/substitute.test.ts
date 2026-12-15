@@ -87,6 +87,23 @@ describe("styleTag", () => {
       expect(doc.getElementById("after")!.getAttribute("role")).toBe("img");
     });
 
+    it("names a picture that holds a heading by a first child, so the heading stays in the tree", () => {
+      const hero = `<section id="hero" style="background-image:url(⟦i:s1.i0⟧)"><div><h1>⟦t:s1.t0⟧</h1></div></section>`;
+      const out = substitute(
+        hero,
+        new Map<string, SlotValue>([
+          ["s1.i0", { url: "https://images.prismic.io/a.jpg", alt: "Blue glass facade" }],
+          ["s1.t0", { text: "Properties" }],
+        ]),
+      );
+      const doc = new DOMParser().parseFromString(out, "text/html");
+      expect(doc.getElementById("hero")!.hasAttribute("role")).toBe(false);
+      const first = doc.getElementById("hero")!.firstElementChild!;
+      expect(first.getAttribute("role")).toBe("img");
+      expect(first.getAttribute("aria-label")).toBe("Blue glass facade");
+      expect(doc.querySelector("h1")!.textContent).toBe("Properties");
+    });
+
     it("leaves an image with no slot value unnamed", () => {
       const out = substitute(tpl, new Map());
       expect(out).not.toContain("role=");

@@ -168,9 +168,12 @@ export const FROZEN_ENHANCE_CSS = [
   ".block-sub-item-container:has(>.cagrid[data-masonry-execref]){container-type:inline-size}@container (width < 600px){.cagrid[data-masonry-execref]{height:auto!important}.cagrid[data-masonry-execref]>.cagriditem{position:static!important;width:100%!important;margin:0 0 20px!important;transform:none!important;top:auto!important;left:auto!important}}",
   // In the open mobile menu live's script swaps the links to their `-m`
   // classes (weight 400, 20px padding, no margin); give the frozen links the
-  // same styles at the stylesheet's own mobile breakpoint.
+  // same styles at the stylesheet's own mobile breakpoint. Live's `-m` links are
+  // display:block, so each is a full-width row and the 300px logo shrinks to the
+  // column (round 1: at 320 the logo link was 340px in a 294px column and was
+  // clipped), hence display:block on the link too.
   ".navigation0h-m .navigation0ullia{padding:20px;margin:0;display:block}.navigation0h-m .navigation0ulli{display:block;white-space:normal;list-style-type:none}",
-  "@media (max-width:800px){.navigation0h-d .navigation0ullia{font-weight:400;padding:20px;margin:0;border:0}.navigation0h-d .navigation0ulli{display:block;white-space:normal}}",
+  "@media (max-width:800px){.navigation0h-d .navigation0ullia{font-weight:400;padding:20px;margin:0;border:0;display:block}.navigation0h-d .navigation0ulli{display:block;white-space:normal}}",
   // Tailwind's preflight (`@layer base`) restyles every element the template's
   // CSS leaves to the browser: border-box sizing, a solid zero border, list
   // margins, link underlines, block images. Live has none of it. The order

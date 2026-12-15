@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { hydrateMasonry, layoutMasonry } from "./masonry";
 
 // /properties' four cards: two 800px tall, two 390px, as live renders them.
@@ -97,6 +97,31 @@ describe("hydrateMasonry", () => {
     const other = document.querySelectorAll<HTMLElement>(".cagrid")[1]!;
     expect(other.style.height).toBe("5px");
     expect((other.firstElementChild as HTMLElement).style.top).toBe("7px");
+    stop();
+  });
+
+  it("relays out when the window resizes", () => {
+    const g = grid(1165);
+    const stop = hydrateMasonry();
+    expect(place(g).map((p) => p[2])).toEqual([
+      "calc(0% + 0px)",
+      "calc(33.3333% + 6.6667px)",
+      "calc(66.6667% + 13.3333px)",
+      "calc(66.6667% + 13.3333px)",
+    ]);
+    vi.useFakeTimers();
+    // The window narrows to 828px: the grid is now 828px wide.
+    Object.defineProperty(g, "offsetWidth", { value: 828, configurable: true });
+    window.dispatchEvent(new Event("resize"));
+    vi.advanceTimersByTime(100);
+    vi.useRealTimers();
+    // Two columns, as the 828px test expects.
+    expect(place(g)).toEqual([
+      ["absolute", "0px", "calc(0% + 0px)", "calc(50% - 10px)"],
+      ["absolute", "0px", "calc(50% + 10px)", "calc(50% - 10px)"],
+      ["absolute", "820px", "calc(0% + 0px)", "calc(50% - 10px)"],
+      ["absolute", "820px", "calc(50% + 10px)", "calc(50% - 10px)"],
+    ]);
     stop();
   });
 });

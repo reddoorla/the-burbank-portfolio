@@ -41,11 +41,12 @@ export function annotateAlts(template: string, values: Map<string, SlotValue>): 
       const alt = values.get(key)?.alt?.trim();
       if (!alt || /\brole=/.test(tag)) return tag;
       const label = `role="img" aria-label="${escapeAttr(alt)}"`;
-      // An img role makes its children presentational, so a link inside the
-      // picture would leave the accessibility tree (axe nested-interactive, on
-      // /properties' building cards, 2026-12-15). There the picture is named
-      // by an empty first child instead, and the links stay reachable.
-      if (hasInteractiveChild(template, name, at + tag.length)) {
+      // An img role makes all its children presentational, and WebKit prunes
+      // them, so a heading or link inside the picture would leave the
+      // accessibility tree (axe nested-interactive, on /properties' building
+      // cards, 2026-12-15). There the picture is named by a first child
+      // instead, and the content stays reachable.
+      if (holdsContent(template, name, at + tag.length)) {
         return `${tag}<span ${label}></span>`;
       }
       return `<${name}${attrs}${rest} ${label}>`;
@@ -56,8 +57,9 @@ export function annotateAlts(template: string, values: Map<string, SlotValue>): 
 const INTERACTIVE_RE = /<(a|button|input|select|textarea)\b|\btabindex=/i;
 
 /** Whether the element whose opening tag ends at `from` holds a link, a
- *  control or a tab stop, read up to its own closing tag. */
-function hasInteractiveChild(html: string, name: string, from: number): boolean {
+ *  control, a tab stop, a text slot or any visible text, read up to its own
+ *  closing tag. */
+function holdsContent(html: string, name: string, from: number): boolean {
   const tags = new RegExp(`<(/?)${name}\\b[^>]*>`, "gi");
   tags.lastIndex = from;
   let depth = 1;
@@ -69,7 +71,14 @@ function hasInteractiveChild(html: string, name: string, from: number): boolean 
       break;
     }
   }
-  return INTERACTIVE_RE.test(html.slice(from, end));
+  const inner = html.slice(from, end);
+  if (INTERACTIVE_RE.test(inner) || /⟦t:/.test(inner)) return true;
+  return (
+    inner
+      .replace(/<[^>]*>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .trim() !== ""
+  );
 }
 
 /** Only an http(s) or root-relative URL reaches the markup. A slot's

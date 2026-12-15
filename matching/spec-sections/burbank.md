@@ -3,14 +3,14 @@
 `/burbank` on the live site against `/burbank` on the build: the frozen template
 `src/lib/frozen-page/frozen/burbank.html` filled from the `frozen_page` document
 `burbank`. Written 2026-12-15 from the capture
-(`matching/spec/capture/pages/burbank/index.html`) and a settled Playwright probe of live at 1440 and
+(`matching/spec/capture/pages/burbank/index.html.txt`) and a settled Playwright probe of live at 1440 and
 390 (3s after load). Page height on live: 6016px at 1440, 6800px at 390.
 
 ### Section census
 
 The coverage denominator: every top-level band in `#page-content`, then the
-footer. The gate runs with no anchors (`harness.json`), so the page is one
-region; this table is what a FAIL's y range is read against.
+footer. The gate runs with no anchors (`harness.json`), so it scores page-diff's own
+page blocks; this table is what a FAIL's y range is read against.
 
 | #   | live id        | first text                                         | y at 1440 | h at 1440 | y at 390 | h at 390 |
 | --- | -------------- | -------------------------------------------------- | --------- | --------- | -------- | -------- |

@@ -63,9 +63,9 @@ source. It is the fastest way to recognise what a thing does.
 | [`frozen-page-doc.ts`](../src/lib/frozen-page/frozen-page-doc.ts) | `FROZEN_PAGE_TYPE`, `getFrozenPageDoc` | 3 |  |
 | [`load.ts`](../src/lib/frozen-page/load.ts) | `DECORATIVE_SLOTS`, `buildFrozenData`, `resolveFrozen` | 8 |  |
 | [`map-config.ts`](../src/lib/frozen-page/map-config.ts) | `MAP_STYLE_URL`, `LAYER_BASE`, `MAP_TABS`, `ALL_LAYERS`, `layersFor`, `highlightNames`, `highlightPaint`, `fallbackStyle`, `PORTFOLIO_BOUNDS`, `MAP_PAINT_TOKENS`, `mapPaint` | — |  |
-| [`masonry.ts`](../src/lib/frozen-page/masonry.ts) | `MASONRY`, `layoutMasonry`, `hydrateMasonry` | 5 | Live's masonry grid, re-laid out at every width as live's runtime does |
+| [`masonry.ts`](../src/lib/frozen-page/masonry.ts) | `MASONRY`, `layoutMasonry`, `hydrateMasonry` | 6 | Live's masonry grid, re-laid out at every width as live's runtime does |
 | [`splash-film.ts`](../src/lib/frozen-page/splash-film.ts) | `TRIGGER_ID`, `OVERLAY_ID`, `PLAY_LABEL`, `wantsMobileCut`, `hydrateSplashFilm` | 8 | The home page's film overlay, as live's custom script (the builder's `custom_d5695787`) runs it, rebuilt here because the builder's runtime is gone. The frozen template keeps live's markup: a hidden, fixed, full-screen `#custom-video-overlay` holding a `<video>` and a CLOSE button, and the play icon's block beside "13 Buildings / 3,200,000 SF / Endless Possibilities" |
-| [`substitute.ts`](../src/lib/frozen-page/substitute.ts) | `ANY_TOKEN_RE`, `annotateAlts`, `substitute`, `styleTag` | 16 | Frozen-page render: substitute the freeze template's slot tokens with current content values. The freeze (reddoor-maintenance freeze command) tokenizes every editable leaf — text runs as `⟦t:KEY⟧`, image urls as `⟦i:KEY⟧` (inside a CSS `url(...)` for backgrounds, or bare in a `src`/`href`). This is the inverse. The token grammar is single-sourced there; kept in lockstep by the gate tests |
+| [`substitute.ts`](../src/lib/frozen-page/substitute.ts) | `ANY_TOKEN_RE`, `annotateAlts`, `substitute`, `styleTag` | 17 | Frozen-page render: substitute the freeze template's slot tokens with current content values. The freeze (reddoor-maintenance freeze command) tokenizes every editable leaf — text runs as `⟦t:KEY⟧`, image urls as `⟦i:KEY⟧` (inside a CSS `url(...)` for backgrounds, or bare in a `src`/`href`). This is the inverse. The token grammar is single-sourced there; kept in lockstep by the gate tests |
 | [`index.ts`](../src/lib/index.ts) | — | — | place files you want to import through the `$lib` alias in this folder |
 | [`indexability.ts`](../src/lib/indexability.ts) | `MIRROR_ROBOTS_TAG`, `isNetlifyMirrorHost` | 6 | Which HOST a request arrived on decides whether it may be indexed (#140) |
 | [`page-load.ts`](../src/lib/page-load.ts) | `loadPage` | 7 |  |
@@ -89,4 +89,4 @@ source. It is the fastest way to recognise what a thing does.
 | [`richTextHeadings.ts`](../src/lib/utils/richTextHeadings.ts) | `RT_HEADING_CTX`, `defaultLevel`, `buildHeadingLevelMap` | 9 | Editors author arbitrary heading levels inside Prismic rich-text bodies (heading1–6 are all enabled in the slice models). Rendered verbatim, those break the page's heading-order — e.g. a page <h1> title followed by an editor <h3>, or an editor who skips from <h3> to <h5>. axe/Lighthouse flag both |
 | [`vimeo.ts`](../src/lib/utils/vimeo.ts) | `checkVimeoVideo` | 5 | True when the Vimeo video exists and is embeddable (oEmbed responds 200) |
 
-68 modules, 515 tests behind them.
+68 modules, 517 tests behind them.

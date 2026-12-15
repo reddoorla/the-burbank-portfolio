@@ -825,8 +825,31 @@ The operator decided on 12-14 that every TBP site is served as its live Blux pag
 - The logo test failed with `url('')` after I regenerated the fixtures. The cause was the fake Prismic, which reads its fixtures once at startup. Restart it after every seed.
 - Axe found two serious issues the Tower's pipeline carries in principle. `/burbank`'s building links were at 2.36:1, live's colour on white, now darkened in hue to 4.69:1. `/properties`' building cards are photographs wrapping a link, and `annotateAlts` gave the wrapper `role="img"`, which makes its children presentational, so the links left the accessibility tree. Such a picture is now named by an empty first child. The Tower has the same gap where an image wraps a link.
 
-**Mutations.** Fourteen unit mutants and sixteen browser mutants end red. Four survived at first, and each one showed a missing test, not a weak assertion. The seed's sha lookup and a skipped upload got seed tests. Removing one Montserrat face was too small a mutant, so it was rerun on all six faces. Emptying the `frozen-ua` revert got preflight assertions measured against live: a footer list margin of 16px and no border on `#page-content` divs. The fourth, turning off `holdTallest` (each slider holds its tallest slide's height), is equivalent on this content: every slide of every slider measured the same height at 320, 390, 900 and 1440. It now has a jsdom test with slides of unequal height, which kills it. That is the case an editor creates by lengthening one amenity's text.
+**Mutations.** Fourteen unit mutants and seventeen browser mutants end red, counting S5 among the browser ones although its killing test runs in jsdom. Four survived at first.
+
+- The seed's sha lookup and a skipped upload each got a seed test.
+- Emptying the `frozen-ua` revert got preflight assertions measured against live: a footer list margin of 16px and no border on `#page-content` divs.
+- Montserrat was not a missing test but a weak one. The first mutant removed one face and survived, and I enlarged it to all six instead of strengthening the test. Review round 1 caught that, and the test now checks the face weights are exactly 400, 500 and 600.
+- Turning off `holdTallest` is equivalent on this content: every slide of every slider measured the same height at 320, 390, 900 and 1440. It now has a jsdom test with slides of unequal height, which kills it. That is the case an editor creates by lengthening one amenity's text.
 
 **Gate, 12-15.** Stock page-diff `local1`: 89 of 128 regions. After the fixes, pinned read on full Chromium: 120 of 128. The eight that fail are the splash video's frame (0.0–0.1% with media neutralised) and `/burbank`'s map (OpenFreeMap tiles in place of Google's, the ledgered patch). The P5 gates run on the deploy preview after the operator publishes.
 
 **Round-1 screenshots, 12-15.** Set beside live at 390, they showed `/`'s footer without its logo. The cause was the Tower's preflight revert, `all:revert` on every element in the frozen page. It also reverts SVG presentation attributes, so every path's `d` computed to `none`. The footer logo and the slider arrows' icon sprite drew nothing on all six pages. The revert now stops at the `<svg>`, and a smoke test checks every path on every page. The matching gate passed every region with this defect in place, because a 450×31 logo and two 32px arrows are too small a share of a band. Only the side-by-side pictures showed it. Total smoke after the fix: 82 passed.
+
+**Review round 1, 12-15: dirty.** Three Opus lenses: code and wiring, the visitor's view against live, and records and tests. They found four majors.
+
+- **Client-side navigation skipped every hydration step.** The nav's links are same-origin, so SvelteKit's router followed them and reused the `FrozenPage` component, and `onMount` never ran for the new page. Clicking from `/burbank` to `/amenities` left four inert sliders. Every gate and test so far loaded pages fresh, so none could see it. The fix is a `{#key data.uid}`.
+- **Background pictures holding text took `role="img"`.** That covered the hero `section` around each interior page's only `h1`. Chrome keeps an img's children in the tree, so axe passed, but the role makes them presentational and WebKit drops them. The span form now covers any picture with content.
+- **The Montserrat test could not fail** (the mutation story above).
+- **The open mobile menu clipped the logo at 320–360.** Live swaps the links to block-level `-m` classes; the freeze kept the inline-block ones.
+
+CodeQL also flagged live's inline scripts inside the reference capture. The page copies are now `.html.txt`. A real double-unescape in a test helper was fixed. The records had six errors, all corrected:
+
+- the Cloudflare-emails patch does nothing on this site;
+- the slider count was 20 combinations, not 30;
+- a test name was wrong;
+- the alt count did not split out the 9 decorative files;
+- the spec said "one region";
+- the PR said "two more" and listed three.
+
+The mutants for each fix were seen red. My first mutant for the key fix was malformed, an `{#if}` closed by `{/key}`, which fails to compile and so proves nothing. It was redone by removing the key.

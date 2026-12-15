@@ -6,7 +6,10 @@
 //   node scripts/seed/seed-frozen.mjs --media-dir <dir> [--dry-run] [--uploads-only]
 //   node scripts/seed/seed-frozen.mjs --media-dir <dir> --fixtures <dir>
 //
-// Needs PRISMIC_TOKEN_THE_BURBANK_PORTFOLIO (or PRISMIC_WRITE_TOKEN). Re-runnable:
+// Needs PRISMIC_TOKEN_THE_BURBANK_PORTFOLIO (or PRISMIC_WRITE_TOKEN). Re-runnable
+// once the Migration release is published (it finds documents through the
+// Content API, which sees only published ones; a second run before that would
+// create a second draft per page). Run it once, then wait for the publish:
 //
 // - The slots are each template's own tokens, in page order: one slot per
 //   `⟦t:KEY⟧` / `⟦i:KEY⟧`, so every token has a value and nothing else is kept

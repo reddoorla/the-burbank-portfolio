@@ -24,7 +24,7 @@ Each of the six pages is the live page's own markup and stylesheet, frozen, with
 3. **The privacy policy names Reddoor for now.** `/privacy` gives the legal name **Reddoor Creative**, contact **info@reddoorla.com**, effective 2026-12-15, as on the Tower (home base `decisions/2026-12-13-0059-p1-145-tower-privacy-values.md`), because the live site names no owner and no privacy contact. Worthe should give the legal entity that runs the site and a privacy contact address. Changing them is a one-line edit to `src/lib/site-config.json`.
 4. **Does the film need captions?** The splash film has none, on the live site or here. If it has speech, captions are a code change: the frozen page's `<video>` has no captions track and the `frozen_page` type has no captions field.
 5. **No page has a meta description.** Live sets none, so search engines write their own snippet. If the client wants to control it, each document's `meta_description` field takes one sentence. The rebuild leaves them empty rather than invent copy.
-6. **Alt text for review.** Every image that carries meaning now has alt text written from what it shows, in `scripts/seed/alt-text.json` (96 files, each marked `clientReview: true`). Four groups need a client eye:
+6. **Alt text for review.** Every image has an entry in `scripts/seed/alt-text.json` (96 files, each marked `clientReview: true`): 87 with alt text written from what they show, and 9 marked decorative, which stay silent. Four groups need a client eye:
    - the stats panels that are pictures of text: the alt repeats the figures as the image shows them;
    - photos whose building is named by inference from the page around them;
    - the stacking plans and floor plates on the building pages, described in general terms only;

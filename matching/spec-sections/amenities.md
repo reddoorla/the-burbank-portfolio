@@ -3,14 +3,14 @@
 `/amenities` on the live site against `/amenities` on the build: the frozen template
 `src/lib/frozen-page/frozen/amenities.html` filled from the `frozen_page` document
 `amenities`. Written 2026-12-15 from the capture
-(`matching/spec/capture/pages/amenities/index.html`) and a settled Playwright probe of live at 1440 and
+(`matching/spec/capture/pages/amenities/index.html.txt`) and a settled Playwright probe of live at 1440 and
 390 (3s after load). Page height on live: 6028px at 1440, 7975px at 390.
 
 ### Section census
 
 The coverage denominator: every top-level band in `#page-content`, then the
-footer. The gate runs with no anchors (`harness.json`), so the page is one
-region; this table is what a FAIL's y range is read against.
+footer. The gate runs with no anchors (`harness.json`), so it scores page-diff's own
+page blocks; this table is what a FAIL's y range is read against.
 
 | #   | live id        | first text                           | y at 1440 | h at 1440 | y at 390 | h at 390 |
 | --- | -------------- | ------------------------------------ | --------- | --------- | -------- | -------- |
