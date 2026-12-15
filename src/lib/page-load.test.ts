@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render } from "@testing-library/svelte";
-import { NotFoundError, RepositoryNotFoundError } from "@prismicio/client";
+import { NotFoundError, ParsingError, RepositoryNotFoundError } from "@prismicio/client";
 
 import CtaBanner from "$lib/slices/CtaBanner/index.svelte";
 
@@ -31,6 +31,29 @@ describe("loadPage", () => {
     await expect(loadPage(client, "missing")).rejects.toMatchObject({
       status: 404,
     });
+  });
+
+  // Prismic's own words when no `page` document was ever published (measured
+  // on the-burbank-portfolio, 12-15): there is then no such page.
+  const unpublished = (field: string) =>
+    new ParsingError(
+      `[function at(..)] unexpected field '${field}' on line:1 col:6 in query '[[at(${field}, "nope")]]'`,
+      "https://x",
+      undefined,
+    );
+
+  it("turns a uid query on a never-published page type into a 404", async () => {
+    const client = clientThat(async () => {
+      throw unpublished("my.page.uid");
+    });
+    await expect(loadPage(client, "nope")).rejects.toMatchObject({ status: 404 });
+  });
+
+  it("rethrows any other parsing error", async () => {
+    const client = clientThat(async () => {
+      throw unpublished("my.other.uid");
+    });
+    await expect(loadPage(client, "nope")).rejects.toBeInstanceOf(ParsingError);
   });
 
   it("rethrows anything that is not a miss so outages stay loud", async () => {

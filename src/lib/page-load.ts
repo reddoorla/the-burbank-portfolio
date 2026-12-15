@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { NotFoundError, RepositoryNotFoundError } from "@prismicio/client";
+import { NotFoundError, ParsingError, RepositoryNotFoundError } from "@prismicio/client";
 
 import type { PageDocument } from "../../prismicio-types";
 import { withDocumentLinks } from "$lib/cms-href";
@@ -21,6 +21,12 @@ export type PageClient = {
  *  5xx at runtime and fails a prerender loudly instead of baking a false
  *  "Page not found" into the build.
  *
+ *  One more answer means "no such page": Prismic refuses a uid query on a type
+ *  that has never had a document published ("unexpected field
+ *  'my.page.uid'"), so on a frozen site, which publishes no `page` document,
+ *  an unknown path would otherwise be a 500. Only that field's refusal counts;
+ *  any other parsing error is rethrown.
+ *
  *  (The route loaders answer 404 themselves on the placeholder repo before
  *  calling this, so an unconfigured clone still builds.) */
 export async function loadPage(client: PageClient, uid: string) {
@@ -31,6 +37,9 @@ export async function loadPage(client: PageClient, uid: string) {
     // RepositoryNotFoundError extends NotFoundError but means "wrong repository
     // name", not "no such page" — that must stay loud.
     if (err instanceof NotFoundError && !(err instanceof RepositoryNotFoundError)) {
+      error(404, "Page not found");
+    }
+    if (err instanceof ParsingError && err.message.includes("unexpected field 'my.page.uid'")) {
       error(404, "Page not found");
     }
     throw err;

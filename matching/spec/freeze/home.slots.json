@@ -1,0 +1,246 @@
+{
+  "site": "home",
+  "uid": "home",
+  "title": "Home - The Burbank Portfolio",
+  "metaTitle": "Home",
+  "metaImageUrl": "http://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/4aff9593-260a-462e-b9ac-647a9518d6f8.jpg",
+  "fontLinks": [
+    "https://fonts.googleapis.com/css?family=Montserrat:500,regular,600&display=swap"
+  ],
+  "slots": [
+    {
+      "key": "h.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:996/24f4b58f-5048-4b31-9770-e4b00545149f.png",
+      "section": "h"
+    },
+    {
+      "key": "s0.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1600/b9524c8e-bc5d-4625-a694-c16696bfb05c.png",
+      "section": "s0"
+    },
+    {
+      "key": "s0.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:59/a73600fd-2395-40eb-b681-dcad4ea12e12.png",
+      "section": "s0"
+    },
+    {
+      "key": "s0.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:2355/cc97b158-c979-4d79-b5e6-cd34d7fce716.png",
+      "section": "s0"
+    },
+    {
+      "key": "s1.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:101/b556827f-e416-4a69-b0c0-c9a05082177c.png",
+      "section": "s1"
+    },
+    {
+      "key": "s2.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:853/036af301-b83f-4eeb-8629-24c63c165393.jpg",
+      "section": "s2"
+    },
+    {
+      "key": "s2.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s2"
+    },
+    {
+      "key": "s2.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1536/bf4ef831-172d-4f34-8cc5-4ccb4aec51e7.jpg",
+      "section": "s2"
+    },
+    {
+      "key": "s2.i3",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s2"
+    },
+    {
+      "key": "s2.i4",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:853/ea4a6661-9013-497d-8a46-809a081229fe.jpg",
+      "section": "s2"
+    },
+    {
+      "key": "s2.i5",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s2"
+    },
+    {
+      "key": "h.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:101/b556827f-e416-4a69-b0c0-c9a05082177c.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:96/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i3",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:192/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i4",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:192/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "section": "h"
+    },
+    {
+      "key": "s0.i3",
+      "kind": "image",
+      "url": "//dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/72cb5791-d474-434f-8951-3bc5fb06ceaf.mp4",
+      "section": "s0"
+    },
+    {
+      "key": "h.i5",
+      "kind": "image",
+      "url": "//dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/93b75de2-b7d2-4c9c-a23c-356eaf13ea60.mp4",
+      "section": "h"
+    },
+    {
+      "key": "h.t0",
+      "kind": "text",
+      "text": "<!DOCTYPE html>",
+      "section": "h"
+    },
+    {
+      "key": "h.t1",
+      "kind": "text",
+      "text": "Properties",
+      "section": "h"
+    },
+    {
+      "key": "h.t2",
+      "kind": "text",
+      "text": "Amenities",
+      "section": "h"
+    },
+    {
+      "key": "h.t3",
+      "kind": "text",
+      "text": "Burbank",
+      "section": "h"
+    },
+    {
+      "key": "h.t4",
+      "kind": "text",
+      "text": "Contact Us",
+      "section": "h"
+    },
+    {
+      "key": "s0.t0",
+      "kind": "text",
+      "text": "13 Buildings",
+      "section": "s0"
+    },
+    {
+      "key": "s0.t1",
+      "kind": "text",
+      "text": "3,200,000 SF",
+      "section": "s0"
+    },
+    {
+      "key": "s0.t2",
+      "kind": "text",
+      "text": "Endless Possibilities",
+      "section": "s0"
+    },
+    {
+      "key": "s1.t0",
+      "kind": "text",
+      "text": "Premier office space among the biggest names in entertainment.",
+      "section": "s1"
+    },
+    {
+      "key": "s2.t0",
+      "kind": "text",
+      "text": "Properties",
+      "section": "s2"
+    },
+    {
+      "key": "s2.t1",
+      "kind": "text",
+      "text": "Amenities",
+      "section": "s2"
+    },
+    {
+      "key": "s2.t2",
+      "kind": "text",
+      "text": "Burbank",
+      "section": "s2"
+    },
+    {
+      "key": "h.t5",
+      "kind": "text",
+      "text": "Leasing Team",
+      "section": "h"
+    },
+    {
+      "key": "h.t6",
+      "kind": "text",
+      "text": "Todd Doney",
+      "section": "h"
+    },
+    {
+      "key": "h.t7",
+      "kind": "text",
+      "text": "213.613.3330",
+      "section": "h"
+    },
+    {
+      "key": "h.t8",
+      "kind": "text",
+      "text": "Todd.Doney@cbre.com",
+      "section": "h"
+    },
+    {
+      "key": "h.t9",
+      "kind": "text",
+      "text": "Lic. 00852254",
+      "section": "h"
+    },
+    {
+      "key": "h.t10",
+      "kind": "text",
+      "text": "Doug Marlow",
+      "section": "h"
+    },
+    {
+      "key": "h.t11",
+      "kind": "text",
+      "text": "818.502.6707",
+      "section": "h"
+    },
+    {
+      "key": "h.t12",
+      "kind": "text",
+      "text": "Doug.Marlow@cbre.com",
+      "section": "h"
+    },
+    {
+      "key": "h.t13",
+      "kind": "text",
+      "text": "Lic. 00950434",
+      "section": "h"
+    },
+    {
+      "key": "h.t14",
+      "kind": "text",
+      "text": "CLOSE",
+      "section": "h"
+    }
+  ]
+}

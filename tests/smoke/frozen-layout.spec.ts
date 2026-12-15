@@ -1,0 +1,255 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// The frozen pages' repairs to live's layout, checked as rendered
+// (src/lib/frozen-page/enhance.ts FROZEN_ENHANCE_CSS and FrozenPage.svelte;
+// matching/LEDGER.md has each one's measurement against live). Each assertion
+// is the visible outcome, not a rule's text, so a rule that is present but
+// outranked still fails.
+
+const PAGES = ["/", "/properties", "/amenities", "/burbank", "/3800-alameda", "/central-park"];
+
+async function open(page: Page, path: string, width: number) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto(path);
+}
+
+for (const path of PAGES) {
+  test(
+    `${path}: the starter's base styles stay off the page`,
+    { tag: "@smoke" },
+    async ({ page }) => {
+      await open(page, path, 1280);
+      const got = await page.evaluate(() => {
+        const html = getComputedStyle(document.documentElement);
+        const content = document.querySelector("#page-content")!.getBoundingClientRect();
+        return {
+          gutter: html.scrollbarGutter,
+          lineHeight: html.lineHeight,
+          // Live's page starts at the window's corner and is exactly its width.
+          content: [content.left, content.top + scrollY, content.width],
+          sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(got).toEqual({
+        gutter: "auto",
+        lineHeight: "normal",
+        content: [0, 0, 1280],
+        sideways: 0,
+      });
+    },
+  );
+
+  test(
+    `${path}: no visible text runs past its column from 680 to 1010px`,
+    { tag: "@smoke" },
+    async ({ page }) => {
+      await open(page, path, 1010);
+      await page.evaluate(() => document.fonts.ready);
+      for (let w = 680; w <= 1010; w += 10) {
+        await page.setViewportSize({ width: w, height: 900 });
+        const over = await page.evaluate(() => {
+          const hits: string[] = [];
+          const walker = document.createTreeWalker(
+            document.querySelector("#page-content")!,
+            NodeFilter.SHOW_TEXT,
+          );
+          let n: Node | null;
+          while ((n = walker.nextNode())) {
+            const el = n.parentElement!;
+            if (!n.textContent!.trim() || !el.offsetParent) continue;
+            if (el.closest('.cagriditem[style*="display:none"]')) continue;
+            const col = el.closest(".block-content, .blockcontainer, .cagriditem");
+            if (!col) continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            const t = range.getBoundingClientRect();
+            const c = col.getBoundingClientRect();
+            if (t.width && (t.right - c.right > 1 || c.left - t.left > 1))
+              hits.push(n.textContent!.trim().slice(0, 30));
+          }
+          return hits;
+        });
+        expect(over, `text past its column at ${w}px`).toEqual([]);
+      }
+    },
+  );
+}
+
+test(
+  "the frozen pages' body and nav text is Montserrat, self-hosted",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    await open(page, "/properties", 1280);
+    await page.evaluate(() => document.fonts.ready);
+    const got = await page.evaluate(() => ({
+      loaded: [...document.fonts].some(
+        (f) => f.family.replace(/"/g, "") === "Montserrat" && f.status === "loaded",
+      ),
+      nav: getComputedStyle(document.querySelector("nav .navigation0ullia")!).fontFamily,
+    }));
+    expect(got.loaded).toBe(true);
+    expect(got.nav.replace(/"/g, "")).toMatch(/^Montserrat/);
+  },
+);
+
+test(
+  "the mobile menu opens where live's does: close button at the top, live's links",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    for (const width of [320, 390]) {
+      await open(page, "/properties", width);
+      await page.locator("#navigation0-menuicon").check({ force: true });
+      // Measured on live at 320 and 390 (12-15): the button at the bar's top,
+      // the four links in Montserrat 400.
+      await expect
+        .poll(() =>
+          page.evaluate(() => ({
+            button: Math.round(
+              document.querySelector(".navigation0-menu")!.getBoundingClientRect().top,
+            ),
+            links: [...document.querySelectorAll<HTMLElement>(".navigation0h-d a.navigation0ullia")]
+              .filter((a) => a.textContent!.trim())
+              .map((a) => [a.textContent!.trim(), getComputedStyle(a).fontWeight]),
+          })),
+        )
+        .toEqual({
+          button: 10,
+          links: [
+            ["Properties", "400"],
+            ["Amenities", "400"],
+            ["Burbank", "400"],
+            ["Contact Us", "400"],
+          ],
+        });
+    }
+  },
+);
+
+test("keyboard focus shows on the slider arrows", { tag: "@smoke" }, async ({ page }) => {
+  await open(page, "/amenities", 1280);
+  await page.locator("#page-block-7-left").focus();
+  await page.keyboard.press("Tab");
+  // The template's `transition150` animates the ring in, so read it settled.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const e = document.activeElement!;
+        const cs = getComputedStyle(e);
+        return { id: e.id, outline: `${cs.outlineStyle} ${cs.outlineWidth}`, ring: cs.boxShadow };
+      }),
+    )
+    .toEqual({
+      id: "page-block-7-right",
+      outline: "solid 2px",
+      ring: "rgb(75, 75, 110) 0px 0px 0px 4px",
+    });
+});
+
+// Every slider the freeze settled, by page (src/lib/frozen-page/carousel.test.ts
+// counts them in the templates).
+const SLIDERS: Record<string, string[]> = {
+  "/properties": ["page-block-8", "page-block-10"],
+  "/amenities": [
+    "page-block-6-item-0-item-1",
+    "page-block-6-item-1-item-1",
+    "page-block-6-item-2-item-1",
+    "page-block-7",
+  ],
+  "/burbank": ["page-block-3", "page-block-6"],
+  "/3800-alameda": ["page-block-5"],
+  "/central-park": ["page-block-5"],
+};
+
+for (const [path, ids] of Object.entries(SLIDERS)) {
+  test(
+    `${path}: every slider keeps one height, whichever slide shows, and its no-JS height`,
+    { tag: "@smoke" },
+    async ({ browser }) => {
+      for (const width of [390, 900]) {
+        const heights = async (javaScriptEnabled: boolean) => {
+          const context = await browser.newContext({
+            viewport: { width, height: 900 },
+            javaScriptEnabled,
+          });
+          const page = await context.newPage();
+          await page.goto(path);
+          const out: Record<string, number[]> = {};
+          for (const id of ids) {
+            const box = () =>
+              page.evaluate(
+                (id) => document.getElementById(id)!.getBoundingClientRect().height,
+                id,
+              );
+            out[id] = [await box()];
+            if (javaScriptEnabled) {
+              const n = await page.evaluate(
+                (id) => document.getElementById(id)!.querySelector(".caslider")!.children.length,
+                id,
+              );
+              for (let i = 1; i < n; i++) {
+                await page.locator(`#${id}-right`).dispatchEvent("click");
+                await page.waitForTimeout(700);
+                out[id]!.push(await box());
+              }
+            }
+          }
+          await context.close();
+          return out;
+        };
+        const withJs = await heights(true);
+        const without = await heights(false);
+        for (const id of ids) {
+          const hs = withJs[id]!;
+          // Within a pixel (sub-pixel layout). Live holds one height on all of
+          // them (measured 12-15 at 390, 900 and 1280).
+          expect(Math.max(...hs) - Math.min(...hs), `${id} at ${width}px`).toBeLessThanOrEqual(1);
+          expect(
+            Math.abs(hs[0]! - without[id]![0]!),
+            `${id} at ${width}px, JS against none`,
+          ).toBeLessThan(1);
+        }
+      }
+    },
+  );
+}
+
+test(
+  "the nav pins past 600px, and on the splash stays hidden until then",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    const state = () =>
+      page.evaluate(() => {
+        const nav = document.querySelector<HTMLElement>('nav[data-type^="sticky"]')!;
+        return [getComputedStyle(nav).position, getComputedStyle(nav).opacity];
+      });
+    for (const [path, hiddenAtTop] of [
+      ["/", true],
+      ["/properties", false],
+    ] as const) {
+      await open(page, path, 1280);
+      await expect.poll(state, path).toEqual(["absolute", hiddenAtTop ? "0" : "1"]);
+      await page.evaluate(() => window.scrollTo(0, 601));
+      await expect.poll(state, path).toEqual(["fixed", "1"]);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect.poll(state, path).toEqual(["absolute", hiddenAtTop ? "0" : "1"]);
+    }
+  },
+);
+
+test(
+  "Contact Us lands on the leasing contacts without JS",
+  { tag: "@smoke" },
+  async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      javaScriptEnabled: false,
+    });
+    const page = await context.newPage();
+    for (const path of ["/properties", "/central-park"]) {
+      await page.goto(path);
+      await page.locator("nav .navigation0h-d a", { hasText: "Contact Us" }).click();
+      await expect(page.locator("footer"), path).toBeInViewport();
+    }
+    await context.close();
+  },
+);
