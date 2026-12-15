@@ -4,6 +4,7 @@
   import { enhanceFrozenHtml, FROZEN_ENHANCE_CSS } from "$lib/frozen-page/enhance";
   import { hydrateCarousels } from "$lib/frozen-page/carousel";
   import { hydrateFrozenMap } from "$lib/frozen-page/frozen-map";
+  import { hydrateMasonry } from "$lib/frozen-page/masonry";
   import { hydrateSplashFilm } from "$lib/frozen-page/splash-film";
   import { substitute, styleTag, type SlotValue } from "$lib/frozen-page/substitute";
 
@@ -123,6 +124,7 @@
     // The sliders: the freeze pins each to its first slide; this rebinds
     // their arrows and auto-advance (carousel.ts).
     cleanups.push(hydrateCarousels());
+    cleanups.push(hydrateMasonry());
 
     return () => {
       for (const fn of cleanups) fn();

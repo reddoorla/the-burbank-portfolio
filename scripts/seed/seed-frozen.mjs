@@ -78,7 +78,10 @@ export const CROPS = {
  * (Blux custom code `custom_d5695787`) swaps the overlay film for a mobile cut
  * at 1024px and below; the cut is named only in that script, so the template's
  * overlay `<video>` carries it as `data-mobile-src="⟦i:x.film_mobile⟧"`
- * (matching/LEDGER.md "artifact edits").
+ * (matching/LEDGER.md "artifact edits"). The splash logo swaps too: live's
+ * media loader (`data-swaps="700,500"`) shows a one-line cut while the logo
+ * is under 700px wide and a stacked one under 500px, which the 1440 freeze
+ * never loaded; the template names them `x.logo_700` and `x.logo_500`.
  */
 export const EXTRA_SLOTS = {
   home: [
@@ -86,6 +89,16 @@ export const EXTRA_SLOTS = {
       key: "x.film_mobile",
       kind: "image",
       url: "//dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/3947ffad-2521-4e93-8c6b-f80ebe7c534e.mp4",
+    },
+    {
+      key: "x.logo_700",
+      kind: "image",
+      url: "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1600/a87614e6-4e3e-4e60-b324-f56ca7a73676.png",
+    },
+    {
+      key: "x.logo_500",
+      kind: "image",
+      url: "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1360/45123b2e-8a79-4d8e-9e87-9f70ef8cea80.png",
     },
   ],
 };

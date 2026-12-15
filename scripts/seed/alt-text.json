@@ -594,5 +594,19 @@
     "clientReview": true,
     "decorative": false,
     "title": "mrkt-cafe-the-pointe.jpg"
+  },
+  "a87614e6-4e3e-4e60-b324-f56ca7a73676.png": {
+    "alt": "The Burbank Portfolio",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Home splash wordmark; if the page also has this as an h1 text heading, make it decorative.",
+    "title": "the splash logo, one line (shown at 500-699px)"
+  },
+  "45123b2e-8a79-4d8e-9e87-9f70ef8cea80.png": {
+    "alt": "The Burbank Portfolio",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Home splash wordmark; if the page also has this as an h1 text heading, make it decorative.",
+    "title": "the splash logo, stacked (shown under 500px)"
   }
 }

@@ -37,12 +37,39 @@ const BG_TAG_RE =
 export function annotateAlts(template: string, values: Map<string, SlotValue>): string {
   return template.replace(
     BG_TAG_RE,
-    (tag, name: string, attrs: string, key: string, rest: string) => {
+    (tag, name: string, attrs: string, key: string, rest: string, at: number) => {
       const alt = values.get(key)?.alt?.trim();
       if (!alt || /\brole=/.test(tag)) return tag;
-      return `<${name}${attrs}${rest} role="img" aria-label="${escapeAttr(alt)}">`;
+      const label = `role="img" aria-label="${escapeAttr(alt)}"`;
+      // An img role makes its children presentational, so a link inside the
+      // picture would leave the accessibility tree (axe nested-interactive, on
+      // /properties' building cards, 2026-12-15). There the picture is named
+      // by an empty first child instead, and the links stay reachable.
+      if (hasInteractiveChild(template, name, at + tag.length)) {
+        return `${tag}<span ${label}></span>`;
+      }
+      return `<${name}${attrs}${rest} ${label}>`;
     },
   );
+}
+
+const INTERACTIVE_RE = /<(a|button|input|select|textarea)\b|\btabindex=/i;
+
+/** Whether the element whose opening tag ends at `from` holds a link, a
+ *  control or a tab stop, read up to its own closing tag. */
+function hasInteractiveChild(html: string, name: string, from: number): boolean {
+  const tags = new RegExp(`<(/?)${name}\\b[^>]*>`, "gi");
+  tags.lastIndex = from;
+  let depth = 1;
+  let end = html.length;
+  for (let m = tags.exec(html); m; m = tags.exec(html)) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) {
+      end = m.index;
+      break;
+    }
+  }
+  return INTERACTIVE_RE.test(html.slice(from, end));
 }
 
 /** Only an http(s) or root-relative URL reaches the markup. A slot's

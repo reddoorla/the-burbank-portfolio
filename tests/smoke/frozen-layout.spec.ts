@@ -28,6 +28,11 @@ for (const path of PAGES) {
           // Live's page starts at the window's corner and is exactly its width.
           content: [content.left, content.top + scrollY, content.width],
           sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          // Tailwind's preflight, if it reached the template, zeroes list
+          // margins and gives every element a solid zero border; live keeps
+          // the browser's 16px and none (measured 12-15).
+          listMargin: getComputedStyle(document.querySelector("footer ul")!).marginTop,
+          border: getComputedStyle(document.querySelector("#page-content div")!).borderTopStyle,
         };
       });
       expect(got).toEqual({
@@ -35,6 +40,8 @@ for (const path of PAGES) {
         lineHeight: "normal",
         content: [0, 0, 1280],
         sideways: 0,
+        listMargin: "16px",
+        border: "none",
       });
     },
   );
@@ -253,3 +260,102 @@ test(
     await context.close();
   },
 );
+
+// /properties' four property cards (src/lib/frozen-page/masonry.ts). Live's
+// runtime lays them out at every width; measured on live 12-15: the grid's
+// height and each card's [left, top, width] relative to the grid.
+const MASONRY: Record<number, [number, [number, number, number][]]> = {
+  390: [
+    2460,
+    [
+      [0, 0, 359],
+      [0, 820, 359],
+      [0, 1640, 359],
+      [0, 2050, 359],
+    ],
+  ],
+  900: [
+    1230,
+    [
+      [0, 0, 404],
+      [424, 0, 404],
+      [0, 820, 404],
+      [424, 820, 404],
+    ],
+  ],
+  1440: [
+    820,
+    [
+      [0, 0, 375],
+      [395, 0, 375],
+      [790, 0, 375],
+      [790, 410, 375],
+    ],
+  ],
+};
+
+test(
+  "/properties: the property cards take live's layout at 390, 900 and 1440, and a phone's without JS",
+  { tag: "@smoke" },
+  async ({ browser }) => {
+    const layout = async (width: number, javaScriptEnabled: boolean) => {
+      const context = await browser.newContext({
+        viewport: { width, height: 900 },
+        javaScriptEnabled,
+      });
+      const page = await context.newPage();
+      await page.goto("/properties");
+      if (javaScriptEnabled) await page.waitForTimeout(400);
+      const out = await page.evaluate(() => {
+        const g = document.querySelector<HTMLElement>("#page-block-5 .cagrid")!;
+        const gr = g.getBoundingClientRect();
+        return [
+          Math.round(gr.height),
+          [...g.children].map((c) => {
+            const b = c.getBoundingClientRect();
+            return [Math.round(b.left - gr.left), Math.round(b.top - gr.top), Math.round(b.width)];
+          }),
+        ];
+      });
+      await context.close();
+      return out;
+    };
+    for (const [width, want] of Object.entries(MASONRY)) {
+      expect(await layout(+width, true), `at ${width}px`).toEqual(want);
+    }
+    // No script yet on a phone: the same single column, so nothing shifts.
+    expect(await layout(390, false), "at 390px without JS").toEqual(MASONRY[390]);
+  },
+);
+
+// The splash logo on `/` swaps by its own width, as live's media loader does
+// (`data-swaps="700,500"`). Measured on live 12-15: the stacked cut at 390 and
+// 600 (logo 299 and 492px wide), the one-line cut at 720 (602px), the desktop
+// logo from 834 (707px).
+const LOGO: [number, string, string][] = [
+  [390, "45123b2e", "52.0588%"],
+  [600, "45123b2e", "52.0588%"],
+  [720, "a87614e6", "9.625%"],
+  [834, "b9524c8e", "18.75%"],
+  [1440, "b9524c8e", "18.75%"],
+];
+
+test("the splash logo takes live's cut at each width", { tag: "@smoke" }, async ({ page }) => {
+  for (const [width, file, ratio] of LOGO) {
+    await open(page, "/", width);
+    const got = await page.evaluate(() => {
+      const el = document.querySelector<HTMLElement>("[data-rd-swap]")!;
+      return [
+        getComputedStyle(el).backgroundImage,
+        getComputedStyle(el.querySelector(".mediaRatio")!).paddingBottom,
+        el.getBoundingClientRect().width,
+      ] as const;
+    });
+    expect(got[0], `logo file at ${width}px`).toContain(file);
+    // padding-bottom resolves to px: the ratio of the logo's own width.
+    expect(parseFloat(got[1]) / got[2], `logo ratio at ${width}px`).toBeCloseTo(
+      parseFloat(ratio) / 100,
+      3,
+    );
+  }
+});

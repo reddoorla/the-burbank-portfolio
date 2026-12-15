@@ -1,6 +1,6 @@
 {
-  "ref": "https://www.thetowerburbank.com",
-  "cand": "http://localhost:5173",
+  "ref": "https://www.theburbankportfolio.com",
+  "cand": "http://localhost:4173",
   "matrix": [
     1440,
     900,
@@ -10,10 +10,10 @@
   "threshold": 0.1,
   "maxHeightDelta": 0.05,
   "scrollPageTime": 250,
-  "refMark": "26c9ecb9-bc35-4562-8155-fadfee8df2b2",
+  "refMark": "48547cc1-bd7a-48ac-b9bd-b3a23118e374",
   "candMark": "_app/immutable",
   "selfHosts": [
-    "the-tower-burbank.netlify.app"
+    "the-burbank-portfolio.netlify.app"
   ],
   "pages": {
     "home": {
@@ -23,6 +23,51 @@
       "published": "/",
       "anchors": [],
       "spec": "home",
+      "group": "nav"
+    },
+    "properties": {
+      "uid": "properties",
+      "ref": "/properties",
+      "cand": "/properties",
+      "published": "/properties",
+      "anchors": [],
+      "spec": "properties",
+      "group": "nav"
+    },
+    "amenities": {
+      "uid": "amenities",
+      "ref": "/amenities",
+      "cand": "/amenities",
+      "published": "/amenities",
+      "anchors": [],
+      "spec": "amenities",
+      "group": "nav"
+    },
+    "burbank": {
+      "uid": "burbank",
+      "ref": "/burbank",
+      "cand": "/burbank",
+      "published": "/burbank",
+      "anchors": [],
+      "spec": "burbank",
+      "group": "nav"
+    },
+    "3800-alameda": {
+      "uid": "3800-alameda",
+      "ref": "/3800-alameda",
+      "cand": "/3800-alameda",
+      "published": "/3800-alameda",
+      "anchors": [],
+      "spec": "3800-alameda",
+      "group": "nav"
+    },
+    "central-park": {
+      "uid": "central-park",
+      "ref": "/central-park",
+      "cand": "/central-park",
+      "published": "/central-park",
+      "anchors": [],
+      "spec": "central-park",
       "group": "nav"
     }
   }

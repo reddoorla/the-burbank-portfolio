@@ -1427,6 +1427,24 @@
       "bytes": 16088,
       "sha256": "a6fd650455f3fa5a4d7fb44ab703a81e46831d8dc0ecfb05c4f72413cacf6fac",
       "type": "application/font-woff2"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/a87614e6-4e3e-4e60-b324-f56ca7a73676.png",
+      "notCommitted": true,
+      "bytes": 39412,
+      "sha256": "9938567f224e6420da7563e8b38967592ab5d3298bdd645f8d6540b95bea1106",
+      "type": "image/png",
+      "title": "a87614e6-4e3e-4e60-b324-f56ca7a73676.png",
+      "note": "fetched 2026-12-15: the splash logo's mobile swap (data-swaps 700/500), loaded only below 700px, so the 1440 capture missed it"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/45123b2e-8a79-4d8e-9e87-9f70ef8cea80.png",
+      "notCommitted": true,
+      "bytes": 50011,
+      "sha256": "43fedc1a89117d0820bc6e61f4ae7971d5bcd8494f55a86389e77cae3d0b7531",
+      "type": "image/png",
+      "title": "45123b2e-8a79-4d8e-9e87-9f70ef8cea80.png",
+      "note": "fetched 2026-12-15: the splash logo's mobile swap (data-swaps 700/500), loaded only below 700px, so the 1440 capture missed it"
     }
   ],
   "failed": []

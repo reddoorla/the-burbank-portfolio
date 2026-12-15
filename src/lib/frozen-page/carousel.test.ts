@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { hydrateCarousels, FADE_MS, AUTO_MS, READY_CAP_MS } from "./carousel";
+import { hydrateCarousels, holdTallest, FADE_MS, AUTO_MS, READY_CAP_MS } from "./carousel";
 import { frozenArtifacts } from "./artifacts";
 
 // The freeze's own shape, reproduced exactly: an active slide carrying
@@ -582,4 +582,28 @@ describe("the artifacts the hydration depends on", () => {
       );
     },
   );
+});
+
+// This site's sliders are all one height today (measured 2026-12-15: every
+// slide of every slider matches at 320, 390, 900 and 1440), so the browser
+// test cannot see the hold go. An editor lengthening one amenity's text is
+// the case it guards: the track must hold the tallest slide's height.
+describe("holdTallest", () => {
+  beforeEach(() => {
+    document.body.innerHTML = markup(3);
+  });
+
+  it("holds the track at its tallest slide's height, and puts each slide back", () => {
+    const track = document.querySelector<HTMLElement>(".caslider")!;
+    const slides = els();
+    const tall = [300, 520, 410];
+    vi.spyOn(track, "getBoundingClientRect").mockImplementation(() => {
+      const shown = slides.findIndex((el) => el.style.display === "block");
+      return { height: tall[shown] ?? 0 } as DOMRect;
+    });
+    const before = slides.map((el) => el.getAttribute("style"));
+    holdTallest(track, slides);
+    expect(track.style.minHeight).toBe("520px");
+    expect(slides.map((el) => el.getAttribute("style"))).toEqual(before);
+  });
 });

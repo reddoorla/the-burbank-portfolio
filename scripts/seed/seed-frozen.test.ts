@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  assetsBySha,
   buildSlots,
   originalFile,
   pageData,
@@ -117,6 +118,25 @@ describe("the frozen seed", () => {
     }
   });
 
+  it("refuses to seed a page while one of its images has no upload", () => {
+    // A seed run with a failed upload must stop, not write the page with an
+    // empty image field, which would publish a hole where live has a picture.
+    const home = pages.find((p) => p.uid === "home")!;
+    const missing: string = originalFile(
+      home.manifest.slots.find((s: { key: string }) => s.key === "h.i0").url,
+    );
+    const partial = new Map(assetsByFile);
+    partial.delete(missing);
+    expect(() =>
+      buildSlots({
+        template: home.template,
+        manifest: home.manifest,
+        assetsByFile: partial,
+        altText,
+      }),
+    ).toThrow(`${missing} is not uploaded`);
+  });
+
   it("gives a decorative image an empty alt and every other image its written alt", () => {
     const seen = { decorative: 0, named: 0 };
     for (const page of pages) {
@@ -160,5 +180,25 @@ describe("the frozen seed", () => {
         expect(slot.image.url!.includes("&rect="), slot.key).toBe(cropped);
       }
     }
+  });
+});
+
+describe("assetsBySha", () => {
+  // A re-run must find every asset the last run uploaded, or it uploads all of
+  // them again: the seed's only dedupe is the sha256 in an asset's notes.
+  const hash = "a".repeat(64);
+  const seeded = {
+    id: "x1",
+    notes: `sha256:${hash} · seeded from https://example.invalid/a.png · alt for client review`,
+  };
+  const other = { id: "x2", notes: "uploaded by hand" };
+  const bare = { id: "x3" };
+
+  it("finds an upload by the sha256 its notes carry", () => {
+    expect(assetsBySha([seeded, other, bare]).get(hash)).toBe(seeded);
+  });
+
+  it("indexes only the assets whose notes carry a sha256", () => {
+    expect([...assetsBySha([seeded, other, bare]).keys()]).toEqual([hash]);
   });
 });

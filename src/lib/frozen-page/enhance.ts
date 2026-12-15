@@ -154,6 +154,18 @@ export const FROZEN_ENHANCE_CSS = [
   // `custom_0a61e9db`; FrozenPage.svelte). A keyboard user who tabs into it
   // sees it.
   "nav.rd-nav-hidden{opacity:0!important}nav.rd-nav-hidden:focus-within{opacity:1!important}",
+  // The splash logo on `/` (`data-rd-swap`): live's media loader swaps it by
+  // the logo's own width, to a one-line cut under 700px and a stacked one
+  // under 500px (`data-swaps="700,500"`, ratios 9.625% and 52.06%; measured
+  // 12-15 from 320 to 1440). The logo's block is exactly as wide as the logo
+  // below 900px, so a container query on it reads the same width.
+  ".block-content:has(>[data-rd-swap]){container-type:inline-size}@container (width < 700px){[data-rd-swap]{background-image:var(--rd-swap-700)!important}[data-rd-swap]>.mediaRatio{padding-bottom:9.625%!important}}@container (width < 500px){[data-rd-swap]{background-image:var(--rd-swap-500)!important}[data-rd-swap]>.mediaRatio{padding-bottom:52.0588%!important}}",
+  // /properties' masonry grid (masonry.ts): the freeze holds its 1440
+  // positions, three columns at every width. Under 600px of grid, live's
+  // runtime stacks the cards full width, 20px apart; this gives that layout
+  // before any script runs, so a phone does not shift when masonry.ts lays
+  // the grid out again (to the same place). Wider, masonry.ts places them.
+  ".block-sub-item-container:has(>.cagrid[data-masonry-execref]){container-type:inline-size}@container (width < 600px){.cagrid[data-masonry-execref]{height:auto!important}.cagrid[data-masonry-execref]>.cagriditem{position:static!important;width:100%!important;margin:0 0 20px!important;transform:none!important;top:auto!important;left:auto!important}}",
   // In the open mobile menu live's script swaps the links to their `-m`
   // classes (weight 400, 20px padding, no margin); give the frozen links the
   // same styles at the stylesheet's own mobile breakpoint.

@@ -62,6 +62,31 @@ describe("styleTag", () => {
       expect(decorative!.hasAttribute("aria-label")).toBe(false);
     });
 
+    it("names a picture that holds a link by a first child, so the link stays reachable", () => {
+      // /properties' building cards: a background photograph wrapping the
+      // building's link. An img role there hides the link (axe nested-interactive).
+      const card =
+        `<div id="card" style="background-image:url(⟦i:s4.i0⟧)"><div><div>x</div></div>` +
+        `<a href="http://thepinnacleburbank.com/">The Pinnacle</a></div>` +
+        `<div id="after" style="background-image:url(⟦i:s4.i1⟧)"><div></div></div><a href="/x">x</a>`;
+      const out = substitute(
+        card,
+        new Map([
+          ["s4.i0", { url: "https://images.prismic.io/a.jpg", alt: "The Pinnacle" }],
+          ["s4.i1", { url: "https://images.prismic.io/b.jpg", alt: "Lobby" }],
+        ]),
+      );
+      const doc = new DOMParser().parseFromString(out, "text/html");
+      const holder = doc.getElementById("card")!;
+      expect(holder.hasAttribute("role")).toBe(false);
+      const name = holder.firstElementChild!;
+      expect(name.getAttribute("role")).toBe("img");
+      expect(name.getAttribute("aria-label")).toBe("The Pinnacle");
+      expect(name.textContent).toBe("");
+      // A link after the element's own closing tag is not inside it.
+      expect(doc.getElementById("after")!.getAttribute("role")).toBe("img");
+    });
+
     it("leaves an image with no slot value unnamed", () => {
       const out = substitute(tpl, new Map());
       expect(out).not.toContain("role=");
