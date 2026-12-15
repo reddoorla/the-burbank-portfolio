@@ -809,3 +809,76 @@ Usage: $8.70, 739/71824 tokens, 22114448/447544 cache, rate limit allowed (sessi
 **Review, three rounds, Opus.** Round 1 (two reviewers) was dirty: the "never blocks" finding above, and an unfilled proof table in the PR body, which a concurrent edit had just filled. Round 2 (one reviewer, on the fix) was dirty: the journal pointed at warning-version runs the body did not list yet. Its minors were folded in: a timeout for the check step, and hedged wording on what turns the job red and on Renovate. Round 3 (one reviewer, on the round-2 fix) was clean. Its three wording minors were folded in: a continued step's conclusion reads success, so "a failed step" was wrong, the timeout meant is the job's, and the exit code in the annotation is N, not 1.
 
 Usage: $8.15, 7516/47861 tokens, 24232386/361003 cache, rate limit allowed (session_013FT5PEB99BvUF36zE3FyjE, at 1:51pm PT; it also ran #2319's sixth round and landing)
+
+## 2026-12-15 — The Burbank Portfolio's six pages served frozen, from the Tower's pipeline (P1-145, `claude/p1-145-frozen`)
+
+The operator decided on 12-14 that every TBP site is served as its live Blux pages' own markup and stylesheet, with each visible text and image bound to a Prismic `frozen_page` slot. This branch ports the Tower's pipeline (reddoorla/the-tower-burbank `main` at `2cfdd12`) to `/`, `/properties`, `/amenities`, `/burbank`, `/3800-alameda` and `/central-park`. It sits on the model PR (#4), whose CI cannot pass until the operator publishes the Migration release: the Content API refuses an `at(my.frozen_page.uid, …)` query until a document of the type is published, so every prerender fails with a ParsingError. The two are a deadlock only he can break.
+
+**Header and footer slots are per page, and the building pages have separate templates.** Both because the pages differ where they look shared: `/central-park`'s footer writes its phone numbers and emails differently from the other five, so a shared chrome document would have rewritten one page's live copy to match another's.
+
+**What the gate found that the freeze missed.** Live's runtime does two things after load that a 1440px capture cannot hold. `/properties`' building cards sit in a masonry grid laid out by script. Frozen at three columns, a phone got three slivers (gate `local1`: 51–62% mismatch, Δh 33–67% at 390, 834 and 900). `masonry.ts` ports live's arithmetic, including its odd left offsets (`+6.6667px`, `+13.3333px`, not the `+10px`/`+20px` my first test assumed; I corrected the test, not the code). A container query gives the one-column layout without JS. Geometry now matches live at ten widths. The splash logo swaps to a wide cut under 700px and a stacked one under 500px; the freeze held only the desktop cut. Two more images were fetched from live's CDN and added as slots; geometry matches at 14 widths.
+
+**Beliefs corrected on contact.**
+
+- The native brief said the splash had no `h1`. It has one ("13 Buildings / 3,200,000 SF / Endless Possibilities"), and the frozen page keeps it as the only one.
+- `/amenities` failed at 17–37% on three bands, and I spent a long stretch looking for the page's fault. It was the instrument's: page-diff's Playwright 1.66 launches the Chromium 160 headless shell, which sets variable Montserrat at weight 500 about 5% wider (295px against 281 for the same line on live). Full Chromium 160 and Chromium 158 give 282.76 on both sides. On full Chromium the band passes at 4.5%. Along the way I found a real defect: `app.css` declared one Montserrat face over 300–600, where live declares one per weight and has no 300, so live's `font-weight:300` rules render at 400. Fixed. I first wrote a comment claiming this fix explained the 160 gap. It does not, and the comment was corrected before commit.
+- The logo test failed with `url('')` after I regenerated the fixtures. The cause was the fake Prismic, which reads its fixtures once at startup. Restart it after every seed.
+- Axe found two serious issues the Tower's pipeline carries in principle. `/burbank`'s building links were at 2.36:1, live's colour on white, now darkened in hue to 4.69:1. `/properties`' building cards are photographs wrapping a link, and `annotateAlts` gave the wrapper `role="img"`, which makes its children presentational, so the links left the accessibility tree. Such a picture is now named by an empty first child. The Tower has the same gap where an image wraps a link.
+
+**Mutations.** Fourteen unit mutants and seventeen browser mutants end red, counting S5 among the browser ones although its killing test runs in jsdom. Four survived at first.
+
+- The seed's sha lookup and a skipped upload each got a seed test.
+- Emptying the `frozen-ua` revert got preflight assertions measured against live: a footer list margin of 16px and no border on `#page-content` divs.
+- Montserrat was not a missing test but a weak one. The first mutant removed one face and survived, and I enlarged it to all six instead of strengthening the test. Review round 1 caught that, and the test now checks the face weights are exactly 400, 500 and 600.
+- Turning off `holdTallest` is equivalent on this content: every slide of every slider measured the same height at 320, 390, 900 and 1440. It now has a jsdom test with slides of unequal height, which kills it. That is the case an editor creates by lengthening one amenity's text.
+
+**Gate, 12-15.** Stock page-diff `local1`: 89 of 128 regions. After the fixes, pinned read on full Chromium: 120 of 128. The eight that fail are the splash video's frame (0.0–0.1% with media neutralised) and `/burbank`'s map (OpenFreeMap tiles in place of Google's, the ledgered patch). The P5 gates run on the deploy preview after the operator publishes.
+
+**Round-1 screenshots, 12-15.** Set beside live at 390, they showed `/`'s footer without its logo. The cause was the Tower's preflight revert, `all:revert` on every element in the frozen page. It also reverts SVG presentation attributes, so every path's `d` computed to `none`. The footer logo and the slider arrows' icon sprite drew nothing on all six pages. The revert now stops at the `<svg>`, and a smoke test checks every path on every page. The matching gate passed every region with this defect in place, because a 450×31 logo and two 32px arrows are too small a share of a band. Only the side-by-side pictures showed it. Total smoke after the fix: 82 passed.
+
+**Review round 1, 12-15: dirty.** Three Opus lenses: code and wiring, the visitor's view against live, and records and tests. They found four majors.
+
+- **Client-side navigation skipped every hydration step.** The nav's links are same-origin, so SvelteKit's router followed them and reused the `FrozenPage` component, and `onMount` never ran for the new page. Clicking from `/burbank` to `/amenities` left four inert sliders. Every gate and test so far loaded pages fresh, so none could see it. The fix is a `{#key data.uid}`.
+- **Background pictures holding text took `role="img"`.** That covered the hero `section` around each interior page's only `h1`. Chrome keeps an img's children in the tree, so axe passed, but the role makes them presentational and WebKit drops them. The span form now covers any picture with content.
+- **The Montserrat test could not fail** (the mutation story above).
+- **The open mobile menu clipped the logo at 320–360.** Live swaps the links to block-level `-m` classes; the freeze kept the inline-block ones.
+
+CodeQL also flagged live's inline scripts inside the reference capture. The page copies are now `.html.txt`. A real double-unescape in a test helper was fixed. The records had six errors, all corrected:
+
+- the Cloudflare-emails patch does nothing on this site;
+- the slider count was 20 combinations, not 30;
+- a test name was wrong;
+- the alt count did not split out the 9 decorative files;
+- the spec said "one region";
+- the PR said "two more" and listed three.
+
+The mutants for each fix were seen red. My first mutant for the key fix was malformed, an `{#if}` closed by `{/key}`, which fails to compile and so proves nothing. It was redone by removing the key.
+
+## 2026-12-15 — The Burbank Portfolio: review round 2's minors folded, round 3 clean (P1-145, `claude/p1-145-frozen`)
+
+A continuation session (the first handed off at 300k context) folded round 2's minors and had the fold reviewed on its own.
+
+**What changed, and why.** A visitor going Back to a page they had scrolled no longer sees the blocks on screen fade in, and the blocks above them are no longer left hidden until scrolled back to. A Prismic preview refresh now re-hydrates the page, because both routes key `FrozenPage` on the load result (`{#key data}`), not the uid; the refresh keeps the uid, so `{@html}` used to swap the DOM under sliders and a map that never re-bound. `/privacy` no longer names Vimeo: the policy names every embed host the CSP admits, and the CSP admitted `player.vimeo.com` and `*.vimeocdn.com` for starter components no page uses. Two tests that could not fail now can: the Montserrat test asks for a face covering Latin capital A at each of 400, 500 and 600, and the menu test fails on a closed menu.
+
+**The reveal fix took two tries.** The fixer moved the fold reading from `onMount` into `afterNavigate`, which SvelteKit's source runs after it restores the scroll. Its new test passed, and so did the old code: the test read opacity, and opacity is 1 again once the fade has run. With the test changed to read the `rd-fx-wait` and `rd-fx-run` classes, which stay, the old code failed with 8 blocks armed. The fixer's code then failed with 6. A logged run in which Back came straight after the click read scrollY 0 in the callback and 3000 a moment later. Round 3's reviewer, Back after a 500ms stay, read 3000 in the callback, as the source orders it. The fold therefore arms nothing on a `popstate` navigation. A Back is a page the visitor has seen, so nothing is lost. A fresh load still arms 7 blocks on `/amenities`, and a client-side visit to `/burbank` arms 5.
+
+**Beliefs corrected.** The 2026-12-15 entry above says the round-1 Montserrat test "now checks the face weights are exactly 400, 500 and 600". It did, but that killed only R3, the range face. A set of weights still let a deleted latin 500 face through: Latin text would have drawn 500 from another face. That mutant (F1) is red now. The same entry says "Four survived at first" and lists two seed tests under one bullet. In the PR's table that is one row, M12 (the sha lookup), plus M12b (a skipped upload), which was a test added and never a survivor. So three mutants survived on the first run, plus M12b's untested case.
+
+**Mutants, all red:** F1, the latin 500 face deleted; F2, the menu left closed; F3, the `[uid]` route keyed on `data.uid` (and the home route, after round 3); F4, the reveal back in `onMount`; F5, the reveal in `afterNavigate` without the popstate skip; F6, the CSP admitting `player.vimeo.com`.
+
+**Review round 3, on the fold commit alone (`c245992`): clean.** One Opus agent, reviewing the previous fix only. It found two minors, both prose, and both are folded:
+
+- the reveal comment stated the timing as a fact, when measurements disagree;
+- one LEDGER line still named `{#key data.uid}`.
+
+Nits:
+
+- The home route's key was untested. It now has a test case.
+- No test checks that the reveal still arms on a fresh load. That gap predates the fold.
+- A click on the page's own nav link now remounts the page, which matches live's full reload.
+
+The reviewer confirmed that hash links (Contact Us), `replaceState` and Back from a hash keep the same DOM node, and that the CSP change touches nothing that ships.
+
+**Checks.** `pnpm verify` is green: 850 unit tests and 74 `@smoke` tests. `frozen-layout.spec.ts` passes 32 of 32. The Back test passed 5 of 5 on repeat.
+
+**Fixtures without re-encoding.** The seed's `--fixtures` run needs the three films to hash as the uploaded ones do. A fresh ffmpeg encode will not, and a mismatch would upload a fourth copy for real. This session downloaded the uploaded files from the Asset API by filename instead. All three sha256 matched the assets' notes, and the run uploaded 0 of 99.

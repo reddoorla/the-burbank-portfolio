@@ -2,8 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" />
+    <!-- The Burbank Portfolio's own icon (matching/spec/capture/, sha256 pinned
+         in tests/smoke/favicon.spec.ts). Live links w:96 and w:192 renditions,
+         and the builder serves the same 64x64 file for both, so that is the size. -->
+    <link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" sizes="64x64" />
     <link rel="apple-touch-icon" href="%sveltekit.assets%/favicon.png" />
+    <link
+      rel="preload"
+      href="%sveltekit.assets%/fonts/montserrat-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta name="viewport" content="width=device-width" />
     <!-- The no-JS half of the scroll reveal's first-paint hidden state (app.css,
          `[data-reveal]`). With scripting off this style applies and every

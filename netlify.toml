@@ -27,3 +27,18 @@
     for = "/_app/immutable/*"
     [headers.values]
         Cache-Control = "public, max-age=31536000, immutable"
+
+# Live's retired tower pages answer 301 to the home page (measured on the Blux
+# site, 2026-12-15); tests/smoke/site-routes.spec.ts and
+# scripts/redirects.test.ts pin them.
+[[redirects]]
+    from = "/tower-01"
+    to = "/"
+    status = 301
+    force = true
+
+[[redirects]]
+    from = "/tower-02"
+    to = "/"
+    status = 301
+    force = true

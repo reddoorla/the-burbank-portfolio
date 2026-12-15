@@ -1,0 +1,588 @@
+{
+  "site": "amenities",
+  "uid": "home",
+  "title": "Amenities - The Burbank Portfolio",
+  "metaTitle": "Amenities",
+  "metaImageUrl": "http://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/cc87f7d3-1e92-4485-b33b-99e6ab5d9aba.jpg",
+  "fontLinks": [
+    "https://fonts.googleapis.com/css?family=Montserrat:500,regular,600&display=swap"
+  ],
+  "slots": [
+    {
+      "key": "h.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:996/24f4b58f-5048-4b31-9770-e4b00545149f.png",
+      "section": "h"
+    },
+    {
+      "key": "s0.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1921/cc87f7d3-1e92-4485-b33b-99e6ab5d9aba.jpg",
+      "section": "s0"
+    },
+    {
+      "key": "s0.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s0"
+    },
+    {
+      "key": "h.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:101/b556827f-e416-4a69-b0c0-c9a05082177c.png",
+      "section": "h"
+    },
+    {
+      "key": "s1.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s1"
+    },
+    {
+      "key": "s1.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:5966/8ebaa3cf-2293-4dab-bbda-2383257573d3.jpg",
+      "section": "s1"
+    },
+    {
+      "key": "s2.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1672/f330a814-91c2-4707-8a77-184dd574cd4c.jpg",
+      "section": "s2"
+    },
+    {
+      "key": "s2.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s2"
+    },
+    {
+      "key": "s3.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s3"
+    },
+    {
+      "key": "s3.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1617/8bd4e4d8-526e-44fa-a71b-9810a14747c9.jpg",
+      "section": "s3"
+    },
+    {
+      "key": "h.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:101/b556827f-e416-4a69-b0c0-c9a05082177c.png",
+      "section": "h"
+    },
+    {
+      "key": "s4.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:6000/2d197391-f25f-487c-94c7-ca607b5e6bda.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1043/84b31e8a-fe26-48fe-8dc0-e4a01d948097.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i3",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1043/785b8d04-b5e5-4a9e-84c0-e2d70f847d79.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i4",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i5",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:2533/d8bc46fd-bf51-4aa8-be17-4ea0a8198b55.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i6",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1043/263ee2e1-a664-4461-9fd9-e6b467d3a6d8.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i7",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1043/ba5a53a5-de1c-444f-9825-bbb44b00ebd7.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i8",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i9",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1043/495fbae9-4fe2-461e-b998-e753a9bd2625.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i10",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:5464/cce42e71-cd6d-40e0-acfe-525c8fee41ff.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s4.i11",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1043/93d28ce8-38d6-4f0e-9884-e118422e2c2d.jpg",
+      "section": "s4"
+    },
+    {
+      "key": "s5.i0",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:5967/f35619c2-dc30-41c0-b163-b43eb471a90e.jpg",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i1",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i2",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1920/77d78bb9-95d8-403d-a13f-2747ad0820e5.jpg",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i3",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i4",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:5000/6d0f58b1-346f-460e-a2e7-0d2eef451419.jpg",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i5",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i6",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:3800/f3fd2bf5-ddd7-4923-a639-f93a2bea5e7e.jpg",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i7",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i8",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:3800/343e3678-0e18-4007-8b73-53ff4c0d30d2.jpg",
+      "section": "s5"
+    },
+    {
+      "key": "s5.i9",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:51/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "section": "s5"
+    },
+    {
+      "key": "h.i3",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:101/b556827f-e416-4a69-b0c0-c9a05082177c.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i4",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:96/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i5",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:192/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "section": "h"
+    },
+    {
+      "key": "h.i6",
+      "kind": "image",
+      "url": "//d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:192/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "section": "h"
+    },
+    {
+      "key": "h.t0",
+      "kind": "text",
+      "text": "<!DOCTYPE html>",
+      "section": "h"
+    },
+    {
+      "key": "h.t1",
+      "kind": "text",
+      "text": "Properties",
+      "section": "h"
+    },
+    {
+      "key": "h.t2",
+      "kind": "text",
+      "text": "Amenities",
+      "section": "h"
+    },
+    {
+      "key": "h.t3",
+      "kind": "text",
+      "text": "Burbank",
+      "section": "h"
+    },
+    {
+      "key": "h.t4",
+      "kind": "text",
+      "text": "Contact Us",
+      "section": "h"
+    },
+    {
+      "key": "s0.t0",
+      "kind": "text",
+      "text": "Amenities",
+      "section": "s0"
+    },
+    {
+      "key": "h.t5",
+      "kind": "text",
+      "text": "Four on-site health clubs.",
+      "section": "h"
+    },
+    {
+      "key": "h.t6",
+      "kind": "text",
+      "text": "Assorted dining options.",
+      "section": "h"
+    },
+    {
+      "key": "h.t7",
+      "kind": "text",
+      "text": "Every amenity within your reach.",
+      "section": "h"
+    },
+    {
+      "key": "s1.t0",
+      "kind": "text",
+      "text": "FIT Health Club",
+      "section": "s1"
+    },
+    {
+      "key": "s1.t1",
+      "kind": "text",
+      "text": "Never break your commitment with our network of health clubs, offering up-to-date equipment, group classes, and personal training options.",
+      "section": "s1"
+    },
+    {
+      "key": "s1.t2",
+      "kind": "text",
+      "text": "FIT Health Club Website",
+      "section": "s1"
+    },
+    {
+      "key": "s2.t0",
+      "kind": "text",
+      "text": "The Well",
+      "section": "s2"
+    },
+    {
+      "key": "s2.t1",
+      "kind": "text",
+      "text": "Beauty and wellness services exclusive to tenants offering massages, blow outs, and more at your convenience.",
+      "section": "s2"
+    },
+    {
+      "key": "s2.t2",
+      "kind": "text",
+      "text": "The Well App",
+      "section": "s2"
+    },
+    {
+      "key": "s3.t0",
+      "kind": "text",
+      "text": "Dining and Coffee",
+      "section": "s3"
+    },
+    {
+      "key": "s3.t1",
+      "kind": "text",
+      "text": "Get your buzz at a coffee bar, or fill  up at our commissaries, conveniently located within our portoflio.",
+      "section": "s3"
+    },
+    {
+      "key": "h.t8",
+      "kind": "text",
+      "text": "AMENITY RICH PROPERTIES, ALL FOR YOU",
+      "section": "h"
+    },
+    {
+      "key": "s4.t0",
+      "kind": "text",
+      "text": "Day-to-Day Convenience",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t1",
+      "kind": "text",
+      "text": "Day Care Facility",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t2",
+      "kind": "text",
+      "text": "Dry Cleaning",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t3",
+      "kind": "text",
+      "text": "Screening Rooms",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t4",
+      "kind": "text",
+      "text": "Carwash",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t5",
+      "kind": "text",
+      "text": "24/7 Security",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t6",
+      "kind": "text",
+      "text": "On The Go",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t7",
+      "kind": "text",
+      "text": "Access to Freeways",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t8",
+      "kind": "text",
+      "text": "Public Transportation",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t9",
+      "kind": "text",
+      "text": "Bike Paths",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t10",
+      "kind": "text",
+      "text": "Valet Parking",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t11",
+      "kind": "text",
+      "text": "EV Charging Stations",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t12",
+      "kind": "text",
+      "text": "Work Easy, ",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t13",
+      "kind": "text",
+      "text": "Play Easy",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t14",
+      "kind": "text",
+      "text": "Outdoor Wifi",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t15",
+      "kind": "text",
+      "text": "Outdoor/Indoor Seating",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t16",
+      "kind": "text",
+      "text": "Lush Landscaping",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t17",
+      "kind": "text",
+      "text": "Recreational Areas",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t18",
+      "kind": "text",
+      "text": "Arcade",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t19",
+      "kind": "text",
+      "text": "Art Installations",
+      "section": "s4"
+    },
+    {
+      "key": "s4.t20",
+      "kind": "text",
+      "text": "Outdoor Entertainment/Music",
+      "section": "s4"
+    },
+    {
+      "key": "s5.t0",
+      "kind": "text",
+      "text": "FIT Health Club",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t1",
+      "kind": "text",
+      "text": "Media Studios",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t2",
+      "kind": "text",
+      "text": "Valet",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t3",
+      "kind": "text",
+      "text": "The Tower",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t4",
+      "kind": "text",
+      "text": "Commissary",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t5",
+      "kind": "text",
+      "text": "Media Studios",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t6",
+      "kind": "text",
+      "text": "MRKT Cafe",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t7",
+      "kind": "text",
+      "text": "The Pointe",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t8",
+      "kind": "text",
+      "text": "Olive &amp; Thyme",
+      "section": "s5"
+    },
+    {
+      "key": "s5.t9",
+      "kind": "text",
+      "text": "The Pinnacle",
+      "section": "s5"
+    },
+    {
+      "key": "s6.t0",
+      "kind": "text",
+      "text": "Come be a part of it.",
+      "section": "s6"
+    },
+    {
+      "key": "h.t9",
+      "kind": "text",
+      "text": "Leasing Team",
+      "section": "h"
+    },
+    {
+      "key": "h.t10",
+      "kind": "text",
+      "text": "Todd Doney",
+      "section": "h"
+    },
+    {
+      "key": "h.t11",
+      "kind": "text",
+      "text": "213.613.3330",
+      "section": "h"
+    },
+    {
+      "key": "h.t12",
+      "kind": "text",
+      "text": "Todd.Doney@cbre.com",
+      "section": "h"
+    },
+    {
+      "key": "h.t13",
+      "kind": "text",
+      "text": "Lic. 00852254",
+      "section": "h"
+    },
+    {
+      "key": "h.t14",
+      "kind": "text",
+      "text": "Doug Marlow",
+      "section": "h"
+    },
+    {
+      "key": "h.t15",
+      "kind": "text",
+      "text": "818.502.6707",
+      "section": "h"
+    },
+    {
+      "key": "h.t16",
+      "kind": "text",
+      "text": "Doug.Marlow@cbre.com",
+      "section": "h"
+    },
+    {
+      "key": "h.t17",
+      "kind": "text",
+      "text": "Lic. 00950434",
+      "section": "h"
+    }
+  ]
+}

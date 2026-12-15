@@ -1,0 +1,612 @@
+{
+  "0005736d-993c-4556-886e-bfa7f21808c6.jpg": {
+    "alt": "The Pointe, a mirrored-glass office tower at dusk, seen across an intersection",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building identity inferred from card order (each photo precedes its name/address); please confirm.",
+    "title": "the-pointe-exterior.jpg"
+  },
+  "036af301-b83f-4eeb-8629-24c63c165393.jpg": {
+    "alt": "Blue glass office facade seen from below against a pale sky",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Home card beside the 'Properties' link; if the whole card is a link labelled by that text, this could be decorative.",
+    "title": "glass-tower-facade.jpg"
+  },
+  "03b17e98-53a4-4ec6-b119-a823fc01a388.png": {
+    "alt": "",
+    "clientReview": true,
+    "decorative": true,
+    "note": "Decorative: white outline icon of the building beside the 'Specifications' stats, which are given as text. One of three animation frames.",
+    "title": "central-park-building-icon-2.png"
+  },
+  "09245988-cae8-4775-99c4-89e2ff4a975e.jpg": {
+    "alt": "The Capital Grille restaurant at the base of a brick and glass office tower, with a Worthe sign",
+    "clientReview": true,
+    "decorative": false,
+    "title": "central-park-capital-grille.jpg"
+  },
+  "0c455949-dd9d-45a5-90cd-012b87377e1b.jpg": {
+    "alt": "A bowler mid-throw at Pickwick Bowling under purple and blue lights",
+    "clientReview": true,
+    "decorative": false,
+    "title": "pickwick-bowling.jpg"
+  },
+  "140dc870-ea70-4a45-9511-f37204a35bbf.jpg": {
+    "alt": "Legendary Pictures' corner office at The Pointe, with a sofa, desk and floor-to-ceiling windows at sunset",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building identity inferred from card order (each photo precedes its name/address); please confirm.",
+    "title": "legendary-office-the-pointe.jpg"
+  },
+  "18a4b8ac-73e6-4f8f-8553-f3eb7d7d6879.png": {
+    "alt": "Stacking plan illustration of Central Park, a red and blue curved tower with floors labelled 1 to 15",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Text in image: floor labels 15, 14, 12, 11 ... 1 (no 13). If the plan has clickable floors, each needs its own label.",
+    "title": "central-park-stacking-plan.png"
+  },
+  "24f4b58f-5048-4b31-9770-e4b00545149f.png": {
+    "alt": "The Burbank Portfolio",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Header logo on every page and in the Central Park contact block. If it links home, 'The Burbank Portfolio' is the link's name.",
+    "title": "burbank-portfolio-wordmark-dark.png"
+  },
+  "263ee2e1-a664-4461-9fd9-e6b467d3a6d8.jpg": {
+    "alt": "A valet holds open the door of a black sedan for a woman in a parking garage",
+    "clientReview": true,
+    "decorative": false,
+    "title": "valet-parking.jpg"
+  },
+  "26d897db-58c4-444d-a195-9369a7c01b62.png": {
+    "alt": "",
+    "clientReview": true,
+    "decorative": true,
+    "note": "Decorative: thin divider line above headings, used on every page.",
+    "title": "short-rule.png"
+  },
+  "2abfdc00-e624-4f28-aff9-30d0af091932.png": {
+    "alt": "",
+    "clientReview": true,
+    "decorative": true,
+    "note": "Decorative: white filled building icon beside the 'Specifications' stats (given as text); one of three animation frames. If it is the only content of the 'Stacking Plan' link, it needs that name instead.",
+    "title": "3800-alameda-building-icon-3.png"
+  },
+  "2bf54351-5111-4e3c-a456-084070f0aa81.png": {
+    "alt": "Tesla, Burbank Town Center and Target logos",
+    "clientReview": true,
+    "decorative": false,
+    "note": "One image holds three logos, so the alt names all three.",
+    "title": "logos-tesla-burbank-town-center-target.png"
+  },
+  "2d197391-f25f-487c-94c7-ca607b5e6bda.jpg": {
+    "alt": "A young girl running across a playground with a green slide and climbing frame",
+    "clientReview": true,
+    "decorative": false,
+    "title": "day-care-playground.jpg"
+  },
+  "2db1c5e8-722a-49ac-a194-6489c84cd88b.png": {
+    "alt": "Hasbro and NBCUniversal logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-hasbro-nbcuniversal.png"
+  },
+  "2dd09346-cd4b-411f-bac6-d5d281f80b25.jpg": {
+    "alt": "Aerial view of Central Park, a red-brick office tower beside the freeway with mountains behind",
+    "clientReview": true,
+    "decorative": false,
+    "title": "central-park-aerial.jpg"
+  },
+  "343e3678-0e18-4007-8b73-53ff4c0d30d2.jpg": {
+    "alt": "Olive & Thyme at The Pinnacle: a bright café and market counter stocked with drinks and gifts",
+    "clientReview": true,
+    "decorative": false,
+    "title": "olive-and-thyme-the-pinnacle.jpg"
+  },
+  "35b2e0a1-f560-4dcb-966a-0895c634d816.jpg": {
+    "alt": "The Pointe lobby, with people passing a wood-slatted wall and reception desk",
+    "clientReview": true,
+    "decorative": false,
+    "title": "the-pointe-lobby.jpg"
+  },
+  "36698da4-da17-4d62-91be-6657a4ddd3d1.jpg": {
+    "alt": "Central Park lobby with elevators, a gold wave-patterned wall and a railed stairwell",
+    "clientReview": true,
+    "decorative": false,
+    "title": "central-park-lobby.jpg"
+  },
+  "38875bd9-4977-4c0f-b9d3-55c5a4d528d6.png": {
+    "alt": "Disney, ABC and Sony logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-disney-abc-sony.png"
+  },
+  "39e197a8-d0dc-4169-baaa-fa2c27e4ebbe.png": {
+    "alt": "",
+    "clientReview": true,
+    "decorative": true,
+    "note": "Decorative: white outline building icon beside the 'Specifications' stats, which are given as text. One of three animation frames.",
+    "title": "3800-alameda-building-icon-1.png"
+  },
+  "3c2840b5-5afb-42e2-825a-068e412e05ef.png": {
+    "alt": "Kinetic Content and Lighthearted Entertainment logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-kinetic-content-lighthearted.png"
+  },
+  "3fdb2cc4-aac4-4bc4-88db-419f0bf8ee76.png": {
+    "alt": "Yakumi and Don Cuco logos",
+    "clientReview": true,
+    "decorative": false,
+    "note": "The strip has an empty third slot.",
+    "title": "logos-yakumi-don-cuco.png"
+  },
+  "4377c76d-e830-4c11-b2a8-880e22e6f049.jpg": {
+    "alt": "Burbank skyline at sunset, office towers against the hills",
+    "clientReview": true,
+    "decorative": false,
+    "title": "burbank-skyline-hero.jpg"
+  },
+  "4872777a-6481-4387-a59b-74a79e0b87a0.png": {
+    "alt": "BevMo!, Costco Wholesale and Chipotle Mexican Grill logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-bevmo-costco-chipotle.png"
+  },
+  "495fbae9-4fe2-461e-b998-e753a9bd2625.jpg": {
+    "alt": "People playing giant outdoor chess on a courtyard board among trees",
+    "clientReview": true,
+    "decorative": false,
+    "title": "courtyard-giant-chess.jpg"
+  },
+  "4e664a5f-9f0e-422a-9517-1fc8a9669651.jpg": {
+    "alt": "Central Park, a red-brick and blue-glass curved office tower under a clear blue sky",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building identity inferred from card order (each photo precedes its name/address); please confirm.",
+    "title": "central-park-exterior.jpg"
+  },
+  "50231f12-2d23-483f-a4e1-bda7faac0f05.png": {
+    "alt": "Whole Foods Market, Trader Joe's and Sprouts Farmers Market logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-whole-foods-trader-joes-sprouts.png"
+  },
+  "510804a6-9620-4598-9b35-a2d8db6071a8.jpg": {
+    "alt": "The Tower, a tall office building at dusk with its name lit on a curved sign at the base",
+    "clientReview": true,
+    "decorative": false,
+    "title": "the-tower-exterior.jpg"
+  },
+  "52112262-5b11-492d-a251-1b40c810b143.jpg": {
+    "alt": "Media Studios campus: glass office buildings around a landscaped lawn and walkways",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building identity inferred from card order (each photo precedes its name/address); please confirm.",
+    "title": "media-studios-campus.jpg"
+  },
+  "521a8e94-49ae-403f-91f2-321140761d71.jpg": {
+    "alt": "Hasbro's office at Media Studios, a lounge with leather chairs, toys on display and mountain views",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building identity inferred from card order (each photo precedes its name/address); please confirm.",
+    "title": "hasbro-office-media-studios.jpg"
+  },
+  "61bd54e3-7532-4bf8-9b11-d2b2d8afcf6b.jpg": {
+    "alt": "PictureShop's office at The Tower, a lounge with magenta chairs, a leather sofa and large drum-shade lamps",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building identity inferred from card order (each photo precedes its name/address); please confirm.",
+    "title": "pictureshop-office-the-tower.jpg"
+  },
+  "62363503-8447-4337-9257-f952d2fc36d2.jpg": {
+    "alt": "Fremantle's office at The Tower, a kitchen and dining area with white chairs and mountain views",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building identity inferred from card order (each photo precedes its name/address); please confirm.",
+    "title": "fremantle-office-the-tower.jpg"
+  },
+  "67fee51b-6f8f-49c4-ba1e-791c8f37c63d.jpg": {
+    "alt": "Crowds and classic cars outside Bob's Big Boy at night under its lit sign",
+    "clientReview": true,
+    "decorative": false,
+    "title": "bobs-big-boy-car-show.jpg"
+  },
+  "690bfc06-ced8-4633-bd12-9d28d681d43a.png": {
+    "alt": "",
+    "clientReview": true,
+    "decorative": true,
+    "note": "Decorative: white outline building icon beside the 'Specifications' stats, which are given as text. One of three animation frames.",
+    "title": "central-park-building-icon-1.png"
+  },
+  "6b4aa9b7-3b0f-4884-a538-36a456535794.jpg": {
+    "alt": "Blue glass office facade seen from below against a pale sky",
+    "clientReview": true,
+    "decorative": false,
+    "title": "properties-hero-glass-facade.jpg"
+  },
+  "6d0f58b1-346f-460e-a2e7-0d2eef451419.jpg": {
+    "alt": "The Commissary at Media Studios, people serving themselves at a long buffet counter",
+    "clientReview": true,
+    "decorative": false,
+    "title": "commissary-media-studios.jpg"
+  },
+  "6da04f7c-5dfe-4a84-938b-d952fb3d9fbd.png": {
+    "alt": "FedEx, Hilton and Best Western logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-fedex-hilton-best-western.png"
+  },
+  "6f845180-11d5-4c94-98c2-0252a6b6914f.png": {
+    "alt": "Legendary, Hallmark Media and Walt Disney Animation Studios logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-legendary-hallmark-disney-animation.png"
+  },
+  "754e05e1-9d39-4adb-b0e3-e81986ee7f44.jpg": {
+    "alt": "Screening room with rows of red and wood seats facing a screen framed by red curtains",
+    "clientReview": true,
+    "decorative": false,
+    "title": "3800-alameda-screening-room.jpg"
+  },
+  "77d78bb9-95d8-403d-a13f-2747ad0820e5.jpg": {
+    "alt": "Valet at The Tower: an attendant holds open a black sedan's door for a woman in the garage",
+    "clientReview": true,
+    "decorative": false,
+    "title": "valet-the-tower.jpg"
+  },
+  "785b8d04-b5e5-4a9e-84c0-e2d70f847d79.jpg": {
+    "alt": "A man hand-washing a soapy black car",
+    "clientReview": true,
+    "decorative": false,
+    "title": "car-wash.jpg"
+  },
+  "795b9b03-87e0-4988-9eeb-e08e504f6435.jpg": {
+    "alt": "3800 Alameda, a white and green-glass tower above a low building with an Olive & Thyme storefront",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building identity inferred from card order (each photo precedes its name/address); please confirm.",
+    "title": "3800-alameda-exterior.jpg"
+  },
+  "7c92a7b8-f8d2-4f99-b942-20b2c5f62497.jpg": {
+    "alt": "Lobby with a curved white reception desk, lounge seating and a dark ceiling with recessed lights",
+    "clientReview": true,
+    "decorative": false,
+    "title": "3800-alameda-building-lobby.jpg"
+  },
+  "82550993-e84c-4bb8-9a31-7715d8a0f4ca.jpg": {
+    "alt": "The Pinnacle courtyard: people talking under a vine-covered pergola with stone columns",
+    "clientReview": true,
+    "decorative": false,
+    "title": "the-pinnacle-courtyard.jpg"
+  },
+  "8265a5a6-e736-48e7-8db2-5229115944c7.png": {
+    "alt": "Sony and Insomniac Games logos",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Sony also appears in the Disney / ABC / Sony strip; check whether both are intended.",
+    "title": "logos-sony-insomniac.png"
+  },
+  "84b31e8a-fe26-48fe-8dc0-e4a01d948097.jpg": {
+    "alt": "Screening room with rows of red and wood seats facing a large screen",
+    "clientReview": true,
+    "decorative": false,
+    "title": "screening-room.jpg"
+  },
+  "85c7bfc2-0703-4380-a32d-26954708155f.png": {
+    "alt": "Lakeside Golf Club, Hollywood Burbank Airport and Fidelity Investments logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-lakeside-airport-fidelity.png"
+  },
+  "8ae7e3ca-04b1-4ebc-a73e-de8fa5950b11.jpg": {
+    "alt": "A studio tram at Warner Bros. Gate 5",
+    "clientReview": true,
+    "decorative": false,
+    "title": "warner-bros-gate-5.jpg"
+  },
+  "8b2ed3d6-4d61-47ee-b12d-f0bc86204c6f.png": {
+    "alt": "Vubiquity and CBS Interactive logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-vubiquity-cbs-interactive.png"
+  },
+  "8bd4e4d8-526e-44fa-a71b-9810a14747c9.jpg": {
+    "alt": "A chef hands a plate of food across a serving counter to a smiling woman",
+    "clientReview": true,
+    "decorative": false,
+    "title": "dining-commissary-counter.jpg"
+  },
+  "8c364e17-d590-41a1-b711-07f1169a1901.png": {
+    "alt": "Total: 260,000 SF. Available: 1,000 SF to 18,000 SF, contiguous to 37,000 SF",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Text in image. Availability figures will date; consider live text instead.",
+    "title": "central-park-availability.png"
+  },
+  "8c4563e6-fae0-48a4-be71-8522ae8bed1a.png": {
+    "alt": "",
+    "clientReview": true,
+    "decorative": true,
+    "note": "Decorative: white filled building icon beside the 'Specifications' stats (given as text); one of three animation frames. If it is the only content of the 'Stacking Plan' link, it needs that name instead.",
+    "title": "central-park-building-icon-3.png"
+  },
+  "8ebaa3cf-2293-4dab-bbda-2383257573d3.jpg": {
+    "alt": "People working out on weight machines in a bright gym",
+    "clientReview": true,
+    "decorative": false,
+    "title": "fit-health-club-weights.jpg"
+  },
+  "90be9447-84f8-4eab-a752-314ae0ea8ff0.png": {
+    "alt": "Citibank, Bank of America and Chase logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-citibank-bofa-chase.png"
+  },
+  "92f47d3f-998d-4cf9-9f38-353542357ad0.jpg": {
+    "alt": "People chatting and eating outside a food truck",
+    "clientReview": true,
+    "decorative": false,
+    "title": "food-trucks.jpg"
+  },
+  "93d28ce8-38d6-4f0e-9884-e118422e2c2d.jpg": {
+    "alt": "A man lining up a pool shot, with a woman at an arcade machine behind",
+    "clientReview": true,
+    "decorative": false,
+    "title": "game-room-billiards.jpg"
+  },
+  "966adedb-0315-4afd-b070-8c89f8792267.png": {
+    "alt": "Blackstone",
+    "clientReview": true,
+    "decorative": false,
+    "title": "blackstone-logo.png"
+  },
+  "a01e13f2-2c7a-421a-a12d-9e8134f861f4.jpg": {
+    "alt": "Central Park entrance: glass doors in a brick facade, with the building name beside them",
+    "clientReview": true,
+    "decorative": false,
+    "title": "central-park-entrance.jpg"
+  },
+  "a73600fd-2395-40eb-b681-dcad4ea12e12.png": {
+    "alt": "Play video",
+    "clientReview": true,
+    "decorative": false,
+    "note": "White circular play icon. If it is the only content of a play button, 'Play video' is its name; if the button already has a text label, make it decorative. Confirm what video it plays.",
+    "title": "play-button.png"
+  },
+  "b373eed4-cd67-4d92-b61a-1c790d4581dc.jpg": {
+    "alt": "Whole Foods Market storefront at the base of a modern mixed-use building",
+    "clientReview": true,
+    "decorative": false,
+    "title": "whole-foods-market.jpg"
+  },
+  "b48174e3-da58-44ef-bca1-a73e3e65379f.jpg": {
+    "alt": "The Tower lobby: two women review papers on a blue bench beneath a large colourful mural",
+    "clientReview": true,
+    "decorative": false,
+    "title": "the-tower-lobby.jpg"
+  },
+  "b4dac264-88fc-446a-9f7d-863086205c81.png": {
+    "alt": "iHeartRadio and Madison Square Garden Entertainment logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-iheartradio-msg.png"
+  },
+  "b556827f-e416-4a69-b0c0-c9a05082177c.png": {
+    "alt": "",
+    "clientReview": true,
+    "decorative": true,
+    "note": "Decorative: thin divider line, used on every page.",
+    "title": "rule-medium.png"
+  },
+  "b906f938-ad35-4b22-8dc2-70af816938a5.jpg": {
+    "alt": "Skylit atrium lobby with a café, lounge seating and a curved blue bench",
+    "clientReview": true,
+    "decorative": false,
+    "title": "3800-alameda-atrium-lobby.jpg"
+  },
+  "b9524c8e-bc5d-4625-a694-c16696bfb05c.png": {
+    "alt": "The Burbank Portfolio",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Home splash wordmark; if the page also has this as an h1 text heading, make it decorative.",
+    "title": "burbank-portfolio-wordmark-white.png"
+  },
+  "ba5a53a5-de1c-444f-9825-bbb44b00ebd7.jpg": {
+    "alt": "A ChargePoint charger plugged into an electric car",
+    "clientReview": true,
+    "decorative": false,
+    "title": "ev-charging.jpg"
+  },
+  "bd3b6c0b-bd37-4a3b-adc8-1b80660fb6ab.jpg": {
+    "alt": "Warner Bros.' office at The Pointe, a curved blue-lit lounge with colourful chairs and café tables",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building identity inferred from card order (each photo precedes its name/address); please confirm.",
+    "title": "warner-bros-office-the-pointe.jpg"
+  },
+  "bf4ef831-172d-4f34-8cc5-4ccb4aec51e7.jpg": {
+    "alt": "Two women sharing lunch in a bright dining hall with sculptural pendant lights",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Home card beside the 'Amenities' link; if the whole card is a link labelled by that text, this could be decorative.",
+    "title": "dining-hall.jpg"
+  },
+  "bf56be7d-863c-4f44-8247-6d92ea7762a9.png": {
+    "alt": "",
+    "clientReview": true,
+    "decorative": true,
+    "note": "Decorative: thin divider line.",
+    "title": "rule-short.png"
+  },
+  "c65e22d9-8292-4891-a5f7-91af23438eb8.jpg": {
+    "alt": "Olive & Thyme café with people at sidewalk tables under a branded umbrella",
+    "clientReview": true,
+    "decorative": false,
+    "title": "olive-and-thyme-patio.jpg"
+  },
+  "cc87f7d3-1e92-4485-b33b-99e6ab5d9aba.jpg": {
+    "alt": "Two women sharing lunch in a bright dining hall with sculptural pendant lights",
+    "clientReview": true,
+    "decorative": false,
+    "title": "amenities-hero-dining-hall.jpg"
+  },
+  "cc97b158-c979-4d79-b5e6-cd34d7fce716.png": {
+    "alt": "Worthe and Blackstone",
+    "clientReview": true,
+    "decorative": false,
+    "title": "worthe-blackstone-logos.png"
+  },
+  "cce42e71-cd6d-40e0-acfe-525c8fee41ff.jpg": {
+    "alt": "Coworkers playing cornhole on a gravel path in a landscaped courtyard",
+    "clientReview": true,
+    "decorative": false,
+    "title": "courtyard-cornhole.jpg"
+  },
+  "cdd2ff98-0e1a-4efc-b01c-21f0350c54c1.png": {
+    "alt": "FIT Health Club and Drybar logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-fit-drybar.png"
+  },
+  "cf3b972b-2ab5-424d-b02c-d857f6acd1ba.jpg": {
+    "alt": "The Walt Disney Studios water tower above studio buildings",
+    "clientReview": true,
+    "decorative": false,
+    "title": "walt-disney-water-tower.jpg"
+  },
+  "cfc17af2-ff1f-40a4-a5bf-4123cd5f355c.png": {
+    "alt": "Worthe",
+    "clientReview": true,
+    "decorative": false,
+    "title": "worthe-logo.png"
+  },
+  "d17e6a9b-294b-45ec-b452-35cf9f44d2e4.png": {
+    "alt": "Porto's Bakery & Cafe, Olive & Thyme and Morton's The Steakhouse logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-portos-olive-thyme-mortons.png"
+  },
+  "d249b342-d4ab-42ed-be0b-6bd6d9010f77.png": {
+    "alt": "Starbucks, The Capital Grille and Alfred logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-starbucks-capital-grille-alfred.png"
+  },
+  "d40dbb53-9d80-426e-8ce7-c3b0a5b2af03.jpg": {
+    "alt": "Common space with a glass-railed staircase, lounge chairs and terrazzo café tables",
+    "clientReview": true,
+    "decorative": false,
+    "title": "central-park-common-space.jpg"
+  },
+  "d7a7f5ca-ebb8-4bab-84ea-f6bd2b5eaeba.jpg": {
+    "alt": "Office building at dusk above a landscaped courtyard with a lit pergola and seating",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Building not named on the page beside it; add the name if the client wants it.",
+    "title": "office-courtyard-dusk.jpg"
+  },
+  "d81589e0-74cc-48c8-91bb-ea4fbef25059.png": {
+    "alt": "Total: 429,000 SF. Available: 0 SF",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Text in image. 'Available: 0 SF' will date and may not be what the client wants shown; consider live text.",
+    "title": "3800-alameda-availability.png"
+  },
+  "d8bc46fd-bf51-4aa8-be17-4ea0a8198b55.jpg": {
+    "alt": "A black Burbank Portfolio shuttle van parked outside a glass office tower",
+    "clientReview": true,
+    "decorative": false,
+    "title": "shuttle-van.jpg"
+  },
+  "da120ae8-fc6b-4e55-9ded-876d99bcc339.png": {
+    "alt": "Stacking plan illustration of 3800 Alameda, a white and green-glass tower",
+    "clientReview": true,
+    "decorative": false,
+    "note": "No floor labels in this image (unlike Central Park's); if floors are clickable, each needs its own label.",
+    "title": "3800-alameda-stacking-plan.png"
+  },
+  "e0072240-085b-4828-91d7-d2596e339381.png": {
+    "alt": "Best Buy, IKEA and REI Co-op logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-bestbuy-ikea-rei.png"
+  },
+  "e162f609-2a1d-4a79-af12-57146150c2d5.png": {
+    "alt": "Residence Inn by Marriott, Marriott and Holiday Inn logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-residence-inn-marriott-holiday-inn.png"
+  },
+  "e2c79a2f-198c-4c28-a29a-472b118349c0.jpg": {
+    "alt": "Media Studios courtyard from above: tree-lined walkways and stairs with people walking",
+    "clientReview": true,
+    "decorative": false,
+    "title": "media-studios-courtyard.jpg"
+  },
+  "e640f9b8-9906-438d-9f2d-f83c1fedfec5.png": {
+    "alt": "Sweetfin, Bob's Big Boy and In-N-Out Burger logos",
+    "clientReview": true,
+    "decorative": false,
+    "title": "logos-sweetfin-bobs-in-n-out.png"
+  },
+  "e647ace9-cb3f-4d16-b23f-08b4a88f7870.png": {
+    "alt": "",
+    "clientReview": true,
+    "decorative": true,
+    "note": "Decorative: white building icon beside the 'Specifications' stats, which are given as text. One of three animation frames.",
+    "title": "3800-alameda-building-icon-2.png"
+  },
+  "ea4a6661-9013-497d-8a46-809a081229fe.jpg": {
+    "alt": "Burbank office towers and hills at dusk",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Home card beside the 'Burbank' link; if the whole card is a link labelled by that text, this could be decorative.",
+    "title": "burbank-skyline-dusk.jpg"
+  },
+  "f03b0853-1d6a-431f-ac5a-6f2616d4efd5.jpg": {
+    "alt": "3800 Alameda, a white and green-glass tower above a long low white building on a street corner",
+    "clientReview": true,
+    "decorative": false,
+    "title": "3800-alameda-hero.jpg"
+  },
+  "f2503091-f4da-4e2f-b454-942713b88219.jpg": {
+    "alt": "A band playing on the sidewalk outside lit shop windows at night, with a crowd watching",
+    "clientReview": true,
+    "decorative": false,
+    "title": "community-night-out.jpg"
+  },
+  "f330a814-91c2-4707-8a77-184dd574cd4c.jpg": {
+    "alt": "A woman relaxing during a back massage",
+    "clientReview": true,
+    "decorative": false,
+    "title": "massage.jpg"
+  },
+  "f35619c2-dc30-41c0-b163-b43eb471a90e.jpg": {
+    "alt": "FIT Health Club at Media Studios: a woman on a treadmill beside rows of cardio machines",
+    "clientReview": true,
+    "decorative": false,
+    "title": "fit-health-club-media-studios.jpg"
+  },
+  "f3fd2bf5-ddd7-4923-a639-f93a2bea5e7e.jpg": {
+    "alt": "MRKT Cafe at The Pointe: customers ordering at a counter in a bright café",
+    "clientReview": true,
+    "decorative": false,
+    "title": "mrkt-cafe-the-pointe.jpg"
+  },
+  "a87614e6-4e3e-4e60-b324-f56ca7a73676.png": {
+    "alt": "The Burbank Portfolio",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Home splash wordmark; if the page also has this as an h1 text heading, make it decorative.",
+    "title": "the splash logo, one line (shown at 500-699px)"
+  },
+  "45123b2e-8a79-4d8e-9e87-9f70ef8cea80.png": {
+    "alt": "The Burbank Portfolio",
+    "clientReview": true,
+    "decorative": false,
+    "note": "Home splash wordmark; if the page also has this as an h1 text heading, make it decorative.",
+    "title": "the splash logo, stacked (shown under 500px)"
+  }
+}

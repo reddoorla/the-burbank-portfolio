@@ -1,0 +1,1451 @@
+{
+  "ref": "https://www.theburbankportfolio.com",
+  "host": "blux",
+  "bluxSiteId": "48547cc1-bd7a-48ac-b9bd-b3a23118e374",
+  "capturedAt": "2026-12-15T18:08:00.646Z",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 99497,
+      "sha256": "efbb5e86e76d76b3fdf6662c00f55e80debd713717ee5dd17c072e750a69499a",
+      "savedSha256": "efbb5e86e76d76b3fdf6662c00f55e80debd713717ee5dd17c072e750a69499a",
+      "keysRedacted": 0,
+      "title": "Home - The Burbank Portfolio",
+      "media": [
+        "24f4b58f-5048-4b31-9770-e4b00545149f.png",
+        "b9524c8e-bc5d-4625-a694-c16696bfb05c.png",
+        "a73600fd-2395-40eb-b681-dcad4ea12e12.png",
+        "cc97b158-c979-4d79-b5e6-cd34d7fce716.png",
+        "b556827f-e416-4a69-b0c0-c9a05082177c.png",
+        "036af301-b83f-4eeb-8629-24c63c165393.jpg",
+        "26d897db-58c4-444d-a195-9369a7c01b62.png",
+        "bf4ef831-172d-4f34-8cc5-4ccb4aec51e7.jpg",
+        "ea4a6661-9013-497d-8a46-809a081229fe.jpg"
+      ],
+      "mediaSite": {},
+      "video": [
+        "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/72cb5791-d474-434f-8951-3bc5fb06ceaf.mp4",
+        "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/93b75de2-b7d2-4c9c-a23c-356eaf13ea60.mp4",
+        "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/3947ffad-2521-4e93-8c6b-f80ebe7c534e.mp4"
+      ]
+    },
+    {
+      "path": "/properties",
+      "status": 200,
+      "bytes": 114690,
+      "sha256": "2256e1990fb5b647cb6b50b688d2edd277683c48e4a951517d8990cc8f023cee",
+      "savedSha256": "2256e1990fb5b647cb6b50b688d2edd277683c48e4a951517d8990cc8f023cee",
+      "keysRedacted": 0,
+      "title": "Properties - The Burbank Portfolio",
+      "media": [
+        "24f4b58f-5048-4b31-9770-e4b00545149f.png",
+        "6b4aa9b7-3b0f-4884-a538-36a456535794.jpg",
+        "26d897db-58c4-444d-a195-9369a7c01b62.png",
+        "b556827f-e416-4a69-b0c0-c9a05082177c.png",
+        "cfc17af2-ff1f-40a4-a5bf-4123cd5f355c.png",
+        "966adedb-0315-4afd-b070-8c89f8792267.png",
+        "d7a7f5ca-ebb8-4bab-84ea-f6bd2b5eaeba.jpg",
+        "0005736d-993c-4556-886e-bfa7f21808c6.jpg",
+        "510804a6-9620-4598-9b35-a2d8db6071a8.jpg",
+        "4e664a5f-9f0e-422a-9517-1fc8a9669651.jpg",
+        "795b9b03-87e0-4988-9eeb-e08e504f6435.jpg",
+        "52112262-5b11-492d-a251-1b40c810b143.jpg",
+        "521a8e94-49ae-403f-91f2-321140761d71.jpg",
+        "140dc870-ea70-4a45-9511-f37204a35bbf.jpg",
+        "62363503-8447-4337-9257-f952d2fc36d2.jpg",
+        "bd3b6c0b-bd37-4a3b-adc8-1b80660fb6ab.jpg",
+        "61bd54e3-7532-4bf8-9b11-d2b2d8afcf6b.jpg",
+        "b48174e3-da58-44ef-bca1-a73e3e65379f.jpg",
+        "e2c79a2f-198c-4c28-a29a-472b118349c0.jpg",
+        "35b2e0a1-f560-4dcb-966a-0895c634d816.jpg",
+        "82550993-e84c-4bb8-9a31-7715d8a0f4ca.jpg"
+      ],
+      "mediaSite": {},
+      "video": []
+    },
+    {
+      "path": "/amenities",
+      "status": 200,
+      "bytes": 111273,
+      "sha256": "d9463c801bfd1ff3a5efbdd926ad06a64e0b27c820e9207ecaeb16ff8f58c79f",
+      "savedSha256": "d9463c801bfd1ff3a5efbdd926ad06a64e0b27c820e9207ecaeb16ff8f58c79f",
+      "keysRedacted": 0,
+      "title": "Amenities - The Burbank Portfolio",
+      "media": [
+        "24f4b58f-5048-4b31-9770-e4b00545149f.png",
+        "cc87f7d3-1e92-4485-b33b-99e6ab5d9aba.jpg",
+        "26d897db-58c4-444d-a195-9369a7c01b62.png",
+        "b556827f-e416-4a69-b0c0-c9a05082177c.png",
+        "8ebaa3cf-2293-4dab-bbda-2383257573d3.jpg",
+        "f330a814-91c2-4707-8a77-184dd574cd4c.jpg",
+        "8bd4e4d8-526e-44fa-a71b-9810a14747c9.jpg",
+        "2d197391-f25f-487c-94c7-ca607b5e6bda.jpg",
+        "84b31e8a-fe26-48fe-8dc0-e4a01d948097.jpg",
+        "785b8d04-b5e5-4a9e-84c0-e2d70f847d79.jpg",
+        "d8bc46fd-bf51-4aa8-be17-4ea0a8198b55.jpg",
+        "263ee2e1-a664-4461-9fd9-e6b467d3a6d8.jpg",
+        "ba5a53a5-de1c-444f-9825-bbb44b00ebd7.jpg",
+        "495fbae9-4fe2-461e-b998-e753a9bd2625.jpg",
+        "cce42e71-cd6d-40e0-acfe-525c8fee41ff.jpg",
+        "93d28ce8-38d6-4f0e-9884-e118422e2c2d.jpg",
+        "f35619c2-dc30-41c0-b163-b43eb471a90e.jpg",
+        "77d78bb9-95d8-403d-a13f-2747ad0820e5.jpg",
+        "6d0f58b1-346f-460e-a2e7-0d2eef451419.jpg",
+        "f3fd2bf5-ddd7-4923-a639-f93a2bea5e7e.jpg",
+        "343e3678-0e18-4007-8b73-53ff4c0d30d2.jpg"
+      ],
+      "mediaSite": {},
+      "video": []
+    },
+    {
+      "path": "/burbank",
+      "status": 200,
+      "bytes": 116371,
+      "sha256": "ce6e9b200d43580adef19c243e80f604e7861c43a02a74c06fbc702c62cf04c4",
+      "savedSha256": "81cb01fae2797fea8f1125edc929db1d462c61d3e2ac1d8d3566ac01da79e780",
+      "keysRedacted": 1,
+      "title": "Burbank - The Burbank Portfolio",
+      "media": [
+        "24f4b58f-5048-4b31-9770-e4b00545149f.png",
+        "4377c76d-e830-4c11-b2a8-880e22e6f049.jpg",
+        "26d897db-58c4-444d-a195-9369a7c01b62.png",
+        "b556827f-e416-4a69-b0c0-c9a05082177c.png",
+        "bf56be7d-863c-4f44-8247-6d92ea7762a9.png",
+        "8ae7e3ca-04b1-4ebc-a73e-de8fa5950b11.jpg",
+        "cf3b972b-2ab5-424d-b02c-d857f6acd1ba.jpg",
+        "b373eed4-cd67-4d92-b61a-1c790d4581dc.jpg",
+        "b4dac264-88fc-446a-9f7d-863086205c81.png",
+        "6f845180-11d5-4c94-98c2-0252a6b6914f.png",
+        "8b2ed3d6-4d61-47ee-b12d-f0bc86204c6f.png",
+        "38875bd9-4977-4c0f-b9d3-55c5a4d528d6.png",
+        "8265a5a6-e736-48e7-8db2-5229115944c7.png",
+        "2db1c5e8-722a-49ac-a194-6489c84cd88b.png",
+        "3c2840b5-5afb-42e2-825a-068e412e05ef.png",
+        "d17e6a9b-294b-45ec-b452-35cf9f44d2e4.png",
+        "d249b342-d4ab-42ed-be0b-6bd6d9010f77.png",
+        "e640f9b8-9906-438d-9f2d-f83c1fedfec5.png",
+        "50231f12-2d23-483f-a4e1-bda7faac0f05.png",
+        "2bf54351-5111-4e3c-a456-084070f0aa81.png",
+        "e0072240-085b-4828-91d7-d2596e339381.png",
+        "4872777a-6481-4387-a59b-74a79e0b87a0.png",
+        "3fdb2cc4-aac4-4bc4-88db-419f0bf8ee76.png",
+        "cdd2ff98-0e1a-4efc-b01c-21f0350c54c1.png",
+        "e162f609-2a1d-4a79-af12-57146150c2d5.png",
+        "6da04f7c-5dfe-4a84-938b-d952fb3d9fbd.png",
+        "85c7bfc2-0703-4380-a32d-26954708155f.png",
+        "90be9447-84f8-4eab-a752-314ae0ea8ff0.png",
+        "92f47d3f-998d-4cf9-9f38-353542357ad0.jpg",
+        "67fee51b-6f8f-49c4-ba1e-791c8f37c63d.jpg",
+        "0c455949-dd9d-45a5-90cd-012b87377e1b.jpg",
+        "f2503091-f4da-4e2f-b454-942713b88219.jpg"
+      ],
+      "mediaSite": {},
+      "video": []
+    },
+    {
+      "path": "/3800-alameda",
+      "status": 200,
+      "bytes": 83980,
+      "sha256": "43e69a496359fbfde4abefbfaaeebc86de9cfaca3bc3a7f40b1ff291454fb63d",
+      "savedSha256": "43e69a496359fbfde4abefbfaaeebc86de9cfaca3bc3a7f40b1ff291454fb63d",
+      "keysRedacted": 0,
+      "title": "3800 Alameda - The Burbank Portfolio",
+      "media": [
+        "24f4b58f-5048-4b31-9770-e4b00545149f.png",
+        "f03b0853-1d6a-431f-ac5a-6f2616d4efd5.jpg",
+        "26d897db-58c4-444d-a195-9369a7c01b62.png",
+        "39e197a8-d0dc-4169-baaa-fa2c27e4ebbe.png",
+        "e647ace9-cb3f-4d16-b23f-08b4a88f7870.png",
+        "2abfdc00-e624-4f28-aff9-30d0af091932.png",
+        "bf56be7d-863c-4f44-8247-6d92ea7762a9.png",
+        "da120ae8-fc6b-4e55-9ded-876d99bcc339.png",
+        "d81589e0-74cc-48c8-91bb-ea4fbef25059.png",
+        "b906f938-ad35-4b22-8dc2-70af816938a5.jpg",
+        "c65e22d9-8292-4891-a5f7-91af23438eb8.jpg",
+        "754e05e1-9d39-4adb-b0e3-e81986ee7f44.jpg",
+        "7c92a7b8-f8d2-4f99-b942-20b2c5f62497.jpg",
+        "b556827f-e416-4a69-b0c0-c9a05082177c.png"
+      ],
+      "mediaSite": {},
+      "video": []
+    },
+    {
+      "path": "/central-park",
+      "status": 200,
+      "bytes": 77003,
+      "sha256": "940fe149663e6391d3394e8b349059052b5ffd3995d5ea551e215366bf2cf6b3",
+      "savedSha256": "940fe149663e6391d3394e8b349059052b5ffd3995d5ea551e215366bf2cf6b3",
+      "keysRedacted": 0,
+      "title": "Central Park - The Burbank Portfolio",
+      "media": [
+        "24f4b58f-5048-4b31-9770-e4b00545149f.png",
+        "2dd09346-cd4b-411f-bac6-d5d281f80b25.jpg",
+        "26d897db-58c4-444d-a195-9369a7c01b62.png",
+        "690bfc06-ced8-4633-bd12-9d28d681d43a.png",
+        "03b17e98-53a4-4ec6-b119-a823fc01a388.png",
+        "8c4563e6-fae0-48a4-be71-8522ae8bed1a.png",
+        "bf56be7d-863c-4f44-8247-6d92ea7762a9.png",
+        "18a4b8ac-73e6-4f8f-8553-f3eb7d7d6879.png",
+        "8c364e17-d590-41a1-b711-07f1169a1901.png",
+        "a01e13f2-2c7a-421a-a12d-9e8134f861f4.jpg",
+        "36698da4-da17-4d62-91be-6657a4ddd3d1.jpg",
+        "d40dbb53-9d80-426e-8ce7-c3b0a5b2af03.jpg",
+        "09245988-cae8-4775-99c4-89e2ff4a975e.jpg",
+        "b556827f-e416-4a69-b0c0-c9a05082177c.png"
+      ],
+      "mediaSite": {},
+      "video": []
+    },
+    {
+      "path": "/tower-01",
+      "status": 200,
+      "bytes": 51739,
+      "sha256": "23fc7bbf0c64f96e05d456a314a2fc40db745d456a8e5461c4dec95bacb0abb3",
+      "savedSha256": "23fc7bbf0c64f96e05d456a314a2fc40db745d456a8e5461c4dec95bacb0abb3",
+      "keysRedacted": 0,
+      "title": "Tower-01 - The Burbank Portfolio",
+      "media": [
+        "eadcaaf6-c3bf-48ee-97da-74168f7d95e2.png",
+        "c2588ace-665c-406e-959a-27642bad53b9.png",
+        "58aedbd9-6656-41fc-8680-66961cba1ca1.jpg",
+        "c2d750b8-e6a3-453b-b2c7-45cd714afa51.jpg",
+        "b1cacefd-aa45-4017-a8d4-d53edb1e22bd.jpg",
+        "4c13c8df-b2a0-4467-b5f4-70c31cae3139.jpg",
+        "6e4de058-c5c0-46f1-a6bf-2945de365f22.jpg",
+        "0886a6a8-4a06-4129-beb6-7e3b89dfa07a.jpg",
+        "307a053c-8593-41a6-b4b9-ea60e7ac3834.jpg",
+        "a63a1f20-0245-4f98-b7c7-557d5ca6c8e1.jpg",
+        "89207efc-5a5b-4c67-b1e9-8903956169ef.jpg"
+      ],
+      "mediaSite": {},
+      "video": [
+        "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/bee26783-3067-4dde-8f20-25b6dc32ed00.mp4"
+      ]
+    },
+    {
+      "path": "/tower-02",
+      "status": 200,
+      "bytes": 49647,
+      "sha256": "17f94c9cd7e154a03e0e8c215d3faefd84dee29c98751a48d0ac5fce5988247e",
+      "savedSha256": "17f94c9cd7e154a03e0e8c215d3faefd84dee29c98751a48d0ac5fce5988247e",
+      "keysRedacted": 0,
+      "title": "Tower Option 02 - The Burbank Portfolio",
+      "media": [
+        "eadcaaf6-c3bf-48ee-97da-74168f7d95e2.png",
+        "00d7f9ad-28f1-41a9-9492-8ac8231ceac4.jpg",
+        "2aec39aa-858e-4fd3-8956-2cc23f868c5c.png",
+        "b28e21ef-634e-4e4a-b216-dd82a29f4c25.jpg",
+        "c2d750b8-e6a3-453b-b2c7-45cd714afa51.jpg",
+        "848f5c61-22ba-41ba-86b5-f24ef897bff0.jpg",
+        "32fddae9-5644-4154-b921-78138822d016.jpg",
+        "0e6a3b4d-a62d-4006-b315-c952565afbee.jpg",
+        "926c2a5e-dafc-42d0-9db5-326bf42eff5f.jpg",
+        "27524e35-afd2-4248-a617-666c412e086a.jpg",
+        "c27329c0-8edc-4286-a56a-22e124010120.jpg",
+        "89207efc-5a5b-4c67-b1e9-8903956169ef.jpg"
+      ],
+      "mediaSite": {},
+      "video": []
+    }
+  ],
+  "kml": [
+    {
+      "layer": "Hotels",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=8rJ0fKhImbs"
+    },
+    {
+      "layer": "Food_And_Drink",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=dqcWdasb9-8"
+    },
+    {
+      "layer": "Retail",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=58NHVxQwLlc"
+    },
+    {
+      "layer": "Services",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=Sv_E02Q8vjc"
+    },
+    {
+      "layer": "Entertainment",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=5Exqy6xPvW4"
+    },
+    {
+      "layer": "Office_Tenants",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=Xf3l8pFzy4s"
+    },
+    {
+      "layer": "Studios",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=avheVKZTvpo"
+    },
+    {
+      "layer": "The_Burbank_Portfolio",
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=lq--xeECBoM"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "lstb",
+      "weight": "500",
+      "style": "normal",
+      "url": "https://use.typekit.net/af/463b3c/000000000000000077359fbd/31/l?subset_id=2&fvd=n5&v=3"
+    }
+  ],
+  "files": [
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/24f4b58f-5048-4b31-9770-e4b00545149f.png",
+      "notCommitted": true,
+      "bytes": 12527,
+      "sha256": "6f0394fd682e593e3327e099e0da067bbbd6bc3ca942c2696594e77b74267542",
+      "type": "image/png",
+      "title": "TBP-Logo-Outline.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/b9524c8e-bc5d-4625-a694-c16696bfb05c.png",
+      "notCommitted": true,
+      "bytes": 41845,
+      "sha256": "957c7bcfb91feb1264b137d9811f22669098dd23e01760ba1ac496efb7391f73",
+      "type": "image/png",
+      "title": "TBP-Logo-Reverse_web_hp.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/a73600fd-2395-40eb-b681-dcad4ea12e12.png",
+      "notCommitted": true,
+      "bytes": 936,
+      "sha256": "64697b751b393a33f704ab9cfbfa70089a91ba1abc5b307df85931ae734c2c67",
+      "type": "image/png",
+      "title": "Play.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/cc97b158-c979-4d79-b5e6-cd34d7fce716.png",
+      "notCommitted": true,
+      "bytes": 40520,
+      "sha256": "41b8a1c3c8481ac89bf9c485620a32a408a9159be59b9708e53f934b2601b9d9",
+      "type": "image/png",
+      "title": "TBP_hp_Worthe_Blackstone_logo_lockup_rev-01.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/b556827f-e416-4a69-b0c0-c9a05082177c.png",
+      "notCommitted": true,
+      "bytes": 150,
+      "sha256": "576b0e34ed8a984c97974f74385b96d28c6127bc9891f81484776f33b22f84d0",
+      "type": "image/png",
+      "title": "Line-100px.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/036af301-b83f-4eeb-8629-24c63c165393.jpg",
+      "notCommitted": true,
+      "bytes": 375117,
+      "sha256": "11de31e017451a1997f6f9698a6e52f9a9cda99ff83263315c0add91791f6dc6",
+      "type": "image/jpeg",
+      "title": "Home-Images-1.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/26d897db-58c4-444d-a195-9369a7c01b62.png",
+      "notCommitted": true,
+      "bytes": 127,
+      "sha256": "bd34f2265c2fb10f8f4a5d1facff4d0b73e81d0e7ecba2589d15c65251d52495",
+      "type": "image/png",
+      "title": "Line-50px.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/bf4ef831-172d-4f34-8cc5-4ccb4aec51e7.jpg",
+      "notCommitted": true,
+      "bytes": 1405932,
+      "sha256": "eadc38406d3103c0ebb2e8bd4de8ee66109f85283bbdb346cda8115cb73a35df",
+      "type": "image/jpeg",
+      "title": "Amenities-Carousel-9.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/ea4a6661-9013-497d-8a46-809a081229fe.jpg",
+      "notCommitted": true,
+      "bytes": 570817,
+      "sha256": "548cd0eddf3b64d27bd60893dcf16ed094b31f4cf6b283fbfa8df711fb756319",
+      "type": "image/jpeg",
+      "title": "Home-Images-3.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/72cb5791-d474-434f-8951-3bc5fb06ceaf.mp4",
+      "notCommitted": true,
+      "bytes": 7551100,
+      "sha256": "a79e3393e296867ff87d80585bfff573b274a29567b9853e2f9cbf591f364cbe",
+      "type": "video/mp4"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/93b75de2-b7d2-4c9c-a23c-356eaf13ea60.mp4",
+      "notCommitted": true,
+      "bytes": 67469703,
+      "sha256": "87e8b20f143909f269cb3ba6de270c0bdcbf3b4caa4e952b25e1e2e62e640317",
+      "type": "video/mp4"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/3947ffad-2521-4e93-8c6b-f80ebe7c534e.mp4",
+      "notCommitted": true,
+      "bytes": 35147759,
+      "sha256": "bd80637bdaa402bc044a63f93c55113dbeb816fd0317f119cae23ebff7939d2e",
+      "type": "video/mp4"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:96/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:96/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "bytes": 14117,
+      "sha256": "df79e9ab84aca5b14c8c85cf011234cb59d17074b8fd4c2a937f322b99c1ec00",
+      "type": "image/png"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:192/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:192/from:jpg/24f8580e-f2a4-4268-8eb8-a84e77a96d34.png",
+      "bytes": 14117,
+      "sha256": "df79e9ab84aca5b14c8c85cf011234cb59d17074b8fd4c2a937f322b99c1ec00",
+      "type": "image/png"
+    },
+    {
+      "url": "https://fonts.googleapis.com/css?family=Montserrat:500,regular,600&display=swap",
+      "path": "files/fonts.googleapis.com/css.q7d0072c5",
+      "bytes": 5748,
+      "sha256": "0a361359496a62f0824b368cb6394df26a4301ecba15f569badbdb7bd8707677",
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "url": "https://www.theburbankportfolio.com/__analytics.js",
+      "notCommitted": true,
+      "bytes": 52310,
+      "sha256": "f1a61277e3f902f50ab42015d8b07218db9b7601bb0967e54a52bfdcb4fa7e81",
+      "type": "text/javascript"
+    },
+    {
+      "url": "https://use.typekit.net/ik/9_9l8N7InirqJJ2BnEqwJ2h4s9jGCQVxggDEKBUdMzCfenJgfOew5sJu5QwuF2SDWh4CiWyLSh8XZmvX529XFhFRwPuKZ2iyOQbtjAwljR8KZfuKwhIkwDIU5e9DFDb-WPG0jcUupfoRdhXCHKoCdhFydeyzSabCjcUupfoRdhXCdeNRjAUGdaFXOYsGZA4uSc4ydcl3da4XZcNC-Av0jhNlOYiaikoX-emKiW4KjAonSeNkieZzde8zOcFzdPJIdYFXjKG4f4oTIMMjgPMfqMe26rR8gb.js",
+      "path": "files/use.typekit.net/04501d8cfc6170c4.js",
+      "bytes": 16374,
+      "sha256": "5506e8ca733aaf2dca6626debd422bee928d6854e29b5c42bd11811df7b4543a",
+      "type": "text/javascript;charset=utf-8"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/4aff9593-260a-462e-b9ac-647a9518d6f8.jpg",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/4aff9593-260a-462e-b9ac-647a9518d6f8.jpg",
+      "bytes": 99349,
+      "sha256": "a942f9f7b886a5029ebdc200aba90353e5076a3937cdad316e81f1ec5e533bce",
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/6b4aa9b7-3b0f-4884-a538-36a456535794.jpg",
+      "notCommitted": true,
+      "bytes": 622040,
+      "sha256": "40cecf3ea5a8b8ea85dfb1ad827a9684127c5785869234d6b3baa79891a0d31b",
+      "type": "image/jpeg",
+      "title": "Properties Hero-2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/cfc17af2-ff1f-40a4-a5bf-4123cd5f355c.png",
+      "notCommitted": true,
+      "bytes": 2661,
+      "sha256": "45f34c43e7f5967cf34a7a184c757ce14f32c16878cb98b892693f80f6892730",
+      "type": "image/png",
+      "title": "worthe.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/966adedb-0315-4afd-b070-8c89f8792267.png",
+      "notCommitted": true,
+      "bytes": 4415,
+      "sha256": "b3924d9731e96ccd17d6c2ce362bc2534ed3a6322e49cafca8fb768682da4f1c",
+      "type": "image/png",
+      "title": "Blackstone.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/d7a7f5ca-ebb8-4bab-84ea-f6bd2b5eaeba.jpg",
+      "notCommitted": true,
+      "bytes": 1215835,
+      "sha256": "4c5e5b0dc927152c237e108f93377825944d466552b018087087d3cec6186a73",
+      "type": "image/jpeg",
+      "title": "3300-3400_W_Olive_064_1920px.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/0005736d-993c-4556-886e-bfa7f21808c6.jpg",
+      "notCommitted": true,
+      "bytes": 12253404,
+      "sha256": "6ed0676e673e975a20b9a7092c2893e69dae448f8756ab13c73e3a0558995c53",
+      "type": "image/jpeg",
+      "title": "Ext_7.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/510804a6-9620-4598-9b35-a2d8db6071a8.jpg",
+      "notCommitted": true,
+      "bytes": 6858815,
+      "sha256": "6c0fb30867223dfd3992ec3f41a321f9503f2213200e890e257e3755331bf36a",
+      "type": "image/jpeg",
+      "title": "© Oe-Ueda-1341 Tower copy.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/4e664a5f-9f0e-422a-9517-1fc8a9669651.jpg",
+      "notCommitted": true,
+      "bytes": 1941266,
+      "sha256": "e1aea33f47a990c9f361d3feb52be27ce3a2b8711beeff761bcd930cea609a35",
+      "type": "image/jpeg",
+      "title": "Oe_Ueda_Photo_131215__13A4783.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/795b9b03-87e0-4988-9eeb-e08e504f6435.jpg",
+      "notCommitted": true,
+      "bytes": 10382849,
+      "sha256": "3545bf9d413c01ff07a4b16ee2382a802d4dbd42748ca8972d03ee80ae6dccc8",
+      "type": "image/jpeg",
+      "title": "IMG_6449_1.JPG"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/52112262-5b11-492d-a251-1b40c810b143.jpg",
+      "notCommitted": true,
+      "bytes": 8020776,
+      "sha256": "e0bd2b0e3326c915454239cdf8cb872aaf245b161b70ad379115019e940dc729",
+      "type": "image/jpeg",
+      "title": "_13A9722.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/521a8e94-49ae-403f-91f2-321140761d71.jpg",
+      "notCommitted": true,
+      "bytes": 2090407,
+      "sha256": "94a920d3b47d5cd4dbb0b34510990318e9f64d5cfb4d192aeb7dec3af7321fc0",
+      "type": "image/jpeg",
+      "title": "Tenant Interior-5.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/140dc870-ea70-4a45-9511-f37204a35bbf.jpg",
+      "notCommitted": true,
+      "bytes": 1805423,
+      "sha256": "32c021e34321efabd398d08a0c9d6e8c50a221cc7673ac33ee70b225c390ccd6",
+      "type": "image/jpeg",
+      "title": "Tenant Interior-3.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/62363503-8447-4337-9257-f952d2fc36d2.jpg",
+      "notCommitted": true,
+      "bytes": 1767409,
+      "sha256": "0343a8b20332e8350db71fa2d502c519bed85838e610814cdda0e39a0ebe8e87",
+      "type": "image/jpeg",
+      "title": "Tenant Interior-7.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/bd3b6c0b-bd37-4a3b-adc8-1b80660fb6ab.jpg",
+      "notCommitted": true,
+      "bytes": 1608167,
+      "sha256": "37ea21298c36ff193275e9c407e3c421cd068df6b98b5a9c775f7f711fb875c8",
+      "type": "image/jpeg",
+      "title": "Tenant Interior-2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/61bd54e3-7532-4bf8-9b11-d2b2d8afcf6b.jpg",
+      "notCommitted": true,
+      "bytes": 1761868,
+      "sha256": "968623f002e25addc5ed6f209ed60e567f42a84e999efd3d9c659897a7f6ffb0",
+      "type": "image/jpeg",
+      "title": "Tenant Interior-6.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/b48174e3-da58-44ef-bca1-a73e3e65379f.jpg",
+      "notCommitted": true,
+      "bytes": 3502957,
+      "sha256": "4565813d7802fac049bff9e8cff11a575a8048e9b44a0b002be5add228ffd2f2",
+      "type": "image/jpeg",
+      "title": "Property-Lifestyle4.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/e2c79a2f-198c-4c28-a29a-472b118349c0.jpg",
+      "notCommitted": true,
+      "bytes": 23733282,
+      "sha256": "e1dcf3c217e041b2b92697f88b18604b207d06abd15d1871016744ae708630e5",
+      "type": "image/jpeg",
+      "title": "Property-Lifestyle6.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/35b2e0a1-f560-4dcb-966a-0895c634d816.jpg",
+      "notCommitted": true,
+      "bytes": 10176724,
+      "sha256": "6302d14172223bfdd3f312ea7b3de1db7af848f81832bad59aff08edc5053666",
+      "type": "image/jpeg",
+      "title": "Property-Lifestyle1.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/82550993-e84c-4bb8-9a31-7715d8a0f4ca.jpg",
+      "notCommitted": true,
+      "bytes": 12201733,
+      "sha256": "9bf9379819c5c3f28fe05aabd26e6bcea84186b089439feda3e4697a18dccfdf",
+      "type": "image/jpeg",
+      "title": "Property-Lifestyle5.jpg"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/6b4aa9b7-3b0f-4884-a538-36a456535794.jpg",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/6b4aa9b7-3b0f-4884-a538-36a456535794.jpg",
+      "bytes": 27602,
+      "sha256": "586b86ddbaed3da2516c3090600e93fd9fc0c986881ab8c2edfa6faa5de20030",
+      "type": "image/jpeg",
+      "title": "Properties Hero-2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/cc87f7d3-1e92-4485-b33b-99e6ab5d9aba.jpg",
+      "notCommitted": true,
+      "bytes": 1234566,
+      "sha256": "0b9dafbbf51aebc052c65ac38486337109373124e68073382568d28cf3384136",
+      "type": "image/jpeg",
+      "title": "Amenities Hero.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/8ebaa3cf-2293-4dab-bbda-2383257573d3.jpg",
+      "notCommitted": true,
+      "bytes": 10015627,
+      "sha256": "79eff28a7a2616fe9ffc805ccee7bfbb7b9f82cc12771121bc6a05cf8bd1b805",
+      "type": "image/jpeg",
+      "title": "_CWF2367 2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/f330a814-91c2-4707-8a77-184dd574cd4c.jpg",
+      "notCommitted": true,
+      "bytes": 860865,
+      "sha256": "cec5cbc157f6f6341439b4b6abf67bb199b7e778dbf97c64fb75ff1b887f38ba",
+      "type": "image/jpeg",
+      "title": "Amenities-Well.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/8bd4e4d8-526e-44fa-a71b-9810a14747c9.jpg",
+      "notCommitted": true,
+      "bytes": 1256951,
+      "sha256": "8042f4c5db1ba6e0ef0387fd0063788133e23661551c41c182480dbdc6f7d83a",
+      "type": "image/jpeg",
+      "title": "Amenities-Dining.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/2d197391-f25f-487c-94c7-ca607b5e6bda.jpg",
+      "notCommitted": true,
+      "bytes": 6013352,
+      "sha256": "425f286e45cfc65babd62e4429c2ab777e4f1e6689568befe19d8fcd2db32caa",
+      "type": "image/jpeg",
+      "title": "media-studios-day-2-040-2177-cliffwilliamphotography.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/84b31e8a-fe26-48fe-8dc0-e4a01d948097.jpg",
+      "notCommitted": true,
+      "bytes": 1037834,
+      "sha256": "cda9c8a44ff35a9bdfdbae051041656f5899bd9e504e6eb2b0f1fc29db0926a5",
+      "type": "image/jpeg",
+      "title": "Amenities-DaytoDay-Theatre.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/785b8d04-b5e5-4a9e-84c0-e2d70f847d79.jpg",
+      "notCommitted": true,
+      "bytes": 1061065,
+      "sha256": "b392c2ca578bf4a3b94880e515c1072993c230d24860dcf5267c0c0b29c51b32",
+      "type": "image/jpeg",
+      "title": "Amenities-DaytoDay-Carwash.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/d8bc46fd-bf51-4aa8-be17-4ea0a8198b55.jpg",
+      "notCommitted": true,
+      "bytes": 4649992,
+      "sha256": "1883eba981887be20ee6ee94ca83953cf14f7b6454b5aa275fff186b8c8b7f49",
+      "type": "image/jpeg",
+      "title": "the-sprinter-006-cliffwilliam-_CWF4640.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/263ee2e1-a664-4461-9fd9-e6b467d3a6d8.jpg",
+      "notCommitted": true,
+      "bytes": 1260244,
+      "sha256": "0a245bff6cdce55e65d0348f1b990a3de64fe2f6d360656415be2cc1d82b8794",
+      "type": "image/jpeg",
+      "title": "Amenities-OntheGo-Valet.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/ba5a53a5-de1c-444f-9825-bbb44b00ebd7.jpg",
+      "notCommitted": true,
+      "bytes": 927878,
+      "sha256": "2876ddb5bb796a99671b382c7e9e50d5273e5742f56af3e9fb3296cd3ede2ae4",
+      "type": "image/jpeg",
+      "title": "Amenities-OntheGo-EV.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/495fbae9-4fe2-461e-b998-e753a9bd2625.jpg",
+      "notCommitted": true,
+      "bytes": 2229450,
+      "sha256": "1b18ee19cacf6af8e6bd8d0066439a7d0805b3106c043bbc906bcffd0ed6aec3",
+      "type": "image/jpeg",
+      "title": "Amenities-WorkPlay-Rec.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/cce42e71-cd6d-40e0-acfe-525c8fee41ff.jpg",
+      "notCommitted": true,
+      "bytes": 33386167,
+      "sha256": "912c3177460d3d395e047f56b4e7e97b9daa27bec0142b568030403e1164ecbe",
+      "type": "image/jpeg",
+      "title": "Ⓒ2023 RMS_7M4A2050.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/93d28ce8-38d6-4f0e-9884-e118422e2c2d.jpg",
+      "notCommitted": true,
+      "bytes": 1020258,
+      "sha256": "7389d6acb31258c9297f248f8c1e6248666d552277e52b769e7b6ec49f460627",
+      "type": "image/jpeg",
+      "title": "Amenities-WorkPlay-Arcade.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/f35619c2-dc30-41c0-b163-b43eb471a90e.jpg",
+      "notCommitted": true,
+      "bytes": 4888961,
+      "sha256": "b2b4d86599ebc8d5c3593530469398c0aac6f2464d566c476276585834d17874",
+      "type": "image/jpeg",
+      "title": "media-studios-lifestyle-110-_DSC1866-cliffwilliamphotography.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/77d78bb9-95d8-403d-a13f-2747ad0820e5.jpg",
+      "notCommitted": true,
+      "bytes": 1590488,
+      "sha256": "42a1776237ce60029933632c8a59180977064b793c5a06348b94eabe6101dee3",
+      "type": "image/jpeg",
+      "title": "Amenities-Carousel-1.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/6d0f58b1-346f-460e-a2e7-0d2eef451419.jpg",
+      "notCommitted": true,
+      "bytes": 4231779,
+      "sha256": "a1d604b29a6cc73a0612bcbe21fb7b8b7c140ab47e5853efe1f23c5b66b34b0b",
+      "type": "image/jpeg",
+      "title": "worthe-089-_CWF0871-cliffwilliamphotography.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/f3fd2bf5-ddd7-4923-a639-f93a2bea5e7e.jpg",
+      "notCommitted": true,
+      "bytes": 6300391,
+      "sha256": "e04ae4d82af3b9e72891509236ae9be6c208fee88320aa3c1f24dcadab606706",
+      "type": "image/jpeg",
+      "title": "mrkt-cafe-035-cliffwilliam-_CWF1375.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/343e3678-0e18-4007-8b73-53ff4c0d30d2.jpg",
+      "notCommitted": true,
+      "bytes": 5665135,
+      "sha256": "ae2fead31fffeda194f4bd4b3b93e36401b4e5d708540ffd85a63926fe0d8e4c",
+      "type": "image/jpeg",
+      "title": "olive-thyme-013-cliffwilliam-_CWF0982.jpg"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/cc87f7d3-1e92-4485-b33b-99e6ab5d9aba.jpg",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/cc87f7d3-1e92-4485-b33b-99e6ab5d9aba.jpg",
+      "bytes": 70408,
+      "sha256": "ba545c65dc19c0b2eb0f381ebd6edaf5a363b21ea397e9870c894eabefa2e386",
+      "type": "image/jpeg",
+      "title": "Amenities Hero.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/4377c76d-e830-4c11-b2a8-880e22e6f049.jpg",
+      "notCommitted": true,
+      "bytes": 979097,
+      "sha256": "65d4b40ac58742d7b1e7742b6aa0725d4df186792171508a5540f238fb1c8d77",
+      "type": "image/jpeg",
+      "title": "Burbank Hero.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/bf56be7d-863c-4f44-8247-6d92ea7762a9.png",
+      "notCommitted": true,
+      "bytes": 1708,
+      "sha256": "ea7d14e474ae05f13c3145ce95466ddaa044886790fa60cbe7757928a71937c4",
+      "type": "image/png",
+      "title": "40px_lines.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/8ae7e3ca-04b1-4ebc-a73e-de8fa5950b11.jpg",
+      "notCommitted": true,
+      "bytes": 1653942,
+      "sha256": "5f5b174bf819f239bf1086888c8853950c3e22bf0386500c0a5b49b503c8cd95",
+      "type": "image/jpeg",
+      "title": "Burbank-1.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/cf3b972b-2ab5-424d-b02c-d857f6acd1ba.jpg",
+      "notCommitted": true,
+      "bytes": 1056145,
+      "sha256": "b710d1ef159bf52c33bf4b6b0f6abdbe09e431af45405321df2b5b0f0ac5af59",
+      "type": "image/jpeg",
+      "title": "Burbank-3.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/b373eed4-cd67-4d92-b61a-1c790d4581dc.jpg",
+      "notCommitted": true,
+      "bytes": 1773826,
+      "sha256": "d3c6031d46d2607d53c9bdb712568eefbcd4dc2d9866f64998f59a8f171e3fa0",
+      "type": "image/jpeg",
+      "title": "Burbank-7.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/b4dac264-88fc-446a-9f7d-863086205c81.png",
+      "notCommitted": true,
+      "bytes": 74294,
+      "sha256": "330580d2cf02bb447782e9d20eda4965b1269f3e27f7c8dab27153270d3d8acb",
+      "type": "image/png",
+      "title": "tenant-1.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/6f845180-11d5-4c94-98c2-0252a6b6914f.png",
+      "notCommitted": true,
+      "bytes": 69534,
+      "sha256": "e9c006cfac17bc60c2d72d2ef71505d027f7d1a94ebd26891d8b4bdce9fd96a1",
+      "type": "image/png",
+      "title": "tenant-2.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/8b2ed3d6-4d61-47ee-b12d-f0bc86204c6f.png",
+      "notCommitted": true,
+      "bytes": 31732,
+      "sha256": "6dee556699b12a1e62136fd4bb6ea32e8027d1459c02b54f2676e50540ebe22e",
+      "type": "image/png",
+      "title": "tenant-3.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/38875bd9-4977-4c0f-b9d3-55c5a4d528d6.png",
+      "notCommitted": true,
+      "bytes": 32250,
+      "sha256": "91d623d77632db13c0a1fee054bef746dc7c0f34e131327e04c5c519e48e3377",
+      "type": "image/png",
+      "title": "tenant-4.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/8265a5a6-e736-48e7-8db2-5229115944c7.png",
+      "notCommitted": true,
+      "bytes": 56726,
+      "sha256": "769708177d06be5ea5b4564f87e794c7ea898f4fa1ca60152c7c8cbda96bf390",
+      "type": "image/png",
+      "title": "tenant-5.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/2db1c5e8-722a-49ac-a194-6489c84cd88b.png",
+      "notCommitted": true,
+      "bytes": 77421,
+      "sha256": "fba26cdff5bee2eb3ed1e63abdb5d902b157c5d6a6bf443b8339639142e9478a",
+      "type": "image/png",
+      "title": "tenant-6.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/3c2840b5-5afb-42e2-825a-068e412e05ef.png",
+      "notCommitted": true,
+      "bytes": 50751,
+      "sha256": "973be62cb6574a55850141a44a4c25b7ac00aa69e935c0546d5dd5f9a794a5dd",
+      "type": "image/png",
+      "title": "tenant-7.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/d17e6a9b-294b-45ec-b452-35cf9f44d2e4.png",
+      "notCommitted": true,
+      "bytes": 53071,
+      "sha256": "29200b5e812899ea814dc23c881da72ce638f1ec285b100810daa071ce3ae5c5",
+      "type": "image/png",
+      "title": "Dining-1.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/d249b342-d4ab-42ed-be0b-6bd6d9010f77.png",
+      "notCommitted": true,
+      "bytes": 131175,
+      "sha256": "c030b340389085316121118c50f395e9b2ceff25186a0ad9c063866194f625d2",
+      "type": "image/png",
+      "title": "Dining-2.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/e640f9b8-9906-438d-9f2d-f83c1fedfec5.png",
+      "notCommitted": true,
+      "bytes": 36290,
+      "sha256": "ef8fd56d63e2931008fd978c609c5632719dda30e1f982d1d0ef0509c874b131",
+      "type": "image/png",
+      "title": "Dining-3.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/50231f12-2d23-483f-a4e1-bda7faac0f05.png",
+      "notCommitted": true,
+      "bytes": 67361,
+      "sha256": "abfdffda1892e5cbee5af7548bdd68df5019d830f40bf84d2420d17fbbb75d52",
+      "type": "image/png",
+      "title": "Dining-4.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/2bf54351-5111-4e3c-a456-084070f0aa81.png",
+      "notCommitted": true,
+      "bytes": 25641,
+      "sha256": "10d116b9b9a06f06b2c7da88b769e0453473de5d643793b605ed6a87ff7b62ea",
+      "type": "image/png",
+      "title": "Dining-5.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/e0072240-085b-4828-91d7-d2596e339381.png",
+      "notCommitted": true,
+      "bytes": 19300,
+      "sha256": "dc600038e6fa28036cfc555e71a8eefee795db5430c92aa195781ed636e28931",
+      "type": "image/png",
+      "title": "Dining-6.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/4872777a-6481-4387-a59b-74a79e0b87a0.png",
+      "notCommitted": true,
+      "bytes": 72475,
+      "sha256": "f0bef66d378fda13e798b6ba619456586d9e16a6c028cd0e7834c53c50db03b2",
+      "type": "image/png",
+      "title": "Dining-7.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/3fdb2cc4-aac4-4bc4-88db-419f0bf8ee76.png",
+      "notCommitted": true,
+      "bytes": 130660,
+      "sha256": "a9f0629e5218d19744a731fc28261b3bc7652b156b033b6ae52ec2ef84d92a5e",
+      "type": "image/png",
+      "title": "Dining-8.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/cdd2ff98-0e1a-4efc-b01c-21f0350c54c1.png",
+      "notCommitted": true,
+      "bytes": 13073,
+      "sha256": "9a3dc006c3ba8b6dce9001478233c78b433b32423cf26c26134d1544756eb0f7",
+      "type": "image/png",
+      "title": "service-1.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/e162f609-2a1d-4a79-af12-57146150c2d5.png",
+      "notCommitted": true,
+      "bytes": 62194,
+      "sha256": "1b2f2240fd6252113beeebb55d1590736f22fca06f69e3325f9076315cff8d0b",
+      "type": "image/png",
+      "title": "service-2.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/6da04f7c-5dfe-4a84-938b-d952fb3d9fbd.png",
+      "notCommitted": true,
+      "bytes": 26995,
+      "sha256": "1213fca8baec9bc5b93564eb6d516e348cd615fac4a27587b4f710ef7adf5c34",
+      "type": "image/png",
+      "title": "service-3.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/85c7bfc2-0703-4380-a32d-26954708155f.png",
+      "notCommitted": true,
+      "bytes": 64186,
+      "sha256": "573e9a11f605b369536f09a1068ba1243b2b9d2f2866c5194e6aba87b41a75a2",
+      "type": "image/png",
+      "title": "service-4.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/90be9447-84f8-4eab-a752-314ae0ea8ff0.png",
+      "notCommitted": true,
+      "bytes": 18721,
+      "sha256": "07fd6b72c7f3495e49f26f864edf35884f00a4bd0711222ac2cce6dc3585736e",
+      "type": "image/png",
+      "title": "service-5.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/92f47d3f-998d-4cf9-9f38-353542357ad0.jpg",
+      "notCommitted": true,
+      "bytes": 1156545,
+      "sha256": "97be11507497c2772eed15188311849d7014db10fa981ff9ac0f6e15eca9e04e",
+      "type": "image/jpeg",
+      "title": "Burbank Lifestyle-4.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/67fee51b-6f8f-49c4-ba1e-791c8f37c63d.jpg",
+      "notCommitted": true,
+      "bytes": 1724193,
+      "sha256": "349a6f0498c3061302a70aaeac18877b0bd515c58af04aa548de1105e61c9763",
+      "type": "image/jpeg",
+      "title": "Burbank Lifestyle-3.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/0c455949-dd9d-45a5-90cd-012b87377e1b.jpg",
+      "notCommitted": true,
+      "bytes": 1684005,
+      "sha256": "daa30602491d7ce81a82842570a93876bbb25403df452d50444a7c10d4a73e72",
+      "type": "image/jpeg",
+      "title": "Burbank Lifestyle-2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/f2503091-f4da-4e2f-b454-942713b88219.jpg",
+      "notCommitted": true,
+      "bytes": 1996399,
+      "sha256": "508a02e9e804eeb302b72dfd3260446c22934fa784b514ab51d5a64ed1affcf6",
+      "type": "image/jpeg",
+      "title": "Burbank Lifestyle-1.jpg"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/4377c76d-e830-4c11-b2a8-880e22e6f049.jpg",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/4377c76d-e830-4c11-b2a8-880e22e6f049.jpg",
+      "bytes": 57293,
+      "sha256": "d037429b168c4d3fb1d9068262fb299ebe423fabe87ad07c1a437ce9144bd23c",
+      "type": "image/jpeg",
+      "title": "Burbank Hero.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/f03b0853-1d6a-431f-ac5a-6f2616d4efd5.jpg",
+      "notCommitted": true,
+      "bytes": 1262472,
+      "sha256": "7387ea14d27a862555b2c54d8907c481baecf8851cf3957af071ebdaa465a865",
+      "type": "image/jpeg",
+      "title": "3800-1-2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/39e197a8-d0dc-4169-baaa-fa2c27e4ebbe.png",
+      "notCommitted": true,
+      "bytes": 2679,
+      "sha256": "cfd016f58fd50f23acded3910a2b64ea8fb198e1e3ee52335ffefcf10719821b",
+      "type": "image/png",
+      "title": "3800-2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/e647ace9-cb3f-4d16-b23f-08b4a88f7870.png",
+      "notCommitted": true,
+      "bytes": 2185,
+      "sha256": "be40c485c33b71d5000343a6b94a74dbf8360aef008e439c8fece17a0e71aff2",
+      "type": "image/png",
+      "title": "3800-SF-2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/2abfdc00-e624-4f28-aff9-30d0af091932.png",
+      "notCommitted": true,
+      "bytes": 2474,
+      "sha256": "f67044b65c10963ad280f4bf17ae061c201672836dea8c10936dcd6afe527390",
+      "type": "image/png",
+      "title": "3800-Floors-2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/da120ae8-fc6b-4e55-9ded-876d99bcc339.png",
+      "notCommitted": true,
+      "bytes": 733211,
+      "sha256": "b77670295dbd9611ccfe624fb3e741ebc536ccbe6b72381d4a7e04f497328316",
+      "type": "image/png",
+      "title": "3800.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/d81589e0-74cc-48c8-91bb-ea4fbef25059.png",
+      "notCommitted": true,
+      "bytes": 8683,
+      "sha256": "fb0e6fb126abd8c2a14d3cf8ccb51a6de1d34a70f6bfa29e09fed2982211c2e8",
+      "type": "image/png",
+      "title": "111720.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/b906f938-ad35-4b22-8dc2-70af816938a5.jpg",
+      "notCommitted": true,
+      "bytes": 5801943,
+      "sha256": "8097f218e04cc14ac6b0cd2bc9c93a3370c09a5894b851918fdfc11a1c22d3d0",
+      "type": "image/jpeg",
+      "title": "3800-alameda-lobby-014-cliffwilliam-_CWF8893.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/c65e22d9-8292-4891-a5f7-91af23438eb8.jpg",
+      "notCommitted": true,
+      "bytes": 1440279,
+      "sha256": "a8f890556699faeca96990175c76005566a84907d9ce5f1e571f26a23ea7e154",
+      "type": "image/jpeg",
+      "title": "3800-3.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/754e05e1-9d39-4adb-b0e3-e81986ee7f44.jpg",
+      "notCommitted": true,
+      "bytes": 1360935,
+      "sha256": "b147f2274ed228f586ccb6ddd1ed9690a357d710a5f46678be18e7ce4b6c946f",
+      "type": "image/jpeg",
+      "title": "3800-2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/7c92a7b8-f8d2-4f99-b942-20b2c5f62497.jpg",
+      "notCommitted": true,
+      "bytes": 3946177,
+      "sha256": "76fb69836bca8332098d892708d66974f1258947f51ddea177bee331c384c0f5",
+      "type": "image/jpeg",
+      "title": "worthe-3800-lobby-024-cliffwilliam-_CWF7986.jpg"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/f03b0853-1d6a-431f-ac5a-6f2616d4efd5.jpg",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/f03b0853-1d6a-431f-ac5a-6f2616d4efd5.jpg",
+      "bytes": 68610,
+      "sha256": "19aa8194f08de5e89d328adf0680bc860600324848dacad5acd54e511eee64fb",
+      "type": "image/jpeg",
+      "title": "3800-1-2.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/2dd09346-cd4b-411f-bac6-d5d281f80b25.jpg",
+      "notCommitted": true,
+      "bytes": 5325625,
+      "sha256": "1a7a213151f7b1d5cf37f82e4eeeb42c8ee1ab7aac4a5bb28c63231ab4cdca3b",
+      "type": "image/jpeg",
+      "title": "exterior zoom out-no WB.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/690bfc06-ced8-4633-bd12-9d28d681d43a.png",
+      "notCommitted": true,
+      "bytes": 3596,
+      "sha256": "ed4250b6c61db346072fe75325130ecec64621de24f0048b7c65b118330aa0fe",
+      "type": "image/png",
+      "title": "CP-2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/03b17e98-53a4-4ec6-b119-a823fc01a388.png",
+      "notCommitted": true,
+      "bytes": 2437,
+      "sha256": "da5011a3fc28cf6d910e3acbca690349ab92ec2d82670442ba1fabe9caba8d0c",
+      "type": "image/png",
+      "title": "CP-SF-2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/8c4563e6-fae0-48a4-be71-8522ae8bed1a.png",
+      "notCommitted": true,
+      "bytes": 3055,
+      "sha256": "8ecd16bb23e10717e5f35c4971892106ffeecb8040e74e310708ba7ea9028781",
+      "type": "image/png",
+      "title": "CP-Floors-2x.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/18a4b8ac-73e6-4f8f-8553-f3eb7d7d6879.png",
+      "notCommitted": true,
+      "bytes": 485585,
+      "sha256": "31f93ca873c69165c9023ec23ee44b6ab370a9d2d276d525e07c77e4b4ffea94",
+      "type": "image/png",
+      "title": "Central Park.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/8c364e17-d590-41a1-b711-07f1169a1901.png",
+      "notCommitted": true,
+      "bytes": 16719,
+      "sha256": "01886899388da34be6d112633dfdc8d052f3bd16298c46e98cdf0f22db3f3c07",
+      "type": "image/png",
+      "title": "CP-Info.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/a01e13f2-2c7a-421a-a12d-9e8134f861f4.jpg",
+      "notCommitted": true,
+      "bytes": 5551650,
+      "sha256": "60bc6402e66792473731f575202508fa9c8e27281cfa93111d8e4ddcbb109101",
+      "type": "image/jpeg",
+      "title": "central-park-and-capitol-grille-019-cliffwilliam-_CWF4847.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/36698da4-da17-4d62-91be-6657a4ddd3d1.jpg",
+      "notCommitted": true,
+      "bytes": 6216959,
+      "sha256": "ecb578c84ccea3bb826b441fb34b2828eb63f257f99538f125c8c9e60b69db08",
+      "type": "image/jpeg",
+      "title": "central-park-lobby-new-art-008-cliffwilliam-_CWF1205.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/d40dbb53-9d80-426e-8ce7-c3b0a5b2af03.jpg",
+      "notCommitted": true,
+      "bytes": 5747113,
+      "sha256": "542709766d9431eaebc1e9babbeb4cd8d4f5753aa6fb056f5ff05b5c88491941",
+      "type": "image/jpeg",
+      "title": "central-park-lobby-new-art-001-cliffwilliam-_CWF1163.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/09245988-cae8-4775-99c4-89e2ff4a975e.jpg",
+      "notCommitted": true,
+      "bytes": 5704725,
+      "sha256": "aa273009280df5558ce0e67c2b08f59e4443c4fe3f62110392e12e62138ce40b",
+      "type": "image/jpeg",
+      "title": "central-park-and-capitol-grille-018-cliffwilliam-_CWF4842.jpg"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/2dd09346-cd4b-411f-bac6-d5d281f80b25.jpg",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/2dd09346-cd4b-411f-bac6-d5d281f80b25.jpg",
+      "bytes": 113363,
+      "sha256": "881d74d1230e8fb8386139d4e2ad3aa86fef1b7df9656024d5dc97ecb492910e",
+      "type": "image/jpeg",
+      "title": "exterior zoom out-no WB.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/eadcaaf6-c3bf-48ee-97da-74168f7d95e2.png",
+      "notCommitted": true,
+      "bytes": 4420,
+      "sha256": "465a7ee13fe8b98ae620fc3a268f9619abf9cc1d049e33dcc5f1baa2de6f7e68",
+      "type": "image/png",
+      "title": "tower_logo.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/c2588ace-665c-406e-959a-27642bad53b9.png",
+      "notCommitted": true,
+      "bytes": 8121,
+      "sha256": "36e41b3bf75a64c1f14cec0be0ec584abc9f2942a575a4a5fcdac208514794f4",
+      "type": "image/png",
+      "title": "A_home_page_01_headline@2x-8.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/58aedbd9-6656-41fc-8680-66961cba1ca1.jpg",
+      "notCommitted": true,
+      "bytes": 205974,
+      "sha256": "5ba7bdba6fdc83199d9e749272e04e859028984180fc6f644df6885e3500e858",
+      "type": "image/jpeg",
+      "title": "A-02@2x-80.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/c2d750b8-e6a3-453b-b2c7-45cd714afa51.jpg",
+      "notCommitted": true,
+      "bytes": 702216,
+      "sha256": "ddd59a75a2c1041685c2618217b86d2f42cd3762fcd663569c66556c89cc294e",
+      "type": "image/jpeg",
+      "title": "A-03@2x-80.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/b1cacefd-aa45-4017-a8d4-d53edb1e22bd.jpg",
+      "notCommitted": true,
+      "bytes": 1117320,
+      "sha256": "5d506cfa597b8ed64c343fe58a74063a6c656da4436ea68ad30ba8cc4738b8eb",
+      "type": "image/jpeg",
+      "title": "A-04@2x-80.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/4c13c8df-b2a0-4467-b5f4-70c31cae3139.jpg",
+      "notCommitted": true,
+      "bytes": 1881944,
+      "sha256": "400cf3fa10c7b22cc465e4a974671017ad804f29fd75d53bc29d7e03de291b40",
+      "type": "image/jpeg",
+      "title": "A-05@2x-80.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/6e4de058-c5c0-46f1-a6bf-2945de365f22.jpg",
+      "notCommitted": true,
+      "bytes": 591101,
+      "sha256": "f0dbc13073a89d7059394151c51bf16f3147840dbd147e3960b73a39f17d8828",
+      "type": "image/jpeg",
+      "title": "A-06@2x-80.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/0886a6a8-4a06-4129-beb6-7e3b89dfa07a.jpg",
+      "notCommitted": true,
+      "bytes": 685879,
+      "sha256": "b9285371a87b8f88f6aaa7850cb3328e21268cd9fc8b2be645be7a896546e12e",
+      "type": "image/jpeg",
+      "title": "A-07@2x-80.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/307a053c-8593-41a6-b4b9-ea60e7ac3834.jpg",
+      "notCommitted": true,
+      "bytes": 570337,
+      "sha256": "a715828e334433d610d4ea19c38bf16ac365d427f6ee52ae19569f43be305e35",
+      "type": "image/jpeg",
+      "title": "A-08@2x-80.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/a63a1f20-0245-4f98-b7c7-557d5ca6c8e1.jpg",
+      "notCommitted": true,
+      "bytes": 723404,
+      "sha256": "ce1c4b8bdb24d087cc5fb5e18ea5adc0063d49e9bf9b94628bc3fbf5646fa6ea",
+      "type": "image/jpeg",
+      "title": "A-09@2x-80.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/89207efc-5a5b-4c67-b1e9-8903956169ef.jpg",
+      "notCommitted": true,
+      "bytes": 201481,
+      "sha256": "39f14b6185e2c7b0522b55c87334bd595ed6053c70f6c9276114f00210442cf3",
+      "type": "image/jpeg",
+      "title": "A-10@2x-80.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/bee26783-3067-4dde-8f20-25b6dc32ed00.mp4",
+      "notCommitted": true,
+      "bytes": 29353280,
+      "sha256": "87a2b649d0201e6aef0cd5c7370d740a699b1884a7d0e1f2519d4538867684e6",
+      "type": "video/mp4"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/c2588ace-665c-406e-959a-27642bad53b9.png",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/c2588ace-665c-406e-959a-27642bad53b9.png",
+      "bytes": 11525,
+      "sha256": "16848803423de2b80815b496e9c72722625677bc606adc5ad5e79beb03913f62",
+      "type": "image/png",
+      "title": "A_home_page_01_headline@2x-8.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/00d7f9ad-28f1-41a9-9492-8ac8231ceac4.jpg",
+      "notCommitted": true,
+      "bytes": 1273021,
+      "sha256": "18fb1d5837c17293f2904c1878bbb6bb5ba32e5a1fcb852f292fe74e1f16e769",
+      "type": "image/jpeg",
+      "title": "tower_background_img.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/2aec39aa-858e-4fd3-8956-2cc23f868c5c.png",
+      "notCommitted": true,
+      "bytes": 3579770,
+      "sha256": "30a21e33271be6ccf713b59685c729514daa0a7ac0e0cad266508c98b0bd3f02",
+      "type": "image/png",
+      "title": "B-01.png"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/b28e21ef-634e-4e4a-b216-dd82a29f4c25.jpg",
+      "notCommitted": true,
+      "bytes": 241492,
+      "sha256": "b5926757a3520c67ddd14eb71c1a0de7b4be55cedff5df295a7c9645b4ce0090",
+      "type": "image/jpeg",
+      "title": "B-02.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/848f5c61-22ba-41ba-86b5-f24ef897bff0.jpg",
+      "notCommitted": true,
+      "bytes": 936223,
+      "sha256": "fe948c0dfb06983c63996e39d6a9e7c03d211a74245ec1955d021535c8b9ee31",
+      "type": "image/jpeg",
+      "title": "B-04 .jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/32fddae9-5644-4154-b921-78138822d016.jpg",
+      "notCommitted": true,
+      "bytes": 706724,
+      "sha256": "e678f358165b2ad07db588bc42add388af727494d63d4bc2d87e44a11c04a8e1",
+      "type": "image/jpeg",
+      "title": "B-05.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/0e6a3b4d-a62d-4006-b315-c952565afbee.jpg",
+      "notCommitted": true,
+      "bytes": 490508,
+      "sha256": "d9469ad93dd6aea5695edf095e22cd65555e9ec455d3d93221f31a32b639d931",
+      "type": "image/jpeg",
+      "title": "B-06.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/926c2a5e-dafc-42d0-9db5-326bf42eff5f.jpg",
+      "notCommitted": true,
+      "bytes": 175897,
+      "sha256": "bfc07eb739112456fed8036bd9ae3c245db74898f9a0ca07cba91305c7fb8855",
+      "type": "image/jpeg",
+      "title": "B-07.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/27524e35-afd2-4248-a617-666c412e086a.jpg",
+      "notCommitted": true,
+      "bytes": 1128219,
+      "sha256": "6a7b562345cfc55800259f385827ac336103767bb6d635c10d80e4114c43f53f",
+      "type": "image/jpeg",
+      "title": "B-08.jpg"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/c27329c0-8edc-4286-a56a-22e124010120.jpg",
+      "notCommitted": true,
+      "bytes": 765913,
+      "sha256": "918e63f8642775f3e6e935165ace2ebc6f08a7a909056150b158be860c0998c4",
+      "type": "image/jpeg",
+      "title": "B-09.jpg"
+    },
+    {
+      "url": "https://d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/2aec39aa-858e-4fd3-8956-2cc23f868c5c.png",
+      "path": "files/d3syaxnfm3oj0e.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/w:1000/2aec39aa-858e-4fd3-8956-2cc23f868c5c.png",
+      "bytes": 248280,
+      "sha256": "9510dbd6b1ba9b022285ea9b06f1b705ea9a4c6962dc40d82d9de1f0c21c0d42",
+      "type": "image/png",
+      "title": "B-01.png"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=8rJ0fKhImbs",
+      "path": "files/www.google.com/maps/d/u/0/kml.qa8e6faa2",
+      "bytes": 2424,
+      "sha256": "62b6ca90d0b30cd3334ce0a7d072802107a5e2e5c566a185c04c2579a0a1e231",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=dqcWdasb9-8",
+      "path": "files/www.google.com/maps/d/u/0/kml.qf52085a1",
+      "bytes": 6251,
+      "sha256": "ee3280eccf0d0bd809a70b0486febd57c458813d9285f47d239c5aca6a88bc09",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=58NHVxQwLlc",
+      "path": "files/www.google.com/maps/d/u/0/kml.qeb4a04db",
+      "bytes": 2154,
+      "sha256": "1f041e8390c8d7a298eccb4c50c4636aa0975ae6bdc2cba7d151c05670b7f387",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=Sv_E02Q8vjc",
+      "path": "files/www.google.com/maps/d/u/0/kml.qe9512516",
+      "bytes": 2628,
+      "sha256": "cb8c0203df4da94b3fea916e4dfa040fa1227bb2466139e959a088d4d329cda9",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=5Exqy6xPvW4",
+      "path": "files/www.google.com/maps/d/u/0/kml.qc665e539",
+      "bytes": 2062,
+      "sha256": "d1d6583564053805e6c9b84f7d9a5df6ae835191c58b5bdac9e599619a2b2644",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=Xf3l8pFzy4s",
+      "path": "files/www.google.com/maps/d/u/0/kml.q83f465fe",
+      "bytes": 2391,
+      "sha256": "ff99231352386faed2807a8e41f60d86538f30575dd6049539d70ffd24c2ddef",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=avheVKZTvpo",
+      "path": "files/www.google.com/maps/d/u/0/kml.qe816ca5f",
+      "bytes": 2102,
+      "sha256": "87b49f844be90477bb06a7c75a9fad6505a62145934b9067bf75344d3ec2cffa",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "http://www.google.com/maps/d/u/0/kml?forcekmz=1&mid=1KwcmcCf1kd-8jN7lLt36kQ9lFjLab0bz&lid=lq--xeECBoM",
+      "path": "files/www.google.com/maps/d/u/0/kml.q90c23678",
+      "bytes": 1918,
+      "sha256": "80577a4ce626e48848c63e9f3481eb1aaba812943940e67f00eda2141035279b",
+      "type": "application/vnd.google-earth.kmz"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyyTh89ZNpQ.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyyTh89ZNpQ.woff2",
+      "bytes": 24072,
+      "sha256": "744830a0e77dd14dd543a4230d6e3ce67ca961634074b5d536ebafc66c732301",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyyTh89ZNpQ.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyyTh89ZNpQ.woff2",
+      "bytes": 21492,
+      "sha256": "0b00fbd6edcc84cd5f77364bbeb06b75ed263c740061eba34511f1e2ac1a82d3",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyyTh89ZNpQ.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyyTh89ZNpQ.woff2",
+      "bytes": 10620,
+      "sha256": "9e2672d100bc36a37073fb250abfaa7394f5151bf5dda3f4d5fc281345eb391b",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WdhyyTh89ZNpQ.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WdhyyTh89ZNpQ.woff2",
+      "bytes": 68224,
+      "sha256": "920711de9ae96c18970fa4faca73cd302b93ac5ed57ebeb6bfec2ddeff930082",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2",
+      "path": "files/fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2",
+      "bytes": 35508,
+      "sha256": "6438d7b8ea9c7c3992d5e2fd2afdb1ff948570a3ef0bedae76247b51632960ba",
+      "type": "font/woff2"
+    },
+    {
+      "url": "https://use.typekit.net/af/463b3c/000000000000000077359fbd/31/l?subset_id=2&fvd=n5&v=3",
+      "path": "files/use.typekit.net/af/463b3c/000000000000000077359fbd/31/l.q806d5471",
+      "bytes": 16088,
+      "sha256": "a6fd650455f3fa5a4d7fb44ab703a81e46831d8dc0ecfb05c4f72413cacf6fac",
+      "type": "application/font-woff2"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/a87614e6-4e3e-4e60-b324-f56ca7a73676.png",
+      "notCommitted": true,
+      "bytes": 39412,
+      "sha256": "9938567f224e6420da7563e8b38967592ab5d3298bdd645f8d6540b95bea1106",
+      "type": "image/png",
+      "title": "a87614e6-4e3e-4e60-b324-f56ca7a73676.png",
+      "note": "fetched 2026-12-15: the splash logo's mobile swap (data-swaps 700/500), loaded only below 700px, so the 1440 capture missed it"
+    },
+    {
+      "url": "https://dv4tl7yyk1zlp.cloudfront.net/48547cc1-bd7a-48ac-b9bd-b3a23118e374/45123b2e-8a79-4d8e-9e87-9f70ef8cea80.png",
+      "notCommitted": true,
+      "bytes": 50011,
+      "sha256": "43fedc1a89117d0820bc6e61f4ae7971d5bcd8494f55a86389e77cae3d0b7531",
+      "type": "image/png",
+      "title": "45123b2e-8a79-4d8e-9e87-9f70ef8cea80.png",
+      "note": "fetched 2026-12-15: the splash logo's mobile swap (data-swaps 700/500), loaded only below 700px, so the 1440 capture missed it"
+    }
+  ],
+  "failed": []
+}
