@@ -62,6 +62,10 @@ matching/*.json
 !matching/harness.json
 # The Blux reference (capture and PoC export): kept so it outlives the Blux account.
 !matching/spec/
+# ...except the Typekit font files the capture fetches. Live's headline face
+# (`lstb`, FreightText Pro) is licensed through Adobe Fonts, and this repo is
+# public, so the files stay out; the manifest keeps each one's URL and sha256.
+matching/spec/capture/files/use.typekit.net/af/
 matching/*.png
 
 # end reddoor-maint match-harness
