@@ -16,6 +16,7 @@
     <FrozenPage
       template={data.template}
       styleCss={data.styleCss}
+      imageBoxes={data.imageBoxes}
       slots={data.slots}
       hideNavAtTop={data.uid === "home"}
     />

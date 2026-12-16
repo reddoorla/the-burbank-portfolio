@@ -52,4 +52,13 @@ describe("frozenArtifacts", () => {
     }
     expect(fontKeys).toEqual([]);
   });
+
+  it("every committed artifact carries its freeze's image boxes, which size each request", () => {
+    // Without them every background goes out at its full original width
+    // (P5, 2026-12-15: /central-park's 765KB hero on a 412px phone).
+    for (const [uid, artifact] of Object.entries(frozenArtifacts)) {
+      expect(artifact.imageBoxes?.viewport, uid).toBeGreaterThan(0);
+      expect(Object.keys(artifact.imageBoxes?.boxes ?? {}).length, uid).toBeGreaterThan(0);
+    }
+  });
 });
