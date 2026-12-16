@@ -67,6 +67,51 @@ export const SAMPLES = [
   },
 ];
 
+/** The widths to sample beyond `SAMPLES`: every `max-width`/`min-width`
+ *  breakpoint in a page's own CSS and the frozen-page repairs, a pixel either
+ *  side, since a box jumps there (review round 2: 699 and 719 were never
+ *  sampled, and `/central-park` `h.i2` got 0.86 of what it paints at 699). */
+function breakpoints(uid) {
+  const css = [
+    readFileSync(join(dir, `${uid}.style.css`), "utf8"),
+    readFileSync(join(dir, "..", "enhance.ts"), "utf8"),
+  ].join("\n");
+  const out = new Set();
+  for (const [, px] of css.matchAll(/\((?:max|min)-width:\s*(\d+(?:\.\d+)?)px\)/g)) {
+    const b = Math.floor(Number(px));
+    if (b > 0) for (const w of [b - 1, b, b + 1]) if (w >= 320 && w <= 1440) out.add(w);
+  }
+  // And every 20px: a layout can change where no CSS says so (the masonry
+  // grid on /properties drops a column when the grid, not the viewport,
+  // crosses 900), and a box can grow towards either end of a band (a cover
+  // column that narrows grows taller). Round 2 found both.
+  for (let w = 320; w <= 1440; w += 20) out.add(w);
+  return [...out];
+}
+
+/** Keep only samples no other beats on both width and height with the same
+ *  `background-size`: a painted width never falls as either grows, whatever
+ *  the picture's shape, so the rest can never be a tier's widest. */
+function frontier(samples) {
+  return samples.filter(
+    (a, i) =>
+      !samples.some(
+        (b, j) =>
+          j !== i &&
+          b[2] === a[2] &&
+          b[0] >= a[0] &&
+          b[1] >= a[1] &&
+          (b[0] > a[0] || b[1] > a[1] || j < i),
+      ),
+  );
+}
+
+/** The tier a viewport width falls in, by `SAMPLES` order. */
+const tierOf = (w) => (w > 900 ? 0 : w > 480 ? 1 : 2);
+
+/** A height for a breakpoint sample: tall, since a `vh` box grows with it. */
+const heightFor = (w) => Math.min(1366, Math.max(800, Math.round(w * 1.4)));
+
 /** Runs in the page: every stamped element's box, hidden panels included:
  *  a slider's slides and `/burbank`'s logo panels under the map are sibling
  *  `.cagriditem`s, all but one `display:none`, and each is shown alone, as
@@ -114,7 +159,13 @@ try {
   for (const uid of uids) {
     const path = uid === "home" ? "/" : `/${uid}`;
     const tiers = [];
-    for (const { max, viewports } of SAMPLES) {
+    const extra = breakpoints(uid);
+    for (const [i, { max, viewports: fixed }] of SAMPLES.entries()) {
+      const viewports = [...fixed];
+      for (const w of extra) {
+        if (tierOf(w) === i && !viewports.some(([v]) => v === w)) viewports.push([w, heightFor(w)]);
+      }
+      viewports.sort((a, b) => b[0] - a[0]);
       const boxes = {};
       for (const [width, height] of viewports) {
         const page = await browser.newPage({ viewport: { width, height } });
@@ -131,6 +182,7 @@ try {
           }
         }
       }
+      for (const key of Object.keys(boxes)) boxes[key] = frontier(boxes[key]);
       if (!Object.keys(boxes).length) throw new Error(`${uid}: no [data-rd-img] at ${max}`);
       tiers.push({ max, viewports: viewports.map(([w]) => w), boxes });
     }

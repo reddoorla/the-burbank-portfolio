@@ -196,7 +196,16 @@ describe("image widths (image-size.ts)", () => {
   const values = new Map<string, SlotValue>([
     ["s0.i0", { url: hero, alt: "", width: 4048, height: 2277 }],
     ["s0.i1", { url: icon, alt: "", width: 51, height: 7 }],
-    ["s0.i2", { url: "https://images.prismic.io/r/logo.png?auto=format,compress", alt: "" }],
+    [
+      "s0.i2",
+      {
+        url: "https://images.prismic.io/r/logo.png?auto=format,compress",
+        alt: "",
+        // Wide enough that it is not served whole, so it would get tier rules.
+        width: 4000,
+        height: 900,
+      },
+    ],
     ["x.logo_700", { url: "https://images.prismic.io/r/logo700.png?auto=format,compress" }],
     ["s0.i3", { url: "https://cdn.example.com/a.jpg", alt: "" }],
   ]);
@@ -279,7 +288,7 @@ describe("image widths (image-size.ts)", () => {
     expect(imageSizeCss(tpl, values, boxes)).not.toMatch(/s0\.i[123]/);
     // The logo's own URL is still sized for the desktop.
     const logo = parse(substitute(tpl, values, boxes)).getElementById("logo")!;
-    expect(logo.getAttribute("style")).toContain("logo.png?auto=format,compress&w=1600");
+    expect(logo.getAttribute("style")).toContain("logo.png?auto=format,compress&w=1778");
   });
 
   it("gives no rule to a swapped slot's key wherever else it appears", () => {

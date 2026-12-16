@@ -74,6 +74,14 @@ export const DPR = 2;
  *  together). */
 export const TIERS: readonly number[] = [900, 480];
 
+/** A `contain` picture (on these pages, the logos and line art) asked for at
+ *  least this share of its own width is served whole. Resizing it to nearly
+ *  its painted size and then letting the browser resize it again, 600 into
+ *  584 device px, turned the header wordmark's black outline strokes grey:
+ *  edge energy 0.85 to 0.87 of production's (review round 2). Whole, it costs
+ *  a few KB and the browser resizes it once. */
+export const LINE_ART_WHOLE = 0.5;
+
 /** The attribute that ties a background element to its tier rules. */
 export const SIZED_ATTR = "data-rd-img";
 
@@ -137,7 +145,13 @@ export function slotWidths(
 
   const need = (t: ImageTier | undefined) =>
     Math.max(0, ...(t?.boxes[key] ?? []).map((s) => painted(s, aspect)));
-  const ask = (px: number) => Math.min(cap, Math.ceil(px * DPR));
+  const contain = measured.every((t) =>
+    (t.boxes[key] ?? []).every(([, , size]) => /\bcontain\b/.test(size)),
+  );
+  const ask = (px: number) => {
+    const w = Math.min(cap, Math.ceil(px * DPR));
+    return contain && w >= cap * LINE_ART_WHOLE ? cap : w;
+  };
 
   const [widest, ...rest] = measured;
   // A slot hidden above 900px is never fetched there, so its markup URL is

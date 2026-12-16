@@ -61,7 +61,7 @@ source. It is the fastest way to recognise what a thing does.
 | [`from-doc.ts`](../src/lib/frozen-page/from-doc.ts) | `frozenSlotsFromDoc` | 4 |  |
 | [`frozen-map.ts`](../src/lib/frozen-page/frozen-map.ts) | `MAP_MOUNT_ID`, `MAP_HIGHLIGHT`, `MAP_LABEL`, `mapChips`, `mapPanels`, `selectTab`, `hydrateFrozenMap` | — | The frozen page's Burbank map, drawn with MapLibre |
 | [`frozen-page-doc.ts`](../src/lib/frozen-page/frozen-page-doc.ts) | `FROZEN_PAGE_TYPE`, `getFrozenPageDoc` | 3 |  |
-| [`image-size.ts`](../src/lib/frozen-page/image-size.ts) | `DPR`, `TIERS`, `SIZED_ATTR`, `resizable`, `withWidth`, `painted`, `slotWidths` | 19 | Ask Prismic's image CDN for the width a frozen page paints, not the original |
+| [`image-size.ts`](../src/lib/frozen-page/image-size.ts) | `DPR`, `TIERS`, `LINE_ART_WHOLE`, `SIZED_ATTR`, `resizable`, `withWidth`, `painted`, `slotWidths` | 20 | Ask Prismic's image CDN for the width a frozen page paints, not the original |
 | [`load.ts`](../src/lib/frozen-page/load.ts) | `DECORATIVE_SLOTS`, `buildFrozenData`, `resolveFrozen` | 9 |  |
 | [`map-config.ts`](../src/lib/frozen-page/map-config.ts) | `MAP_STYLE_URL`, `LAYER_BASE`, `MAP_TABS`, `ALL_LAYERS`, `layersFor`, `highlightNames`, `highlightPaint`, `fallbackStyle`, `PORTFOLIO_BOUNDS`, `MAP_PAINT_TOKENS`, `mapPaint` | — |  |
 | [`masonry.ts`](../src/lib/frozen-page/masonry.ts) | `MASONRY`, `layoutMasonry`, `hydrateMasonry` | 6 | Live's masonry grid, re-laid out at every width as live's runtime does |
@@ -90,4 +90,4 @@ source. It is the fastest way to recognise what a thing does.
 | [`richTextHeadings.ts`](../src/lib/utils/richTextHeadings.ts) | `RT_HEADING_CTX`, `defaultLevel`, `buildHeadingLevelMap` | 9 | Editors author arbitrary heading levels inside Prismic rich-text bodies (heading1–6 are all enabled in the slice models). Rendered verbatim, those break the page's heading-order — e.g. a page <h1> title followed by an editor <h3>, or an editor who skips from <h3> to <h5>. axe/Lighthouse flag both |
 | [`vimeo.ts`](../src/lib/utils/vimeo.ts) | `checkVimeoVideo` | 5 | True when the Vimeo video exists and is embeddable (oEmbed responds 200) |
 
-69 modules, 551 tests behind them.
+69 modules, 552 tests behind them.

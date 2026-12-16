@@ -120,6 +120,19 @@ describe("slotWidths", () => {
     expect(slotWidths("k", k)).toEqual({ base: 1200, tiers: [[TIERS[1], 960]] });
   });
 
+  it("serves a contain picture whole when it would be asked for at least half its width (R2 wordmark)", () => {
+    // The header wordmark: 300×18 contain, a 996px original. 600 would be
+    // resized again by the browser into ~584 device px, greying its strokes.
+    const mark = file([[[300, 18, "contain"]], [[300, 18, "contain"]], [[150, 9, "contain"]]]);
+    expect(slotWidths("k", mark, { width: 1000, height: 60 })).toEqual({
+      base: 1000,
+      tiers: [[TIERS[1], 300]],
+    });
+    // A cover photograph is still asked for its painted width.
+    const photo = file([[[300, 200, "cover"]], [[300, 200, "cover"]], [[300, 200, "cover"]]]);
+    expect(slotWidths("k", photo, { width: 996, height: 664 })?.base).toBe(600);
+  });
+
   it("writes a phone tier that only equals the desktop width, so the tablet rule does not reach the phone", () => {
     const k = file([[[480, 300, "cover"]], [[900, 562, "cover"]], [[480, 300, "cover"]]]);
     expect(slotWidths("k", k, { width: 4000, height: 2500 })?.tiers).toEqual([
@@ -131,7 +144,7 @@ describe("slotWidths", () => {
   it("writes no rule for a tier that does not render the slot, and compares the next past it", () => {
     // The nav logo, hidden under 834px: nothing is fetched there.
     const logo = file([[[300, 18, "contain"]], [[0, 0, "contain"]], [[0, 0, "contain"]]]);
-    expect(slotWidths("k", logo, { width: 1000, height: 60 })).toEqual({ base: 600, tiers: [] });
+    expect(slotWidths("k", logo, { width: 1000, height: 60 })).toEqual({ base: 1000, tiers: [] });
     const back = file([[[300, 18, "contain"]], [[0, 0, "contain"]], [[200, 12, "contain"]]]);
     expect(slotWidths("k", back, { width: 1000, height: 60 })?.tiers).toEqual([[TIERS[1], 400]]);
   });
@@ -172,6 +185,14 @@ describe("the committed boxes", () => {
       readFileSync(join(dir, `${uid}.image-boxes.json`), "utf8"),
     ) as ImageBoxFile;
     expect(boxes.tiers?.map((t) => t.max)).toEqual([null, ...TIERS]);
+    // Each tier was sampled inside its own bounds, or its widths are another's.
+    boxes.tiers!.forEach((t, i) => {
+      const below = TIERS[i] ?? 0;
+      for (const v of t.viewports) {
+        expect(v, `${t.max} sampled at ${v}`).toBeGreaterThan(below);
+        if (t.max !== null) expect(v, `${t.max} sampled at ${v}`).toBeLessThanOrEqual(t.max);
+      }
+    });
     const template = readFileSync(join(dir, `${uid}.html`), "utf8");
     const keys = [...template.matchAll(/background-image:url\(⟦i:([^⟧]+)⟧\)/g)].map((m) => m[1]!);
     expect(keys.length).toBeGreaterThan(0);
