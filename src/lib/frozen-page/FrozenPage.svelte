@@ -8,7 +8,8 @@
   import { hydrateFrozenMap } from "$lib/frozen-page/frozen-map";
   import { hydrateMasonry } from "$lib/frozen-page/masonry";
   import { hydrateSplashFilm } from "$lib/frozen-page/splash-film";
-  import { substitute, styleTag, type SlotValue } from "$lib/frozen-page/substitute";
+  import type { ImageBoxFile } from "$lib/frozen-page/image-size";
+  import { imageSizeCss, substitute, styleTag, type SlotValue } from "$lib/frozen-page/substitute";
 
   // A frozen page = the live page's own settled markup (byte-faithful layout,
   // 316 inline styles) with editable leaves tokenized. We inject the extracted
@@ -26,6 +27,7 @@
   let {
     template,
     styleCss,
+    imageBoxes,
     slots,
     hideNavAtTop = false,
   }: {
@@ -33,6 +35,8 @@
     template: string;
     /** Extracted `<style>` block + reveal-force override. */
     styleCss: string;
+    /** The freeze's painted image boxes, which size each image request. */
+    imageBoxes?: ImageBoxFile | undefined;
     /** Content slots: image → resolved url, text → HTML-safe string. */
     slots: FrozenSlot[];
     /** `/` only: live hides the nav until the page scrolls past 600px. */
@@ -44,7 +48,8 @@
       slots.map((s) => [s.key, s.kind === "image" ? { url: s.url, alt: s.alt } : { text: s.text }]),
     ),
   );
-  const html = $derived(enhanceFrozenHtml(substitute(template, values)));
+  const html = $derived(enhanceFrozenHtml(substitute(template, values, imageBoxes)));
+  const sizeCss = $derived(imageSizeCss(template, values, imageBoxes));
 
   // Progressive enhancement on the frozen markup (the bare frozen route owns
   // the whole document, so page-scoped document queries are safe here):
@@ -151,7 +156,7 @@
 
 <svelte:head>
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted freeze-emitted style block (build-time, no user input) -->
-  {@html styleTag(styleCss + FROZEN_ENHANCE_CSS)}
+  {@html styleTag(styleCss + FROZEN_ENHANCE_CSS + sizeCss)}
 </svelte:head>
 
 <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted freeze template; tokens substituted for CMS content -->

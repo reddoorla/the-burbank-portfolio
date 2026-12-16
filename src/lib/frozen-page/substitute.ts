@@ -4,6 +4,15 @@
 // `url(...)` for backgrounds, or bare in a `src`/`href`). This is the inverse.
 // The token grammar is single-sourced there; kept in lockstep by the gate tests.
 
+import {
+  resizable,
+  SIZED_ATTR,
+  slotWidths,
+  TIERS,
+  withWidth,
+  type ImageBoxFile,
+} from "./image-size";
+
 export interface SlotValue {
   /** For text slots — already HTML-safe (see FrozenPage). */
   text?: string;
@@ -106,11 +115,79 @@ function cssUrl(url: string | undefined): string {
  * key resolves to empty (never leaves a raw token). CSS `url(...)` image tokens
  * are quoted so query-string commas (`?auto=format,compress`) stay valid.
  */
-export function substitute(template: string, values: Map<string, SlotValue>): string {
-  return annotateAlts(template, values)
+export function substitute(
+  template: string,
+  values: Map<string, SlotValue>,
+  boxes?: ImageBoxFile,
+): string {
+  const sized = boxes ? markSized(template, values, boxes) : template;
+  return annotateAlts(sized, values)
     .replace(TEXT_RE, (_, key: string) => values.get(key)?.text ?? "")
-    .replace(IMG_URL_RE, (_, key: string) => `url('${escapeAttr(cssUrl(values.get(key)?.url))}')`)
+    .replace(IMG_URL_RE, (_, key: string) => {
+      const url = values.get(key)?.url;
+      const w = boxes && resizable(url) ? slotWidths(boxes.boxes[key])?.base : undefined;
+      return `url('${escapeAttr(cssUrl(w ? withWidth(url!, w) : url))}')`;
+    })
     .replace(IMG_BARE_RE, (_, key: string) => escapeAttr(safeUrl(values.get(key)?.url)));
+}
+
+/** A slot key that can sit inside a quoted attribute selector as it is. */
+const PLAIN_KEY_RE = /^[\w.-]+$/;
+
+/** The background slots that get tier rules: a resizable URL, a narrower width
+ *  for some tier, and no `data-rd-swap` (the splash logo, whose container
+ *  query already swaps its picture and would lose to these rules). */
+function tieredSlots(
+  template: string,
+  values: Map<string, SlotValue>,
+  boxes: ImageBoxFile,
+): Map<string, [number, number][]> {
+  const out = new Map<string, [number, number][]>();
+  for (const m of template.matchAll(BG_TAG_RE)) {
+    const [tag, , , key] = m as unknown as [string, string, string, string];
+    if (!PLAIN_KEY_RE.test(key) || /\bdata-rd-swap=/.test(tag)) continue;
+    if (!resizable(values.get(key)?.url)) continue;
+    const tiers = slotWidths(boxes.boxes[key])?.tiers;
+    if (tiers?.length) out.set(key, tiers);
+  }
+  return out;
+}
+
+/** Stamp each tiered background element with its slot key, for its rules. */
+function markSized(template: string, values: Map<string, SlotValue>, boxes: ImageBoxFile): string {
+  const tiered = tieredSlots(template, values, boxes);
+  if (!tiered.size) return template;
+  return template.replace(BG_TAG_RE, (tag, name: string, _a: string, key: string) =>
+    tiered.has(key) ? `<${name} ${SIZED_ATTR}="${key}"${tag.slice(name.length + 1)}` : tag,
+  );
+}
+
+/**
+ * The stylesheet that serves each background at a narrower width under each
+ * viewport tier (image-size.ts). `!important` because it must beat the
+ * element's inline `background-image`; tiers are written widest first, so the
+ * narrowest matching one wins. Empty when no slot needs a tier.
+ */
+export function imageSizeCss(
+  template: string,
+  values: Map<string, SlotValue>,
+  boxes: ImageBoxFile | undefined,
+): string {
+  if (!boxes) return "";
+  const rules = new Map<number, string[]>(TIERS.map((t) => [t, []]));
+  for (const [key, tiers] of tieredSlots(template, values, boxes)) {
+    const url = values.get(key)!.url!;
+    for (const [max, w] of tiers) {
+      rules
+        .get(max)!
+        .push(
+          `[${SIZED_ATTR}="${key}"]{background-image:url('${cssUrl(withWidth(url, w))}')!important}`,
+        );
+    }
+  }
+  return TIERS.filter((t) => rules.get(t)!.length)
+    .map((t) => `@media (max-width:${t}px){${rules.get(t)!.join("")}}`)
+    .join("");
 }
 
 /**

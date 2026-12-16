@@ -36,4 +36,18 @@ describe("FrozenPage", () => {
     });
     expect(container.innerHTML).not.toContain("⟦");
   });
+
+  it("sizes a background from its box, in the markup and in the head's tier rules", () => {
+    const url = "https://images.prismic.io/r/hero.jpg?auto=format,compress";
+    const { container } = render(FrozenPage, {
+      props: {
+        template: `<div class="frozen-root"><div class="bg" style="background-image:url(⟦i:s0.i0⟧)"></div></div>`,
+        styleCss: "",
+        imageBoxes: { viewport: 1440, boxes: { "s0.i0": { w: 1440, h: 810, source: 4048 } } },
+        slots: [{ key: "s0.i0", kind: "image", url }],
+      },
+    });
+    expect(container.querySelector(".bg")?.getAttribute("style")).toContain(`${url}&w=2880`);
+    expect(document.head.innerHTML).toContain(`${url}&w=960`);
+  });
 });

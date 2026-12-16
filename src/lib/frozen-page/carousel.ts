@@ -336,7 +336,11 @@ function warmSlide(slide: HTMLElement): Warm | null {
   const el = [...slide.querySelectorAll<HTMLElement>("*")].find((e) =>
     /url\(/.test(e.style.backgroundImage),
   );
-  const url = el ? /url\("?([^"')]+)"?\)/.exec(el.style.backgroundImage)?.[1] : undefined;
+  // The computed value, not the inline one: under a narrow viewport the page's
+  // image-size rules replace the inline URL with a smaller file, and warming
+  // the inline one would fetch a picture the slide never paints.
+  const bg = el ? getComputedStyle(el).backgroundImage || el.style.backgroundImage : "";
+  const url = /url\("?([^"')]+)"?\)/.exec(bg)?.[1];
   if (!url) return null;
 
   let resolve!: () => void;

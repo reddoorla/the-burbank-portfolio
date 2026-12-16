@@ -58,6 +58,7 @@ afterEach(() => {
   stop = undefined;
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const hydrate = () => {
@@ -350,6 +351,25 @@ describe("preloading the offscreen photographs", () => {
     stop = undefined;
     await vi.advanceTimersByTimeAsync(50);
     expect(requested).toEqual([]);
+  });
+
+  it("warms the picture the slide paints, not the inline one a narrow-screen rule replaces", async () => {
+    // image-size.ts: under a phone viewport a stylesheet rule swaps each
+    // background for a smaller file. Warming the inline URL would fetch a
+    // desktop-sized picture the slide never shows.
+    const phone = (i: number) => `https://images.prismic.io/slide-${i}.jpg?w=960`;
+    const real = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((el, pseudo) => {
+      const cs = real(el, pseudo);
+      const m = /slide-(\d)\.jpg/.exec((el as HTMLElement).style?.backgroundImage ?? "");
+      if (!m) return cs;
+      return new Proxy(cs, {
+        get: (t, k) => (k === "backgroundImage" ? `url("${phone(+m[1]!)}")` : Reflect.get(t, k)),
+      });
+    });
+    hydrate();
+    await vi.advanceTimersByTimeAsync(10);
+    expect(requested).toEqual([phone(0), phone(1), phone(2)]);
   });
 
   it("skips a slider with no background images at all", async () => {
