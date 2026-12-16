@@ -22,6 +22,8 @@
     text?: string;
     url?: string;
     alt?: string;
+    width?: number;
+    height?: number;
   }
 
   let {
@@ -35,7 +37,7 @@
     template: string;
     /** Extracted `<style>` block + reveal-force override. */
     styleCss: string;
-    /** The freeze's painted image boxes, which size each image request. */
+    /** The measured image boxes, which size each image request. */
     imageBoxes?: ImageBoxFile | undefined;
     /** Content slots: image → resolved url, text → HTML-safe string. */
     slots: FrozenSlot[];
@@ -45,7 +47,12 @@
 
   const values = $derived(
     new Map<string, SlotValue>(
-      slots.map((s) => [s.key, s.kind === "image" ? { url: s.url, alt: s.alt } : { text: s.text }]),
+      slots.map((s) => [
+        s.key,
+        s.kind === "image"
+          ? { url: s.url, alt: s.alt, width: s.width, height: s.height }
+          : { text: s.text },
+      ]),
     ),
   );
   const html = $derived(enhanceFrozenHtml(substitute(template, values, imageBoxes)));

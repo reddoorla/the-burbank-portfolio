@@ -2,7 +2,16 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { DPR, resizable, slotWidths, TIERS, withWidth, type ImageBoxFile } from "./image-size";
+import {
+  DPR,
+  painted,
+  resizable,
+  slotWidths,
+  TIERS,
+  withWidth,
+  type ImageBoxFile,
+  type Sample,
+} from "./image-size";
 
 const PRISMIC =
   "https://images.prismic.io/the-burbank-portfolio/K_CJ_2dd09346.jpg?auto=format,compress";
@@ -27,68 +36,150 @@ describe("withWidth", () => {
   it("replaces a width already there", () => {
     expect(withWidth(`${PRISMIC}&w=4000`, 960)).toBe(`${PRISMIC}&w=960`);
   });
+  it("drops a crop's height, so the CDN keeps the crop's shape", () => {
+    const crop = `${PRISMIC}&rect=0,0,2000,1000&w=2000&h=1000`;
+    expect(withWidth(crop, 960)).toBe(`${PRISMIC}&rect=0,0,2000,1000&w=960`);
+  });
+});
+
+describe("painted", () => {
+  it("is the box's width for a picture of the box's own shape", () => {
+    expect(painted([400, 200, "cover"], 2)).toBe(400);
+    expect(painted([400, 200, "contain"], 2)).toBe(400);
+  });
+  it("overflows a box narrower than a cover picture's shape: it paints h × aspect and is cropped", () => {
+    // /amenities s4.i1: a 6000×4000 photograph in a 375×562 card (R1-1).
+    expect(painted([375, 562, "cover"], 1.5)).toBe(843);
+  });
+  it("letterboxes a contain picture narrower than its box", () => {
+    expect(painted([900, 100, "contain"], 2)).toBe(200);
+  });
+  it("is 0 where the box is not rendered, and the box's width with no aspect known", () => {
+    expect(painted([0, 0, "cover"], 1.5)).toBe(0);
+    expect(painted([375, 562, "cover"], undefined)).toBe(375);
+    expect(painted([375, 562, "auto"], 1.5)).toBe(375);
+  });
+});
+
+/** A measured file for one slot: `[w, h, size]` samples per tier. */
+const file = (
+  tiers: [base: Sample[], tablet: Sample[], phone: Sample[]],
+  source: number | null = 4048,
+): ImageBoxFile => ({
+  viewport: 1440,
+  boxes: { k: { w: 0, h: 0, source } },
+  tiers: [null, ...TIERS].map((max, i) => ({ max, viewports: [], boxes: { k: tiers[i]! } })),
 });
 
 describe("slotWidths", () => {
-  it("sizes /central-park's hero for a 2x desktop and each narrower tier", () => {
-    // The 1440px-wide hero whose 4048px original was LCP on a phone (P5).
-    expect(slotWidths({ w: 1440, h: 810, source: 4048 })).toEqual({
-      base: 2880,
+  it("sizes /central-park's full-bleed hero for a 2x screen in each tier", () => {
+    const hero = file([[[1440, 810, "cover"]], [[900, 506, "cover"]], [[480, 270, "cover"]]]);
+    expect(slotWidths("k", hero, { width: 4048, height: 2277 })).toEqual({
+      base: 1440 * DPR,
       tiers: [
-        [900, 1800],
-        [480, 960],
+        [TIERS[0], 900 * DPR],
+        [TIERS[1], 480 * DPR],
       ],
     });
   });
 
-  it("never asks for more than the widest rendition live served", () => {
-    // An icon live already served at its box: the CDN would upscale it.
-    expect(slotWidths({ w: 51, h: 7, source: 51 })).toEqual({ base: 51, tiers: [] });
-    expect(slotWidths({ w: 757, h: 1068, source: 2000 })).toEqual({
-      base: 1514,
-      tiers: [
-        [900, 1800],
-        [480, 960],
-      ],
+  it("sizes a cover picture by the width it paints, not its box (R1-1)", () => {
+    const card = file([[[375, 562, "cover"]], [[442, 562, "cover"]], [[442, 562, "cover"]]]);
+    // 562 × 1.5 = 843 CSS px painted at every tier.
+    expect(slotWidths("k", card, { width: 6000, height: 4000 })).toEqual({
+      base: 843 * DPR,
+      tiers: [],
     });
+  });
+
+  it("serves a phone's min-height hero the width it paints, not the viewport's (R1-2)", () => {
+    // 390×400 on a phone, a 1921×991 picture: it paints 775px.
+    const hero = file([[[1440, 810, "cover"]], [[900, 464, "cover"]], [[390, 400, "cover"]]]);
+    const widths = slotWidths("k", hero, { width: 1921, height: 991 })!;
+    expect(widths.tiers.at(-1)).toEqual([TIERS[1], Math.ceil(400 * (1921 / 991) * DPR)]);
+  });
+
+  it("takes the widest sample in a tier", () => {
+    const k = file([
+      [
+        [600, 300, "contain"],
+        [700, 350, "contain"],
+      ],
+      [],
+      [],
+    ]);
+    expect(slotWidths("k", k, { width: 4000, height: 2000 })?.base).toBe(700 * DPR);
+  });
+
+  it("never asks for more than the picture's own width, or live's widest rendition when that is unknown", () => {
+    const k = file([[[1440, 810, "cover"]], [[900, 506, "cover"]], [[480, 270, "cover"]]], 1200);
+    expect(slotWidths("k", k, { width: 1000, height: 625 })).toEqual({
+      base: 1000,
+      tiers: [[TIERS[1], 960]],
+    });
+    expect(slotWidths("k", k)).toEqual({ base: 1200, tiers: [[TIERS[1], 960]] });
   });
 
   it("writes a phone tier that only equals the desktop width, so the tablet rule does not reach the phone", () => {
-    // base 960, tablet 1800, phone 960: without its own phone rule the
-    // tablet's max-width:900 rule would serve 1800 to the phone.
-    expect(slotWidths({ w: 480, h: 300, source: 2000 })?.tiers).toEqual([
-      [900, 1800],
-      [480, 960],
+    const k = file([[[480, 300, "cover"]], [[900, 562, "cover"]], [[480, 300, "cover"]]]);
+    expect(slotWidths("k", k, { width: 4000, height: 2500 })?.tiers).toEqual([
+      [TIERS[0], 1800],
+      [TIERS[1], 960],
     ]);
   });
 
-  it("leaves a slot it cannot size alone", () => {
-    expect(slotWidths(undefined)).toBeNull();
-    expect(slotWidths({ w: 300, h: 10, source: null })).toBeNull();
-    expect(slotWidths({ w: 0, h: 0, source: 900 })).toBeNull();
+  it("writes no rule for a tier that does not render the slot, and compares the next past it", () => {
+    // The nav logo, hidden under 834px: nothing is fetched there.
+    const logo = file([[[300, 18, "contain"]], [[0, 0, "contain"]], [[0, 0, "contain"]]]);
+    expect(slotWidths("k", logo, { width: 1000, height: 60 })).toEqual({ base: 600, tiers: [] });
+    const back = file([[[300, 18, "contain"]], [[0, 0, "contain"]], [[200, 12, "contain"]]]);
+    expect(slotWidths("k", back, { width: 1000, height: 60 })?.tiers).toEqual([[TIERS[1], 400]]);
   });
 
-  it("orders the tiers widest first, so the narrower rule comes later and wins", () => {
+  it("sizes the markup for a narrower tier when the slot is hidden above 900px", () => {
+    const k = file([[[0, 0, "cover"]], [[700, 350, "cover"]], [[400, 200, "cover"]]]);
+    expect(slotWidths("k", k, { width: 4000, height: 2000 })).toEqual({
+      base: 1400,
+      tiers: [[TIERS[1], 800]],
+    });
+  });
+
+  it("leaves a slot it cannot size alone", () => {
+    const k = file([[[300, 10, "cover"]], [], []], null);
+    expect(slotWidths("k", undefined)).toBeNull();
+    expect(slotWidths("k", { viewport: 1440, boxes: {} })).toBeNull();
+    expect(slotWidths("other", k, { width: 900, height: 30 })).toBeNull();
+    expect(slotWidths("k", k)).toBeNull();
+    expect(slotWidths("k", file([[[0, 0, "cover"]], [], []]), { width: 9, height: 9 })).toBeNull();
+  });
+
+  it("orders the tiers widest first, so the narrower rule comes later and wins (a decision: DPR 2)", () => {
     expect([...TIERS].sort((a, b) => b - a)).toEqual([...TIERS]);
-    expect(DPR).toBeGreaterThanOrEqual(2);
+    expect(DPR).toBe(2);
   });
 });
 
 describe("the committed boxes", () => {
-  // Every frozen page carries its freeze's boxes, and every image slot of its
-  // template has one: a slot without a box goes out at full size, the defect.
+  // Every frozen page carries its measured boxes, and every image slot of its
+  // template has them: a slot without them goes out at full size, the defect.
   const dir = join(__dirname, "frozen");
   const pages = readdirSync(dir)
     .filter((f) => f.endsWith(".html"))
     .map((f) => f.slice(0, -5));
 
-  it.each(pages)("%s has a box for every background slot", (uid) => {
+  it.each(pages)("%s is measured in every tier, for every background slot", (uid) => {
     const boxes = JSON.parse(
       readFileSync(join(dir, `${uid}.image-boxes.json`), "utf8"),
     ) as ImageBoxFile;
+    expect(boxes.tiers?.map((t) => t.max)).toEqual([null, ...TIERS]);
     const template = readFileSync(join(dir, `${uid}.html`), "utf8");
     const keys = [...template.matchAll(/background-image:url\(⟦i:([^⟧]+)⟧\)/g)].map((m) => m[1]!);
     expect(keys.length).toBeGreaterThan(0);
-    for (const key of keys) expect(boxes.boxes[key], key).toBeDefined();
+    for (const key of keys) {
+      for (const t of boxes.tiers!) expect(t.boxes[key], `${key} at ${t.max}`).toBeDefined();
+      const widths = slotWidths(key, boxes, { width: 4000, height: 3000 });
+      expect(widths, key).not.toBeNull();
+      expect(widths!.base, key).toBeGreaterThan(0);
+    }
   });
 });

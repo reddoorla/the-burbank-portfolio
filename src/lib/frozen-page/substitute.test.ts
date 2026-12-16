@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { TIERS, type ImageBoxFile, type Sample } from "./image-size";
 import { imageSizeCss, substitute, styleTag, ANY_TOKEN_RE, type SlotValue } from "./substitute";
 
 const vals = (o: Record<string, SlotValue>) => new Map(Object.entries(o));
@@ -193,13 +194,36 @@ describe("image widths (image-size.ts)", () => {
     `<div id="logo" data-rd-swap="700,500" style="--rd-swap-700:url(⟦i:x.logo_700⟧);background-image:url(⟦i:s0.i2⟧)"></div>` +
     `<div id="ext" style="background-image:url(⟦i:s0.i3⟧)"></div>`;
   const values = new Map<string, SlotValue>([
-    ["s0.i0", { url: hero, alt: "" }],
-    ["s0.i1", { url: icon, alt: "" }],
+    ["s0.i0", { url: hero, alt: "", width: 4048, height: 2277 }],
+    ["s0.i1", { url: icon, alt: "", width: 51, height: 7 }],
     ["s0.i2", { url: "https://images.prismic.io/r/logo.png?auto=format,compress", alt: "" }],
     ["x.logo_700", { url: "https://images.prismic.io/r/logo700.png?auto=format,compress" }],
     ["s0.i3", { url: "https://cdn.example.com/a.jpg", alt: "" }],
   ]);
-  const boxes = {
+  /** Each slot's box in the widest, tablet and phone tiers. */
+  const measured: Record<string, [Sample, Sample, Sample]> = {
+    "s0.i0": [
+      [1440, 810, "cover"],
+      [900, 506, "cover"],
+      [480, 270, "cover"],
+    ],
+    "s0.i1": [
+      [51, 7, "contain"],
+      [51, 7, "contain"],
+      [51, 7, "contain"],
+    ],
+    "s0.i2": [
+      [900, 200, "contain"],
+      [700, 160, "contain"],
+      [480, 100, "contain"],
+    ],
+    "s0.i3": [
+      [1440, 810, "cover"],
+      [900, 506, "cover"],
+      [480, 270, "cover"],
+    ],
+  };
+  const boxes: ImageBoxFile = {
     viewport: 1440,
     boxes: {
       "s0.i0": { w: 1440, h: 810, source: 4048 },
@@ -207,10 +231,15 @@ describe("image widths (image-size.ts)", () => {
       "s0.i2": { w: 900, h: 200, source: 1600 },
       "s0.i3": { w: 1440, h: 810, source: 4048 },
     },
+    tiers: [null, ...TIERS].map((max, i) => ({
+      max,
+      viewports: [],
+      boxes: Object.fromEntries(Object.entries(measured).map(([k, t]) => [k, [t[i]!]])),
+    })),
   };
   const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
 
-  it("asks the CDN for twice the painted box, capped at live's widest rendition", () => {
+  it("asks the CDN for twice the painted width, capped at the picture's own", () => {
     const doc = parse(substitute(tpl, values, boxes));
     expect(doc.getElementById("hero")!.getAttribute("style")).toContain(`url('${hero}&w=2880')`);
     expect(doc.getElementById("icon")!.getAttribute("style")).toContain(`url('${icon}&w=51')`);
@@ -238,22 +267,49 @@ describe("image widths (image-size.ts)", () => {
     );
   });
 
+  it("stamps every slot it sizes, measured or not, so the measuring script can find it", () => {
+    const doc = parse(substitute(tpl, values, { viewport: 1440, boxes: {} }));
+    expect(doc.getElementById("hero")!.getAttribute("data-rd-img")).toBe("s0.i0");
+    expect(doc.getElementById("ext")!.hasAttribute("data-rd-img")).toBe(false);
+    // Unmeasured, it is not resized.
+    expect(doc.getElementById("hero")!.getAttribute("style")).toContain(`url('${hero}')`);
+  });
+
   it("gives no rule to an icon already at its size, the swapped splash logo, or another host", () => {
-    const doc = parse(substitute(tpl, values, boxes));
-    for (const id of ["icon", "logo", "ext"]) {
-      expect(doc.getElementById(id)!.hasAttribute("data-rd-img"), id).toBe(false);
-    }
     expect(imageSizeCss(tpl, values, boxes)).not.toMatch(/s0\.i[123]/);
+    // The logo's own URL is still sized for the desktop.
+    const logo = parse(substitute(tpl, values, boxes)).getElementById("logo")!;
+    expect(logo.getAttribute("style")).toContain("logo.png?auto=format,compress&w=1600");
+  });
+
+  it("gives no rule to a swapped slot's key wherever else it appears", () => {
+    // A rule selects by key, so it would reach the swapped element too.
+    const twice = tpl + `<div id="again" style="background-image:url(⟦i:s0.i2⟧)"></div>`;
+    expect(imageSizeCss(twice, values, boxes)).not.toContain("s0.i2");
+  });
+
+  it("gives no rule to a key that could not sit in a selector as it is", () => {
+    const odd = `<div style="background-image:url(⟦i:a]{x⟧)"></div>`;
+    const vals = new Map<string, SlotValue>([["a]{x", { url: hero, width: 4048, height: 2277 }]]);
+    const b: ImageBoxFile = {
+      ...boxes,
+      tiers: boxes.tiers!.map((t) => ({ ...t, boxes: { "a]{x": t.boxes["s0.i0"]! } })),
+    };
+    expect(imageSizeCss(odd, vals, b)).toBe("");
   });
 
   it("keeps a rule's URL from closing its url(), declaration or style element", () => {
-    const evil = new Map(values).set("s0.i0", {
-      url: "https://images.prismic.io/r/a.jpg?x=')}</style><script>alert(1)</script>",
-      alt: "",
-    });
-    const css = imageSizeCss(tpl, evil, boxes);
-    expect(css).not.toContain("</style");
-    expect(css).not.toMatch(/'\)\}/);
+    for (const url of [
+      "https://images.prismic.io/r/a.jpg?x=')}</style><script>alert(1)</script>",
+      // In the fragment, which withWidth leaves as it is (review round 1, R1-4).
+      "https://images.prismic.io/r/a.jpg?auto=format,compress#')}body{display:none}",
+    ]) {
+      const evil = new Map(values).set("s0.i0", { url, alt: "", width: 4048, height: 2277 });
+      const css = imageSizeCss(tpl, evil, boxes);
+      expect(css, url).toContain("data-rd-img");
+      expect(css, url).not.toContain("</style");
+      expect(css, url).not.toMatch(/'\)\}/);
+    }
   });
 
   it("still names a sized picture by its alt text", () => {

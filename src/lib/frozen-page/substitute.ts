@@ -11,6 +11,7 @@ import {
   TIERS,
   withWidth,
   type ImageBoxFile,
+  type SlotWidths,
 } from "./image-size";
 
 export interface SlotValue {
@@ -20,6 +21,10 @@ export interface SlotValue {
   url?: string;
   /** For image slots — the Prismic image's alt text; empty means decorative. */
   alt?: string;
+  /** For image slots — the Prismic image's own pixel size, which gives the
+   *  shape it paints in a `cover` or `contain` box (image-size.ts). */
+  width?: number;
+  height?: number;
 }
 
 const TEXT_RE = /⟦t:([^⟧]+)⟧/g;
@@ -120,45 +125,57 @@ export function substitute(
   values: Map<string, SlotValue>,
   boxes?: ImageBoxFile,
 ): string {
-  const sized = boxes ? markSized(template, values, boxes) : template;
-  return annotateAlts(sized, values)
+  const sized = boxes ? sizedSlots(template, values, boxes) : new Map<string, null>();
+  return annotateAlts(markSized(template, sized), values)
     .replace(TEXT_RE, (_, key: string) => values.get(key)?.text ?? "")
     .replace(IMG_URL_RE, (_, key: string) => {
       const url = values.get(key)?.url;
-      const w = boxes && resizable(url) ? slotWidths(boxes.boxes[key])?.base : undefined;
+      const w = sized.get(key)?.base;
       return `url('${escapeAttr(cssUrl(w ? withWidth(url!, w) : url))}')`;
     })
     .replace(IMG_BARE_RE, (_, key: string) => escapeAttr(safeUrl(values.get(key)?.url)));
 }
 
-/** A slot key that can sit inside a quoted attribute selector as it is. */
+/** A slot key that can sit inside a quoted attribute selector as it is. Keys
+ *  are the freeze's (`s2.i0`), but a template is hand-editable. */
 const PLAIN_KEY_RE = /^[\w.-]+$/;
 
-/** The background slots that get tier rules: a resizable URL, a narrower width
- *  for some tier, and no `data-rd-swap` (the splash logo, whose container
- *  query already swaps its picture and would lose to these rules). */
-function tieredSlots(
-  template: string,
-  values: Map<string, SlotValue>,
-  boxes: ImageBoxFile,
-): Map<string, [number, number][]> {
-  const out = new Map<string, [number, number][]>();
-  for (const m of template.matchAll(BG_TAG_RE)) {
-    const [tag, , , key] = m as unknown as [string, string, string, string];
-    if (!PLAIN_KEY_RE.test(key) || /\bdata-rd-swap=/.test(tag)) continue;
-    if (!resizable(values.get(key)?.url)) continue;
-    const tiers = slotWidths(boxes.boxes[key])?.tiers;
-    if (tiers?.length) out.set(key, tiers);
+/** Every slot key named in a `data-rd-swap` element: the splash logo, whose
+ *  container query already swaps its picture, and would lose to a tier rule. */
+function swappedKeys(template: string): Set<string> {
+  const out = new Set<string>();
+  for (const [tag] of template.matchAll(BG_TAG_RE)) {
+    if (!/\bdata-rd-swap=/.test(tag)) continue;
+    for (const [, key] of tag.matchAll(IMG_BARE_RE)) out.add(key!);
   }
   return out;
 }
 
-/** Stamp each tiered background element with its slot key, for its rules. */
-function markSized(template: string, values: Map<string, SlotValue>, boxes: ImageBoxFile): string {
-  const tiered = tieredSlots(template, values, boxes);
-  if (!tiered.size) return template;
+/** The background slots the CDN can size: a resizable URL and a plain key,
+ *  each with its widths, or null until it has measurements to size it from. */
+function sizedSlots(
+  template: string,
+  values: Map<string, SlotValue>,
+  boxes: ImageBoxFile,
+): Map<string, SlotWidths | null> {
+  const swapped = swappedKeys(template);
+  const out = new Map<string, SlotWidths | null>();
+  for (const m of template.matchAll(BG_TAG_RE)) {
+    const key = m[3]!;
+    const value = values.get(key);
+    if (out.has(key) || !PLAIN_KEY_RE.test(key) || !resizable(value?.url)) continue;
+    const widths = slotWidths(key, boxes, value);
+    out.set(key, widths && swapped.has(key) ? { base: widths.base, tiers: [] } : widths);
+  }
+  return out;
+}
+
+/** Stamp each sized background element with its slot key: its tier rules
+ *  select it by that, and `scripts/measure-image-boxes.mjs` finds it by it. */
+function markSized(template: string, sized: Map<string, SlotWidths | null>): string {
+  if (!sized.size) return template;
   return template.replace(BG_TAG_RE, (tag, name: string, _a: string, key: string) =>
-    tiered.has(key) ? `<${name} ${SIZED_ATTR}="${key}"${tag.slice(name.length + 1)}` : tag,
+    sized.has(key) ? `<${name} ${SIZED_ATTR}="${key}"${tag.slice(name.length + 1)}` : tag,
   );
 }
 
@@ -175,9 +192,9 @@ export function imageSizeCss(
 ): string {
   if (!boxes) return "";
   const rules = new Map<number, string[]>(TIERS.map((t) => [t, []]));
-  for (const [key, tiers] of tieredSlots(template, values, boxes)) {
+  for (const [key, widths] of sizedSlots(template, values, boxes)) {
     const url = values.get(key)!.url!;
-    for (const [max, w] of tiers) {
+    for (const [max, w] of widths?.tiers ?? []) {
       rules
         .get(max)!
         .push(
