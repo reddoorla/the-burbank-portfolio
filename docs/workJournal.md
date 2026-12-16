@@ -900,3 +900,11 @@ P5 left one failure: `/central-park` scored 79 on Lighthouse mobile performance 
 **Review.** Round 1 was dirty, on two majors. Round 2 was dirty: one major from the visitor lens (the wordmark) and one from records (sampling). Round 3 reviewed round 2's fix alone and was clean on both lenses; its minors (the rule's real reach, 0.5 as a `decision`, LEDGER wording) are folded. All 26 mutants are red.
 
 **Left open.** Nothing re-measures in CI. A layout change to a frozen page needs `scripts/measure-image-boxes.mjs` run again against a build, and the committed-files test checks only that every slot is measured in every tier, inside that tier's bounds. A slot with no image `dimensions` (a `media_url` slot) falls back to its box width and live's old rendition width. `/`'s splash-logo swap variants carry no `w=`. Above 1440, a full-bleed hero at DPR 2 gets 0.75 of its device pixels, which is accepted.
+
+## 2026-12-16 — A backslash or control character in a uid answers 404, not 500 (P1-145 backslash sweep)
+
+`https://the-burbank-portfolio.netlify.app/foo%5C` answered 500 while a plain miss answered 404 (the 2026-12-16 backslash census). `@prismicio/client` escapes `"` but not `\` when it builds a query, so uid `foo\` threw a ParsingError. The `my.page.uid` clause in `loadPage` correctly lets it through, because the message names another fault, and the loader rethrows it. `loadPage` now answers 404 before it queries when the uid holds a backslash or a `\p{Cc}` control character, the guard from reddoorla/reddoor-starter#262 (squash `17bd9a9`). `resolveFrozen` runs first, but it queries Prismic only for a uid with a committed artifact, so a backslash uid falls through to `loadPage` and is caught there.
+
+The new test went red with the guard removed (1 of 8 failed). `pnpm verify` passed: a11y, 893 unit tests and 74 `@smoke`. `docs/COMPONENTS.md` was regenerated.
+
+This repo has no `staging`, so the fix lands on `main` and deploys to production.
