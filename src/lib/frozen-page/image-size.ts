@@ -74,12 +74,15 @@ export const DPR = 2;
  *  together). */
 export const TIERS: readonly number[] = [900, 480];
 
-/** A `contain` picture (on these pages, the logos and line art) asked for at
- *  least this share of its own width is served whole. Resizing it to nearly
- *  its painted size and then letting the browser resize it again, 600 into
- *  584 device px, turned the header wordmark's black outline strokes grey:
- *  edge energy 0.85 to 0.87 of production's (review round 2). Whole, it costs
- *  a few KB and the browser resizes it once. */
+/** A `contain` picture asked for at least this share of its own width is
+ *  served whole. Resizing it to nearly its painted size and then letting the
+ *  browser resize it again, 600 into 584 device px, turned the header
+ *  wordmark's black outline strokes grey: edge energy 0.85 to 0.87 of
+ *  production's (review round 2). `contain` stands in for line art, and 0.5
+ *  is a `decision` from that one case (the wordmark was at 0.60): on these
+ *  pages it serves 23 slots whole, the wordmark (+2.6KB) and `/burbank`'s 13
+ *  logos (+3.4KB each) and also two building drawings, `/3800-alameda` and
+ *  `/central-park` `h.i2` (+20 to +44KB above 480px). Phones are unchanged. */
 export const LINE_ART_WHOLE = 0.5;
 
 /** The attribute that ties a background element to its tier rules. */
