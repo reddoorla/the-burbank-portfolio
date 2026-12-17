@@ -101,11 +101,45 @@ export function contactAnchor(html: string): string {
   );
 }
 
+/** The accessible name of each tile target on the home page. */
+export const DATA_LINK_NAMES: Readonly<Record<string, string>> = {
+  "/properties": "Properties",
+  "/amenities": "Amenities",
+  "/burbank": "Burbank",
+};
+
+/**
+ * The home page's three photo tiles (Properties, Amenities, Burbank) are
+ * `<div data-link="…">` with a pointer cursor: live's script sends a click to
+ * the target, and with that script gone the tiles were dead (Nicole, MarkUp
+ * 12-17: "Each of these should link to their respective pages"). Each
+ * `data-link` element gets a real link as its first child, which
+ * FROZEN_ENHANCE_CSS stretches over the tile, so a click goes there with or
+ * without JS and the keyboard reaches it. The link carries the tile's name,
+ * so the tile's own caption is hidden from assistive technology rather than
+ * heard twice. A target that is not root-relative or http(s), or has no known
+ * name, is left as it was. The same repair as reddoorla/media-studios'
+ * `linkDataLinks`, cut to the one tile shape this site has.
+ */
+export function linkDataLinks(html: string): string {
+  return html.replace(
+    /<(div|section)\b([^>]*?)\sdata-link="([^"]*)"([^>]*)>(<div class="block-holder")?/g,
+    (tag, _name: string, _pre: string, href: string, _post: string, holder?: string) => {
+      const name = DATA_LINK_NAMES[href];
+      if (!name || !/^(https?:\/\/|\/)[^"<>\s]*$/.test(href)) return tag;
+      const open = holder ? tag.slice(0, -holder.length) : tag;
+      const quiet = holder ? `${holder} aria-hidden="true"` : "";
+      return `${open}<a class="rd-datalink" href="${href}" aria-label="${name}"></a>${quiet}`;
+    },
+  );
+}
+
 const REPAIRS: ReadonlyArray<(html: string) => string> = [
   rewriteCfEmails,
   fixMenuButton,
   nameMenuToggle,
   contactAnchor,
+  linkDataLinks,
   addPrivacyLink,
   markMainLandmark,
 ];
@@ -208,4 +242,24 @@ export const FROZEN_ENHANCE_CSS = [
   // for 14px text. The band set's slate (#52667e, 5.90:1). The active chip
   // keeps live's #4b4b6e on white. LEDGER "[a11y]".
   '.map_icon:not([data-clicked="1"]){background-color:#52667e}',
+  // The home tiles' links (linkDataLinks), stretched over each tile, above its
+  // caption (z-index 2). The focus ring reads on a photo: white, then the ink.
+  ".rd-datalink{position:absolute;inset:0;z-index:3}",
+  ".rd-datalink:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 6px #4b4b6e,inset 0 0 0 9px #fff}",
+  // The splash film covers its band. Live's script sizes it on every load to
+  // cover the screen; the freeze baked the size it set on the capture's
+  // viewport into the inline style (1777.78 x 1000, left -168.889), so any
+  // taller or wider screen showed grey margins at the right and bottom
+  // (Nicole, MarkUp 12-17: "the video doesn't fit the full screen, theres a
+  // grey border around it"). `cover`, centred, is the box live's script
+  // computes: at 1875 x 1092 live sets 1941.33 x 1092, left -33.17.
+  ".background-video video{top:0!important;left:0!important;width:100%!important;height:100%!important;object-fit:cover}",
+  // Amenities' "Work Easy, Play Easy" box: its container is
+  // `min-height:400px;height:1px`, so it never grows, and at phone widths the
+  // list ran 117px past the gradient at 373 wide (live too, 99px), into the
+  // photos below (Nicole, MarkUp 12-17: "this just needs a bit more bottom
+  // padding when it gets into mobile"). At 800px and under the box grows to
+  // its content, with 40px of gradient under the last line (my reading of
+  // "a bit": the source's own 100px reads as a gap at that width).
+  "@media (max-width:800px){#page-block-6-item-2-item-0>.block-holder>.blocks1container{height:auto!important;padding-bottom:40px!important}}",
 ].join("");

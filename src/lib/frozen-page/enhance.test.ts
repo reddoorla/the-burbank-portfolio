@@ -7,6 +7,7 @@ import {
   markMainLandmark,
   fixMenuButton,
   contactAnchor,
+  linkDataLinks,
 } from "./enhance";
 import { substitute } from "./substitute";
 import { frozenArtifacts } from "./artifacts";
@@ -128,5 +129,38 @@ describe("the headline face", () => {
     expect(FROZEN_ENHANCE_CSS).toMatch(
       /@font-face\{font-family:lstb;[^}]*src:url\("\/fonts\/[\w-]+\.woff2"\)/,
     );
+  });
+});
+
+describe("the home tiles link to their pages (MarkUp 12-17)", () => {
+  const home = () =>
+    new DOMParser().parseFromString(
+      enhanceFrozenHtml(substitute(frozenArtifacts.home.template, new Map())),
+      "text/html",
+    );
+
+  it("each of the three tiles is a named link to its page, as production renders it", () => {
+    const links = [...home().querySelectorAll<HTMLAnchorElement>("[data-link] > a.rd-datalink")];
+    const pairs = links.map((a) => [a.getAttribute("href"), a.getAttribute("aria-label")]);
+    for (const pair of [
+      ["/properties", "Properties"],
+      ["/amenities", "Amenities"],
+      ["/burbank", "Burbank"],
+    ])
+      expect(pairs).toContainEqual(pair);
+  });
+
+  it("the caption the link already names is silent", () => {
+    const links = home().querySelectorAll("[data-link] > a.rd-datalink");
+    expect(links.length).toBeGreaterThanOrEqual(3);
+    for (const a of links) expect(a.nextElementSibling?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("leaves an unknown or unsafe target alone", () => {
+    for (const html of [
+      '<div id="a" data-link="javascript:alert(1)"><div class="block-holder">',
+      '<div id="a" data-link="/elsewhere"><div class="block-holder">',
+    ])
+      expect(linkDataLinks(html)).toBe(html);
   });
 });
