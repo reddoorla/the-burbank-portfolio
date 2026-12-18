@@ -150,12 +150,6 @@ describe("the home tiles link to their pages (MarkUp 12-17)", () => {
       expect(pairs).toContainEqual(pair);
   });
 
-  it("the caption the link already names is silent", () => {
-    const links = home().querySelectorAll("[data-link] > a.rd-datalink");
-    expect(links.length).toBeGreaterThanOrEqual(3);
-    for (const a of links) expect(a.nextElementSibling?.getAttribute("aria-hidden")).toBe("true");
-  });
-
   it("leaves an unknown or unsafe target alone", () => {
     for (const html of [
       '<div id="a" data-link="javascript:alert(1)"><div class="block-holder">',

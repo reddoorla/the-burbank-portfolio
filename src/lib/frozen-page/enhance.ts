@@ -115,21 +115,18 @@ export const DATA_LINK_NAMES: Readonly<Record<string, string>> = {
  * 12-17: "Each of these should link to their respective pages"). Each
  * `data-link` element gets a real link as its first child, which
  * FROZEN_ENHANCE_CSS stretches over the tile, so a click goes there with or
- * without JS and the keyboard reaches it. The link carries the tile's name,
- * so the tile's own caption is hidden from assistive technology rather than
- * heard twice. A target that is not root-relative or http(s), or has no known
- * name, is left as it was. The same repair as reddoorla/media-studios'
+ * without JS and the keyboard reaches it. A target that is not root-relative
+ * or http(s), or has no known name, is left as it was. The same repair as
+ * reddoorla/media-studios'
  * `linkDataLinks`, cut to the one tile shape this site has.
  */
 export function linkDataLinks(html: string): string {
   return html.replace(
-    /<(div|section)\b([^>]*?)\sdata-link="([^"]*)"([^>]*)>(<div class="block-holder")?/g,
-    (tag, _name: string, _pre: string, href: string, _post: string, holder?: string) => {
+    /<(div|section)\b([^>]*?)\sdata-link="([^"]*)"([^>]*)>/g,
+    (tag, _name: string, _pre: string, href: string, _post: string) => {
       const name = DATA_LINK_NAMES[href];
       if (!name || !/^(https?:\/\/|\/)[^"<>\s]*$/.test(href)) return tag;
-      const open = holder ? tag.slice(0, -holder.length) : tag;
-      const quiet = holder ? `${holder} aria-hidden="true"` : "";
-      return `${open}<a class="rd-datalink" href="${href}" aria-label="${name}"></a>${quiet}`;
+      return `${tag}<a class="rd-datalink" href="${href}" aria-label="${name}"></a>`;
     },
   );
 }
@@ -258,8 +255,10 @@ export const FROZEN_ENHANCE_CSS = [
   // `min-height:400px;height:1px`, so it never grows, and at phone widths the
   // list ran 117px past the gradient at 373 wide (live too, 99px), into the
   // photos below (Nicole, MarkUp 12-17: "this just needs a bit more bottom
-  // padding when it gets into mobile"). At 800px and under the box grows to
+  // padding when it gets into mobile"). At 1024px and under the box grows to
   // its content, with 40px of gradient under the last line (my reading of
-  // "a bit": the source's own 100px reads as a gap at that width).
-  "@media (max-width:800px){#page-block-6-item-2-item-0>.block-holder>.blocks1container{height:auto!important;padding-bottom:40px!important}}",
+  // "a bit": the source's own 100px reads as a gap at that width). The list's
+  // own inline `.block-body` keeps 100px of bottom padding, so it is reset
+  // here, or the gap is 134px at phone width instead of 40.
+  "@media (max-width:1024px){#page-block-6-item-2-item-0>.block-holder>.blocks1container{height:auto!important;padding-bottom:40px!important}#page-block-6-item-2-item-0 .block-body{padding-bottom:0!important}}",
 ].join("");
