@@ -101,17 +101,58 @@ export function contactAnchor(html: string): string {
   );
 }
 
+/** The accessible name of each tile target on the home page. */
+export const DATA_LINK_NAMES: Readonly<Record<string, string>> = {
+  "/properties": "Properties",
+  "/amenities": "Amenities",
+  "/burbank": "Burbank",
+};
+
+/**
+ * The home page's three photo tiles (Properties, Amenities, Burbank) are
+ * `<div data-link="…">` with a pointer cursor: live's script sends a click to
+ * the target, and with that script gone the tiles were dead (Nicole, MarkUp
+ * 12-17: "Each of these should link to their respective pages"). Each
+ * `data-link` element gets a real link as its first child, which
+ * FROZEN_ENHANCE_CSS stretches over the tile, so a click goes there with or
+ * without JS and the keyboard reaches it. A target that is not root-relative
+ * or http(s), or has no known name, is left as it was. The same repair as
+ * reddoorla/media-studios'
+ * `linkDataLinks`, cut to the one tile shape this site has.
+ */
+export function linkDataLinks(html: string): string {
+  return html.replace(
+    /<(div|section)\b([^>]*?)\sdata-link="([^"]*)"([^>]*)>/g,
+    (tag, _name: string, _pre: string, href: string, _post: string) => {
+      const name = DATA_LINK_NAMES[href];
+      if (!name || !/^(https?:\/\/|\/)[^"<>\s]*$/.test(href)) return tag;
+      return `${tag}<a class="rd-datalink" href="${href}" aria-label="${name}"></a>`;
+    },
+  );
+}
+
 const REPAIRS: ReadonlyArray<(html: string) => string> = [
   rewriteCfEmails,
   fixMenuButton,
   nameMenuToggle,
   contactAnchor,
+  linkDataLinks,
   addPrivacyLink,
   markMainLandmark,
 ];
 
 export function enhanceFrozenHtml(html: string): string {
   return REPAIRS.reduce((out, repair) => repair(out), html);
+}
+
+/**
+ * Live's headline family `lstb` is FreightText Pro, served by Reddoor's Adobe
+ * Fonts kit (noj4tji, linked by FrozenPage). The committed frozen CSS keeps
+ * `lstb` byte-faithful; this points its font-family at the kit's family name.
+ * Weights are not touched: the frozen CSS carries live's weight.
+ */
+export function useKitSerif(css: string): string {
+  return css.replace(/font-family:\s*lstb\b/g, 'font-family:"freight-text-pro"');
 }
 
 /**
@@ -190,14 +231,7 @@ export const FROZEN_ENHANCE_CSS = [
   // nothing (found 12-15 on the round-1 screenshots; the Tower carries it too).
   // Preflight sets nothing inside an SVG that the page relies on.
   "@layer properties,theme,base,components,utilities,frozen-ua;@layer frozen-ua{.frozen-root,.frozen-root :not(svg *),.frozen-root ::before,.frozen-root ::after{all:revert}}",
-  // The headline face: live's web-font family `lstb` is FreightText Pro Medium
-  // (its name table, matching/spec/capture), an Adobe Fonts face this site
-  // holds no licence to self-host. Until the operator settles that
-  // (docs/launch-handoff.md), `lstb` is Newsreader Medium (OFL, self-hosted),
-  // scaled 93.4% so its advance widths match FreightText's on the site's own
-  // headlines (mean ratio 1.071 unscaled, 1.038 to 1.102). Live's kit carried
-  // only weight 500, so 400 requests also land on it, as on live.
-  '@font-face{font-family:lstb;font-style:normal;font-weight:400 500;font-display:swap;size-adjust:93.4%;src:url("/fonts/newsreader-latin.woff2") format("woff2")}',
+  // The headline serif is FreightText Pro from Reddoor's Adobe Fonts kit noj4tji (12-17); FrozenPage links the kit and useKitSerif names its family.
   "@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}",
   // Map legend plus/minus glyph: the live CSS centers the horizontal bar at
   // 50% of the chip but hardcodes the vertical bar at top:10px (and the active
@@ -208,4 +242,26 @@ export const FROZEN_ENHANCE_CSS = [
   // for 14px text. The band set's slate (#52667e, 5.90:1). The active chip
   // keeps live's #4b4b6e on white. LEDGER "[a11y]".
   '.map_icon:not([data-clicked="1"]){background-color:#52667e}',
+  // The home tiles' links (linkDataLinks), stretched over each tile, above its
+  // caption (z-index 2). The focus ring reads on a photo: white, then the ink.
+  ".rd-datalink{position:absolute;inset:0;z-index:3}",
+  ".rd-datalink:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 6px #4b4b6e,inset 0 0 0 9px #fff}",
+  // The splash film covers its band. Live's script sizes it on every load to
+  // cover the screen; the freeze baked the size it set on the capture's
+  // viewport into the inline style (1777.78 x 1000, left -168.889), so any
+  // taller or wider screen showed grey margins at the right and bottom
+  // (Nicole, MarkUp 12-17: "the video doesn't fit the full screen, theres a
+  // grey border around it"). `cover`, centred, is the box live's script
+  // computes: at 1875 x 1092 live sets 1941.33 x 1092, left -33.17.
+  ".background-video video{top:0!important;left:0!important;width:100%!important;height:100%!important;object-fit:cover}",
+  // Amenities' "Work Easy, Play Easy" box: its container is
+  // `min-height:400px;height:1px`, so it never grows, and at phone widths the
+  // list ran 117px past the gradient at 373 wide (live too, 99px), into the
+  // photos below (Nicole, MarkUp 12-17: "this just needs a bit more bottom
+  // padding when it gets into mobile"). At 1024px and under the box grows to
+  // its content, with 40px of padding under the last line, about 52px visible
+  // (my reading of "a bit": the source's own 100px reads as a gap at that
+  // width). The list's own inline `.block-body` keeps 100px of bottom padding,
+  // so it is reset here, or the gap is 134px at phone width instead of 40.
+  "@media (max-width:1024px){#page-block-6-item-2-item-0>.block-holder>.blocks1container{height:auto!important;padding-bottom:40px!important}#page-block-6-item-2-item-0 .block-body{padding-bottom:0!important}}",
 ].join("");

@@ -7,6 +7,8 @@ import {
   markMainLandmark,
   fixMenuButton,
   contactAnchor,
+  linkDataLinks,
+  useKitSerif,
 } from "./enhance";
 import { substitute } from "./substitute";
 import { frozenArtifacts } from "./artifacts";
@@ -119,14 +121,52 @@ describe("the repairs leave markup they do not target alone", () => {
 });
 
 describe("the headline face", () => {
-  it("defines lstb, the Blux Typekit family every page's headlines name, from a self-hosted file", () => {
+  it("names the kit family for lstb and leaves other families alone", () => {
+    expect(useKitSerif(".text0{font-family:lstb,serif;font-size:7px}")).toBe(
+      '.text0{font-family:"freight-text-pro",serif;font-size:7px}',
+    );
+    expect(useKitSerif(".text2{font-family:lstb;}")).toBe(
+      '.text2{font-family:"freight-text-pro";}',
+    );
+    expect(useKitSerif(".a{font-family:Montserrat,sans-serif}")).toBe(
+      ".a{font-family:Montserrat,sans-serif}",
+    );
+  });
+
+  it("leaves no lstb in any committed frozen stylesheet once useKitSerif runs", () => {
     // Read from disk: vitest stubs a CSS import, raw or not, to "".
     for (const [uid] of pages) {
       const css = readFileSync(`src/lib/frozen-page/frozen/${uid}.style.css`, "utf8");
       expect(css, uid).toMatch(/font-family:lstb/);
+      expect(useKitSerif(css), uid).not.toMatch(/font-family:\s*lstb\b/);
+      expect(useKitSerif(css), uid).toMatch(/font-family:"freight-text-pro"/);
     }
-    expect(FROZEN_ENHANCE_CSS).toMatch(
-      /@font-face\{font-family:lstb;[^}]*src:url\("\/fonts\/[\w-]+\.woff2"\)/,
+  });
+});
+
+describe("the home tiles link to their pages (MarkUp 12-17)", () => {
+  const home = () =>
+    new DOMParser().parseFromString(
+      enhanceFrozenHtml(substitute(frozenArtifacts.home.template, new Map())),
+      "text/html",
     );
+
+  it("each of the three tiles is a named link to its page, as production renders it", () => {
+    const links = [...home().querySelectorAll<HTMLAnchorElement>("[data-link] > a.rd-datalink")];
+    const pairs = links.map((a) => [a.getAttribute("href"), a.getAttribute("aria-label")]);
+    for (const pair of [
+      ["/properties", "Properties"],
+      ["/amenities", "Amenities"],
+      ["/burbank", "Burbank"],
+    ])
+      expect(pairs).toContainEqual(pair);
+  });
+
+  it("leaves an unknown or unsafe target alone", () => {
+    for (const html of [
+      '<div id="a" data-link="javascript:alert(1)"><div class="block-holder">',
+      '<div id="a" data-link="/elsewhere"><div class="block-holder">',
+    ])
+      expect(linkDataLinks(html)).toBe(html);
   });
 });
