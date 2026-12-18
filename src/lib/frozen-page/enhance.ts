@@ -146,6 +146,16 @@ export function enhanceFrozenHtml(html: string): string {
 }
 
 /**
+ * Live's headline family `lstb` is FreightText Pro, served by Reddoor's Adobe
+ * Fonts kit (noj4tji, linked by FrozenPage). The committed frozen CSS keeps
+ * `lstb` byte-faithful; this points its font-family at the kit's family name.
+ * Weights are not touched: the frozen CSS carries live's weight.
+ */
+export function useKitSerif(css: string): string {
+  return css.replace(/font-family:\s*lstb\b/g, 'font-family:"freight-text-pro"');
+}
+
+/**
  * Appended AFTER the artifact CSS (same injected <style>), so these win over
  * the freeze's reveal-force block by both order and specificity:
  * - `.rd-fx-wait/.rd-fx-run`: scroll-reveal for below-fold `.block-effects`
@@ -221,14 +231,7 @@ export const FROZEN_ENHANCE_CSS = [
   // nothing (found 12-15 on the round-1 screenshots; the Tower carries it too).
   // Preflight sets nothing inside an SVG that the page relies on.
   "@layer properties,theme,base,components,utilities,frozen-ua;@layer frozen-ua{.frozen-root,.frozen-root :not(svg *),.frozen-root ::before,.frozen-root ::after{all:revert}}",
-  // The headline face: live's web-font family `lstb` is FreightText Pro Medium
-  // (its name table, matching/spec/capture), an Adobe Fonts face this site
-  // holds no licence to self-host. Until the operator settles that
-  // (docs/launch-handoff.md), `lstb` is Newsreader Medium (OFL, self-hosted),
-  // scaled 93.4% so its advance widths match FreightText's on the site's own
-  // headlines (mean ratio 1.071 unscaled, 1.038 to 1.102). Live's kit carried
-  // only weight 500, so 400 requests also land on it, as on live.
-  '@font-face{font-family:lstb;font-style:normal;font-weight:400 500;font-display:swap;size-adjust:93.4%;src:url("/fonts/newsreader-latin.woff2") format("woff2")}',
+  // The headline serif is FreightText Pro from Reddoor's Adobe Fonts kit noj4tji (12-17); FrozenPage links the kit and useKitSerif names its family.
   "@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}",
   // Map legend plus/minus glyph: the live CSS centers the horizontal bar at
   // 50% of the chip but hardcodes the vertical bar at top:10px (and the active

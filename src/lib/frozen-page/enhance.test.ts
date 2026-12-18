@@ -8,6 +8,7 @@ import {
   fixMenuButton,
   contactAnchor,
   linkDataLinks,
+  useKitSerif,
 } from "./enhance";
 import { substitute } from "./substitute";
 import { frozenArtifacts } from "./artifacts";
@@ -120,15 +121,26 @@ describe("the repairs leave markup they do not target alone", () => {
 });
 
 describe("the headline face", () => {
-  it("defines lstb, the Blux Typekit family every page's headlines name, from a self-hosted file", () => {
+  it("names the kit family for lstb and leaves other families alone", () => {
+    expect(useKitSerif(".text0{font-family:lstb,serif;font-size:7px}")).toBe(
+      '.text0{font-family:"freight-text-pro",serif;font-size:7px}',
+    );
+    expect(useKitSerif(".text2{font-family:lstb;}")).toBe(
+      '.text2{font-family:"freight-text-pro";}',
+    );
+    expect(useKitSerif(".a{font-family:Montserrat,sans-serif}")).toBe(
+      ".a{font-family:Montserrat,sans-serif}",
+    );
+  });
+
+  it("leaves no lstb in any committed frozen stylesheet once useKitSerif runs", () => {
     // Read from disk: vitest stubs a CSS import, raw or not, to "".
     for (const [uid] of pages) {
       const css = readFileSync(`src/lib/frozen-page/frozen/${uid}.style.css`, "utf8");
       expect(css, uid).toMatch(/font-family:lstb/);
+      expect(useKitSerif(css), uid).not.toMatch(/font-family:\s*lstb\b/);
+      expect(useKitSerif(css), uid).toMatch(/font-family:"freight-text-pro"/);
     }
-    expect(FROZEN_ENHANCE_CSS).toMatch(
-      /@font-face\{font-family:lstb;[^}]*src:url\("\/fonts\/[\w-]+\.woff2"\)/,
-    );
   });
 });
 

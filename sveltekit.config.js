@@ -190,8 +190,16 @@ const config = {
         "https://challenges.cloudflare.com",
       ],
       // Google Fonts stylesheet host (paired with fonts.gstatic.com under
-      // font-src). Self-hosted fonts need nothing extra.
-      "style-src": ["self", "unsafe-inline", "https://fonts.googleapis.com"],
+      // font-src). Adobe Fonts kit noj4tji (FreightText Pro, the headline
+      // serif): its stylesheet and the page-view counter it imports. Self-hosted
+      // fonts need nothing extra.
+      "style-src": [
+        "self",
+        "unsafe-inline",
+        "https://fonts.googleapis.com",
+        "https://use.typekit.net",
+        "https://p.typekit.net",
+      ],
       // tiles.openfreemap.org: the burbank_map slice's MapLibre style, its
       // vector tiles, glyphs and sprites (docs/band-set.md "Swapping the
       // map's tile style"). No blob: anywhere: the worker is a same-origin
@@ -215,7 +223,7 @@ const config = {
       // same-origin file the slice points it at with setWorkerUrl.
       "worker-src": ["self"],
       "child-src": ["self"],
-      "font-src": ["self", "data:", "https://fonts.gstatic.com"],
+      "font-src": ["self", "data:", "https://fonts.gstatic.com", "https://use.typekit.net"],
       "base-uri": ["self"],
       "form-action": ["self"],
       "frame-ancestors": ["self"],
