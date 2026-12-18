@@ -256,9 +256,9 @@ export const FROZEN_ENHANCE_CSS = [
   // list ran 117px past the gradient at 373 wide (live too, 99px), into the
   // photos below (Nicole, MarkUp 12-17: "this just needs a bit more bottom
   // padding when it gets into mobile"). At 1024px and under the box grows to
-  // its content, with 40px of gradient under the last line (my reading of
-  // "a bit": the source's own 100px reads as a gap at that width). The list's
-  // own inline `.block-body` keeps 100px of bottom padding, so it is reset
-  // here, or the gap is 134px at phone width instead of 40.
+  // its content, with 40px of padding under the last line, about 52px visible
+  // (my reading of "a bit": the source's own 100px reads as a gap at that
+  // width). The list's own inline `.block-body` keeps 100px of bottom padding,
+  // so it is reset here, or the gap is 134px at phone width instead of 40.
   "@media (max-width:1024px){#page-block-6-item-2-item-0>.block-holder>.blocks1container{height:auto!important;padding-bottom:40px!important}#page-block-6-item-2-item-0 .block-body{padding-bottom:0!important}}",
 ].join("");
