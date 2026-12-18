@@ -908,3 +908,11 @@ P5 left one failure: `/central-park` scored 79 on Lighthouse mobile performance 
 The new test went red with the guard removed (1 of 8 failed). `pnpm verify` passed: a11y, 893 unit tests and 74 `@smoke`. `docs/COMPONENTS.md` was regenerated.
 
 This repo has no `staging`, so the fix lands on `main` and deploys to production.
+
+## 2026-12-17 — The splash film covers the screen, the home tiles link, the amenities box grows, and the serif is FreightText (#9)
+
+Four of Nicole's MarkUp pins. **B1:** live's script sized the splash film to cover the screen on every load; the freeze baked in the size it set at capture (1777.78 × 1000), so at 1875 × 1092 the film stopped 97px short on the right and 92px at the bottom, in grey. `object-fit: cover` on the film's own box gives exactly the box live computes, and it now fills the viewport at 1280 × 800, 900 × 1000, 390 × 844 and 1875 × 1092. **B3:** the three home tiles were `<div data-link>` with a pointer cursor and no script left to follow them; `linkDataLinks` lays a named link over each. **B4:** the "Work Easy, Play Easy" box is `min-height:400px;height:1px`, so it never grew; at 1024px and under it now grows to its list.
+
+**Beliefs corrected on contact.** Hiding each tile's caption from screen readers (the link already names it) never applied in production: `annotateAlts` puts a `<span role=img>` before the holder, so the selector found nothing, and the test passed for the same reason. Round 1 cut the hiding and its test. The amenities gap first measured 134px at 390, from the list's inline `.block-body` padding; with that zeroed it is 52px at 390, 54px from 900 to 1024, and 76px at 1280, unchanged. The breakpoint moved from 800 to 1024 because the box overflowed by 13px at 1000. A round-2 reading of 58px at 1280 was the 18px `rd-fx-wait` reveal offset, not the layout.
+
+**B2, the serif**, as on the Pinnacle: FreightText Pro from Reddoor's kit `noj4tji` (`freight-text-pro`), live's Medium 500, rewritten from `lstb` at render, Newsreader gone, preconnects added. The kit's `font-display:auto` is the operator's call (LEDGER `[font]`). Review: r1 dirty, r2 clean, r3 clean. Filed: #10 (the box's white on light teal is 1.51:1, predating this PR), #11, #12 (`docs/launch-handoff.md` still says Newsreader).
