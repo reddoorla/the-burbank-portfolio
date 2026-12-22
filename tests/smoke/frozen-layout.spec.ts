@@ -498,3 +498,46 @@ test("Back to a scrolled page shows the blocks in view without a fade", async ({
   await expect.poll(inView).toMatchObject({ armed: [], notOpaque: [] });
   expect((await inView()).count, "blocks in view").toBeGreaterThan(0);
 });
+
+test(
+  "a link opened straight to a section lands on it when the page above grows late",
+  { tag: "@smoke" },
+  async ({ page }) => {
+    // The web fonts rewrap the text above a section after the browser has
+    // aimed at it. The growth is made here instead, on the first frame the page
+    // has scrolled, so the test needs no font to be slow. The gate asks for
+    // reduced motion everywhere; the fault needs motion on.
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.addInitScript(() => {
+      const grow = () => {
+        const above = document.querySelector<HTMLElement>("#page-block-4");
+        if (!above || window.scrollY === 0) return void requestAnimationFrame(grow);
+        const before = above.offsetHeight;
+        above.style.paddingBottom = `${parseFloat(getComputedStyle(above).paddingBottom) + 300}px`;
+        document.documentElement.dataset.grew = String(above.offsetHeight - before);
+      };
+      requestAnimationFrame(grow);
+    });
+    await page.goto("/#footer0");
+    await expect
+      .poll(() => page.evaluate(() => Number(document.documentElement.dataset.grew ?? 0)))
+      .toBeGreaterThan(100);
+    // How far the page rests from where the section's own scroll margin puts
+    // it, or from the page's end where that comes first.
+    const off = () =>
+      page.evaluate(() => {
+        const target = document.getElementById("footer0")!;
+        const wanted =
+          target.getBoundingClientRect().top +
+          window.scrollY -
+          parseFloat(getComputedStyle(target).scrollMarginTop);
+        const end = document.documentElement.scrollHeight - window.innerHeight;
+        return Math.abs(window.scrollY - Math.min(wanted, end));
+      });
+    await expect.poll(off).toBeLessThanOrEqual(8);
+    // And it stays there once everything is in.
+    await page.waitForLoadState("load");
+    await page.evaluate(() => document.fonts.ready.then(() => {}));
+    await expect.poll(off).toBeLessThanOrEqual(8);
+  },
+);

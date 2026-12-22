@@ -6,6 +6,7 @@
   import { enhanceFrozenHtml, FROZEN_ENHANCE_CSS, useKitSerif } from "$lib/frozen-page/enhance";
   import { hydrateCarousels } from "$lib/frozen-page/carousel";
   import { hydrateFrozenMap } from "$lib/frozen-page/frozen-map";
+  import { glideOnceLoaded } from "$lib/frozen-page/glide";
   import { hydrateMasonry } from "$lib/frozen-page/masonry";
   import { hydrateSplashFilm } from "$lib/frozen-page/splash-film";
   import type { ImageBoxFile } from "$lib/frozen-page/image-size";
@@ -69,6 +70,9 @@
   // 2. Map and slider: see the calls below.
   onMount(() => {
     const cleanups: (() => void)[] = [];
+
+    // In-page links glide once the page has loaded, not before (glide.ts).
+    cleanups.push(glideOnceLoaded());
 
     // Sticky nav: live's runtime (`fixed:"sticky-over"`,
     // `stickyScrollOffset:600`) flips the nav from its settled
