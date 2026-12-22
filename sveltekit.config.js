@@ -188,6 +188,8 @@ const config = {
         SVELTE_EVENT_REPLAY_HASH,
         // Cloudflare Turnstile contact-form widget (enable via PUBLIC_TURNSTILE_SITE_KEY).
         "https://challenges.cloudflare.com",
+        // GA4's loader (src/hooks.client.ts).
+        "https://www.googletagmanager.com",
       ],
       // Google Fonts stylesheet host (paired with fonts.gstatic.com under
       // font-src). Adobe Fonts kit noj4tji (FreightText Pro, the headline
@@ -204,7 +206,14 @@ const config = {
       // vector tiles, glyphs and sprites (docs/band-set.md "Swapping the
       // map's tile style"). No blob: anywhere: the worker is a same-origin
       // file (setWorkerUrl in BurbankMap/index.svelte).
-      "img-src": ["self", "data:", "https://*.prismic.io", "https://tiles.openfreemap.org"],
+      "img-src": [
+        "self",
+        "data:",
+        "https://*.prismic.io",
+        "https://tiles.openfreemap.org",
+        "https://www.googletagmanager.com",
+        "https://*.google-analytics.com",
+      ],
       // Prismic hosts non-image media (e.g. .mp4 assets) on
       // <repo>.cdn.prismic.io — first-party content, same origin family as
       // images.prismic.io already allowed under img-src.
@@ -218,7 +227,14 @@ const config = {
         // Cloudflare Turnstile renders its challenge in an iframe from this host.
         "https://challenges.cloudflare.com",
       ],
-      "connect-src": ["self", "https://*.prismic.io", "https://tiles.openfreemap.org"],
+      "connect-src": [
+        "self",
+        "https://*.prismic.io",
+        "https://tiles.openfreemap.org",
+        "https://www.googletagmanager.com",
+        "https://*.google-analytics.com",
+        "https://*.google.com",
+      ],
       // MapLibre GL runs its tile parser in a Web Worker, loaded from the
       // same-origin file the slice points it at with setWorkerUrl.
       "worker-src": ["self"],
