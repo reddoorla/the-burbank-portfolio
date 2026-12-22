@@ -920,3 +920,15 @@ Four of Nicole's MarkUp pins. **B1:** live's script sized the splash film to cov
 ## 2026-12-19 — The privacy page's Turnstile clause keeps its space ("your message and is used", not "messageand")
 
 Ported from reddoorla/reddoor-starter#263. Svelte 5 trims whitespace at a block's edge, so the line break between `{#if s.turnstile}` and "and" vanished, and with Turnstile on a visitor read "goes to Reddoor with your messageand is used to confirm the form came from a real browser". "message" now sits inside both branches, so the space is inside a text node; the lawyer's wording is otherwise unchanged. The starter's test came with it: it asserts the full phrase with Turnstile on and off, and it fails on the old page (1 of 15 or 16).
+
+## 2026-12-22 — A link opened straight to a section lands on it (#16)
+
+Fixes the direct-link landings that reddoorla/the-pinnacle#25 and reddoorla/the-pointe-burbank#14 report, which this site shares. The starter's `html{scroll-behavior:smooth}` also governs the browser's own first jump to a `#section` address. That glide aims once, at the start; the page above then changes height. The web fonts rewrap the text, and on `/properties` the masonry script grows the card grid from the freeze's 820px to 1230 at 900 wide, so an ordinary production load of `/properties#footer0` rested 410px short. The smooth rule now needs `html.rd-glide`, which `glide.ts` adds after the load event and the fonts, so a direct link jumps and a menu click still glides. Until the page has loaded, a menu click jumps too.
+
+**Beliefs corrected on contact.** The issues guessed at images without reserved space. With every photograph held back 1.5s and the web fonts blocked, 56 of 57 links on the four sites landed; with the fonts held back instead, 23 of 57 did. The second belief was my own: that an instant first jump was enough. It is in Chromium, which holds the section in place while the page above changes. WebKit and Firefox do not always, and the first review round asked for the measurement. This site's own links landed in WebKit either way. So `glide.ts` aims once more just before the glide goes on, and only for a visitor who has not moved the page: not after a wheel, touch, pointer or key, not on a reload or a step back, and not when the page was already away from the section when the script started.
+
+**Defects of the instruments, named.** The browser test for that second aim first passed about half the time, because the load event could beat the browser's jump; it now holds the load event open until the page's script is running. And two mutation scripts run at once in one checkout edited the same file, so one mutant read green and another repo's `glide.ts` was left mutated; both were rerun alone.
+
+**Left open.** In Firefox the footer links rest 12px above the page's very end, before and after this change: the page grows by that much as it loads and the footer keeps its place.
+
+Usage: recorded in the home base entry for this session (`journal/`, 2026-12-22, Worthe anchor landing), because one session did all four sites.
