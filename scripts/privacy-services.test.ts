@@ -75,7 +75,7 @@ export default { csp: { directives: { ...base } } };`,
 });
 
 describe("the starter itself", () => {
-  it("lists Netlify, the map and Adobe Fonts it loads, and no forms, GA4, Vimeo or Google Fonts it never loads", async () => {
+  it("lists Netlify, the map and Adobe Fonts it loads, GA4, and no forms, Vimeo or Google Fonts it never loads", async () => {
     // The /contact route (the starter's only ingest form) is removed on this
     // site, so no form action is built and the forms service is off. The
     // Burbank map slice loads its tiles from OpenFreeMap, which the CSP admits
@@ -87,7 +87,8 @@ describe("the starter itself", () => {
     expect(await collectBuildServices(starter)).toEqual({
       forms: false,
       newsletter: false,
-      ga4: false,
+      // src/hooks.client.ts starts it (launch, 2026-12-22).
+      ga4: true,
       netlify: true,
       vimeo: false,
       youtube: false,
