@@ -942,3 +942,17 @@ The sitemap asked Prismic only for `page` documents, but the live pages are `fro
 On the production build answered as `https://theburbankportfolio.com`, with Google intercepted, the loader was requested once per load at 1280, 900 and 390 with no CSP refusal, and never on localhost. The control, with the loader host stripped from the CSP, failed as it should (run on reddoorla/the-pointe-burbank).
 
 Usage: recorded in the home base entry for this session (`journal/`, 2026-12-22), because one session did all six sites.
+
+## 2026-12-26 — Four review leftovers: a preview 500, a short landing, dead code and a stale handoff line (`claude/issue-cleanup-16`, into `main`)
+
+Closes #8, #11, #12 and #17.
+
+**`/api/preview` answered 500 to a backslash (#8).** The issue had read it from the code; on production `?token=x&documentId=foo%5C` does answer 500. It is a 400 now, by the same test `loadPage` uses on a uid. A good id with a bad token still answers 500, on purpose: `server.test.ts` holds that a failed lookup fails.
+
+**A page that grew under a still visitor (#17).** `glide.ts` aimed a last time only when the slip was under half a screen, to leave a visitor alone who had moved with no input event. The cards on `/properties` grow by 410px, more than half of a window under 820px tall. It now also aims when `scrollY` is above 0 and exactly where it was when the script started: nobody has moved. At 0 that proves nothing, because a visitor who went back to the top is there too. The issue's fault was still not reproduced: with the scripts held 3 s, `/properties#footer0` landed exactly in WebKit and Firefox at 900x800, 720x790 and 900x1000, on production and on this build alike. So the unit tests are the evidence for the new case, and the browser runs only that nothing got worse: WebKit, Firefox and Chromium also land exactly at 1280, 900 and 390.
+
+The half-a-screen test had moved the page without moving `scrollY`, which is the case that now aims. It moves both.
+
+`linkDataLinks` lost a regex that could reject nothing and a `section` branch that matched nothing (#11). The handoff doc no longer says the headline serif is a Newsreader substitute with an open licence question (#12).
+
+`glide.ts` is shared by hand with the Pointe, the Pinnacle and the Tower; they do not have this change.
