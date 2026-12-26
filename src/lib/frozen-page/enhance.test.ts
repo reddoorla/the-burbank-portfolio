@@ -166,6 +166,7 @@ describe("the home tiles link to their pages (MarkUp 12-17)", () => {
     for (const html of [
       '<div id="a" data-link="javascript:alert(1)"><div class="block-holder">',
       '<div id="a" data-link="/elsewhere"><div class="block-holder">',
+      '<div id="a" data-link="constructor"><div class="block-holder">',
     ])
       expect(linkDataLinks(html)).toBe(html);
   });

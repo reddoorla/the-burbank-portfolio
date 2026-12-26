@@ -117,20 +117,16 @@ export const DATA_LINK_NAMES: Readonly<Record<string, string>> = {
  * 12-17: "Each of these should link to their respective pages"). Each
  * `data-link` element gets a real link as its first child, which
  * FROZEN_ENHANCE_CSS stretches over the tile, so a click goes there with or
- * without JS and the keyboard reaches it. A target that is not root-relative
- * or http(s), or has no known name, is left as it was. The same repair as
- * reddoorla/media-studios'
- * `linkDataLinks`, cut to the one tile shape this site has.
+ * without JS and the keyboard reaches it. Only DATA_LINK_NAMES' paths are
+ * linked; any other target is left as it was. The same repair as
+ * reddoorla/media-studios' `linkDataLinks`, cut to the one tile shape this
+ * site has.
  */
 export function linkDataLinks(html: string): string {
-  return html.replace(
-    /<(div|section)\b([^>]*?)\sdata-link="([^"]*)"([^>]*)>/g,
-    (tag, _name: string, _pre: string, href: string, _post: string) => {
-      const name = DATA_LINK_NAMES[href];
-      if (!name || !/^(https?:\/\/|\/)[^"<>\s]*$/.test(href)) return tag;
-      return `${tag}<a class="rd-datalink" href="${href}" aria-label="${name}"></a>`;
-    },
-  );
+  return html.replace(/<div\b[^>]*?\sdata-link="([^"]*)"[^>]*>/g, (tag, href: string) => {
+    const name = Object.hasOwn(DATA_LINK_NAMES, href) && DATA_LINK_NAMES[href];
+    return name ? `${tag}<a class="rd-datalink" href="${href}" aria-label="${name}"></a>` : tag;
+  });
 }
 
 const REPAIRS: ReadonlyArray<(html: string) => string> = [

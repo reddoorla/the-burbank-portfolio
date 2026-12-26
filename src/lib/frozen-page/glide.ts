@@ -49,9 +49,15 @@ function sectionToHold(): Element | null {
 /** Whether the page has only slipped off `section`. Some visitors move it with
  *  none of the events above (voice control, a screen reader, an edited
  *  address), so the address must still name the section, and it must be near:
- *  the page's own late changes moved it by up to about 150px. */
-function onlySlipped(section: Element): boolean {
-  return document.querySelector(":target") === section && offAim(section) < window.innerHeight / 2;
+ *  the page's own late changes moved it by up to about 150px. Further than that
+ *  counts too when `scrollY` is where it was at the start: then nobody moved,
+ *  and the page grew above them (410px on /properties, more than half of a
+ *  window under 820px tall, #17). At 0 it says nothing: that is also where a
+ *  visitor who went back to the top is. */
+function onlySlipped(section: Element, startedAt: number): boolean {
+  if (document.querySelector(":target") !== section) return false;
+  const still = startedAt > 0 && window.scrollY === startedAt;
+  return still || offAim(section) < window.innerHeight / 2;
 }
 
 /** Once the page has loaded, aim at the address's section a last time and turn
@@ -60,6 +66,7 @@ export function glideOnceLoaded(): () => void {
   const root = document.documentElement;
   let mounted = true;
   let section = sectionToHold();
+  const startedAt = window.scrollY;
   const letGo = () => (section = null);
   for (const type of VISITOR_INPUT) window.addEventListener(type, letGo, { passive: true });
   const stopListening = () => {
@@ -71,7 +78,7 @@ export function glideOnceLoaded(): () => void {
     await new Promise(requestAnimationFrame);
     stopListening();
     if (!mounted) return;
-    if (section && onlySlipped(section)) section.scrollIntoView({ behavior: "instant" });
+    if (section && onlySlipped(section, startedAt)) section.scrollIntoView({ behavior: "instant" });
     root.classList.add(GLIDE_CLASS);
   };
   if (document.readyState === "complete") void turnOn();
