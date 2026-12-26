@@ -124,7 +124,7 @@ export const DATA_LINK_NAMES: Readonly<Record<string, string>> = {
  */
 export function linkDataLinks(html: string): string {
   return html.replace(/<div\b[^>]*?\sdata-link="([^"]*)"[^>]*>/g, (tag, href: string) => {
-    const name = DATA_LINK_NAMES[href];
+    const name = Object.hasOwn(DATA_LINK_NAMES, href) && DATA_LINK_NAMES[href];
     return name ? `${tag}<a class="rd-datalink" href="${href}" aria-label="${name}"></a>` : tag;
   });
 }
