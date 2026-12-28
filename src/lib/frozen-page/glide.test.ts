@@ -141,9 +141,23 @@ describe("glideOnceLoaded, on an address that names a section", () => {
     [10, 0],
   ])("draws the line at half a screen (%ipx past it: %i aims)", async (past, aims) => {
     open();
-    page.top = 100 + window.innerHeight / 2 + past;
+    const moved = window.innerHeight / 2 + past;
+    Object.assign(page, { scrollY: 5000 - moved, top: 100 + moved });
     await load();
     expect(aim).toHaveBeenCalledTimes(aims);
+  });
+
+  it("aims however far the page grew above a visitor who has not moved (#17)", async () => {
+    open();
+    page.top = 100 + window.innerHeight;
+    await load();
+    expect(aim).toHaveBeenCalledOnce();
+  });
+
+  it("does not take the top of the page for a visitor who has not moved", async () => {
+    open({ scrollY: 0, top: 5100 });
+    await load();
+    expect(aim).not.toHaveBeenCalled();
   });
 
   it("counts the page's end as landed, for a section too near it to reach the top", async () => {

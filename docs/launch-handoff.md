@@ -33,7 +33,7 @@ Each of the six pages is the live page's own markup and stylesheet, frozen, with
 
 ## Findings
 
-- **The display serif needs a licence or a substitute.** Blux served `lstb` from its own Adobe Fonts kit. Its name table identifies it as **FreightText Pro Medium**, a commercial face. We hold no licence to self-host it. The rebuild uses **Newsreader** (SIL Open Font License, self-hosted) in its place at 93.4% size, so lines break close to where they do on live. The difference is visible in the serif headings. The options are the operator's: buy a FreightText web licence and self-host it, keep Newsreader, or pick another open face. The Montserrat the rest of the site uses is open-licensed and self-hosted.
+- **The headline serif is FreightText Pro Medium**, the face Blux served as `lstb`. It comes from Reddoor's own Adobe Fonts kit `noj4tji`, which the operator added it to on 12-17, so no licence question is open. It replaced a self-hosted Newsreader substitute (#9). The Montserrat the rest of the site uses is open-licensed and self-hosted.
 - **The map works now.** The rebuild draws `/burbank`'s map with MapLibre and OpenFreeMap tiles: no key, no Google account.
 - **Analytics.** The rebuild ships no analytics. A GA4 property is a launch decision (runbook step 7).
 - **`/privacy` has the starter's chrome, not the site's.** It shows a logo and a footer link, but no site nav, so a visitor who lands there directly has no menu back into the site (review round 2). A frozen page carries its own nav; `/privacy` is the starter's route. Not changed in the rebuild.
