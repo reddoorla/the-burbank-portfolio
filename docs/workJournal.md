@@ -956,3 +956,12 @@ The half-a-screen test had moved the page without moving `scrollY`, which is the
 `linkDataLinks` lost a regex that could reject nothing and a `section` branch that matched nothing (#11). The handoff doc no longer says the headline serif is a Newsreader substitute with an open licence question (#12).
 
 `glide.ts` is shared by hand with the Pointe, the Pinnacle and the Tower; they do not have this change.
+
+## 2026-12-30: `@reddoorla/maintenance` 0.122.0 to 0.127.0 (`fix/tools-0.127-and-slider-height`)
+
+0.127.0 puts a time limit on the Prismic read behind a contact form's reply
+wording, so a hung read can no longer lose a message. No form here calls
+`src/lib/server/reply-copy.ts` today, so nothing was at risk; it now passes the
+read's `params` on, as the starters do, so the first form that does is safe, and
+its new test holds that. The built pages are the same as before the bump
+(6 of 6, ignoring hashes).
