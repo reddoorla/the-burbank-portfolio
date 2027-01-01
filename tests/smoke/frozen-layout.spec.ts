@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 // The frozen pages' repairs to live's layout, checked as rendered
 // (src/lib/frozen-page/enhance.ts FROZEN_ENHANCE_CSS and FrozenPage.svelte;
@@ -233,18 +233,23 @@ test("the mobile menu opens where live's does: close button at the top, live's l
   }
 });
 
+// What could show focus on a button: a visible outline, or a shadow. Compared
+// with the button at rest, so a shadow it always wears does not count.
+const ring = (button: Locator) =>
+  button.evaluate((el) => {
+    const { outlineStyle, outlineWidth, boxShadow } = getComputedStyle(el);
+    const outlined = outlineStyle !== "none" && parseFloat(outlineWidth) > 0;
+    return `${outlined ? outlineWidth : "none"} / ${boxShadow}`;
+  });
+
 test("keyboard focus shows on the slider arrows", { tag: "@smoke" }, async ({ page }) => {
   await open(page, "/amenities", 1280);
+  const arrow = page.locator("#page-block-7-right");
+  const atRest = await ring(arrow);
   await page.locator("#page-block-7-left").focus();
   await page.keyboard.press("Tab");
-  await expect(page.locator("#page-block-7-right")).toBeFocused();
-  // An outline or a ring drawn as a shadow: either shows where focus is.
-  const ringed = () =>
-    page.evaluate(() => {
-      const { outlineStyle, outlineWidth, boxShadow } = getComputedStyle(document.activeElement!);
-      return (outlineStyle !== "none" && parseFloat(outlineWidth) > 0) || boxShadow !== "none";
-    });
-  await expect.poll(ringed).toBe(true);
+  await expect(arrow).toBeFocused();
+  await expect.poll(() => ring(arrow)).not.toBe(atRest);
 });
 
 test("the slider arrows' focus ring is live's outline and the repair's ring", async ({ page }) => {
