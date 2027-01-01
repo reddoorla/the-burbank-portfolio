@@ -17,12 +17,14 @@
 //   card in a 375×562 box paints 843px). The aspect is the content's, the
 //   Prismic image's own dimensions, so an editor's new picture of another
 //   shape is sized for its own shape;
-// - the URL in the markup asks for twice the widest painted width above 900px,
+// - the URL in the markup asks for twice the widest painted width from 901
+//   to 1440px,
 //   and a stylesheet overrides it under each narrower tier, at twice that
 //   tier's widest painted width;
 // - above 1440px the boxes keep growing, so a stylesheet rule asks for more
-//   there, up to the 2560px screens it was measured on (#11). The markup's own
-//   width stays what a 1440px screen needs;
+//   there, up to the 2560px screens it was measured on (#11), and only on a
+//   screen with more than one device pixel per CSS pixel: at 1x the markup's
+//   width, twice what a 1440px screen paints, already covers 2560;
 // - no request exceeds the image's own width: an image CDN upscales past the
 //   original rather than refusing.
 //

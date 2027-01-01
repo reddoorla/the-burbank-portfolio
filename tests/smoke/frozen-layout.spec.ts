@@ -111,8 +111,17 @@ for (const path of PAGES) {
 
 test("the pages' own web font arrives", { tag: "@smoke" }, async ({ page }) => {
   await open(page, "/properties", 1280);
+  // The menu's own family, so that the serif Adobe serves cannot pass for it.
   await expect
-    .poll(() => page.evaluate(() => [...document.fonts].some((f) => f.status === "loaded")))
+    .poll(() =>
+      page.evaluate(() => {
+        const name = (family: string) => family.split(",")[0]!.trim().replace(/["']/g, "");
+        const own = name(
+          getComputedStyle(document.querySelector("nav .navigation0ullia")!).fontFamily,
+        );
+        return [...document.fonts].some((f) => name(f.family) === own && f.status === "loaded");
+      }),
+    )
     .toBe(true);
 });
 
@@ -229,12 +238,13 @@ test("keyboard focus shows on the slider arrows", { tag: "@smoke" }, async ({ pa
   await page.locator("#page-block-7-left").focus();
   await page.keyboard.press("Tab");
   await expect(page.locator("#page-block-7-right")).toBeFocused();
-  const outlined = () =>
+  // An outline or a ring drawn as a shadow: either shows where focus is.
+  const ringed = () =>
     page.evaluate(() => {
-      const { outlineStyle, outlineWidth } = getComputedStyle(document.activeElement!);
-      return outlineStyle !== "none" && parseFloat(outlineWidth) > 0;
+      const { outlineStyle, outlineWidth, boxShadow } = getComputedStyle(document.activeElement!);
+      return (outlineStyle !== "none" && parseFloat(outlineWidth) > 0) || boxShadow !== "none";
     });
-  await expect.poll(outlined).toBe(true);
+  await expect.poll(ringed).toBe(true);
 });
 
 test("the slider arrows' focus ring is live's outline and the repair's ring", async ({ page }) => {
@@ -309,12 +319,14 @@ const SLIDERS: Record<string, string[]> = {
 
 for (const [path, ids] of Object.entries(SLIDERS)) {
   test(
-    `${path}: every slider steps through its slides and back to the first`,
+    `${path}: every slider steps through its slides and back to the first, at one height`,
     { tag: "@smoke" },
     async ({ page }) => {
-      for (const width of [390, 1280]) {
+      for (const width of [390, 900, 1280]) {
         await open(page, path, width);
         for (const id of ids) {
+          const height = () =>
+            page.evaluate((id) => document.getElementById(id)!.getBoundingClientRect().height, id);
           const shown = () =>
             page.evaluate(
               (id) =>
@@ -329,8 +341,14 @@ for (const [path, ids] of Object.entries(SLIDERS)) {
           );
           const n = await page.locator(`#${id} .caslider`).evaluate((el) => el.children.length);
           expect(n, `slides in ${id}`).toBeGreaterThan(1);
+          const first = await height();
           for (let i = 0; i < n; i++) {
             await expect.poll(shown, `${id} at ${width}px`).toEqual([i]);
+            // Else the page below the slider jumps on each click.
+            expect(
+              Math.abs((await height()) - first),
+              `${id} at ${width}px, height at slide ${i}`,
+            ).toBeLessThanOrEqual(1);
             await page.locator(`#${id}-right`).dispatchEvent("click");
           }
           await expect.poll(shown, `${id} at ${width}px, back to the first`).toEqual([0]);
@@ -339,51 +357,41 @@ for (const [path, ids] of Object.entries(SLIDERS)) {
     },
   );
 
-  test(`${path}: every slider keeps one height, whichever slide shows, and its no-JS height`, async ({
-    browser,
-  }) => {
-    for (const width of [390, 900]) {
-      const heights = async (javaScriptEnabled: boolean) => {
-        const context = await browser.newContext({
-          viewport: { width, height: 900 },
-          javaScriptEnabled,
-        });
-        const page = await context.newPage();
-        await page.goto(path);
-        const out: Record<string, number[]> = {};
-        for (const id of ids) {
-          const box = () =>
-            page.evaluate((id) => document.getElementById(id)!.getBoundingClientRect().height, id);
-          out[id] = [await box()];
-          if (javaScriptEnabled) {
-            const n = await page.evaluate(
-              (id) => document.getElementById(id)!.querySelector(".caslider")!.children.length,
-              id,
-            );
-            for (let i = 1; i < n; i++) {
-              await page.locator(`#${id}-right`).dispatchEvent("click");
-              await page.waitForTimeout(700);
-              out[id]!.push(await box());
-            }
-          }
-        }
-        await context.close();
-        return out;
-      };
-      const withJs = await heights(true);
-      const without = await heights(false);
-      for (const id of ids) {
-        const hs = withJs[id]!;
-        // Within a pixel (sub-pixel layout). Live holds one height on all of
-        // them (measured 12-15 at 390, 900 and 1280).
-        expect(Math.max(...hs) - Math.min(...hs), `${id} at ${width}px`).toBeLessThanOrEqual(1);
-        expect(
-          Math.abs(hs[0]! - without[id]![0]!),
-          `${id} at ${width}px, JS against none`,
-        ).toBeLessThan(1);
+  test(
+    `${path}: every slider is as tall without scripts, so nothing jumps when they start`,
+    { tag: "@smoke" },
+    async ({ browser }) => {
+      for (const width of [390, 900]) {
+        const heights = async (javaScriptEnabled: boolean) => {
+          const context = await browser.newContext({
+            viewport: { width, height: 900 },
+            javaScriptEnabled,
+          });
+          const page = await context.newPage();
+          await page.goto(path);
+          if (javaScriptEnabled)
+            for (const id of ids)
+              await expect(page.locator(`#${id} .caslider`)).toHaveAttribute(
+                "aria-roledescription",
+                "carousel",
+              );
+          const out = await page.evaluate(
+            (ids) => ids.map((id) => document.getElementById(id)!.getBoundingClientRect().height),
+            ids,
+          );
+          await context.close();
+          return out;
+        };
+        const [withJs, without] = await Promise.all([heights(true), heights(false)]);
+        ids.forEach((id, i) =>
+          expect(
+            Math.abs(withJs[i]! - without[i]!),
+            `${id} at ${width}px, JS against none`,
+          ).toBeLessThan(1),
+        );
       }
-    }
-  });
+    },
+  );
 }
 
 test("the menu follows a reader down the page", { tag: "@smoke" }, async ({ page }) => {
@@ -467,7 +475,7 @@ const MASONRY: Record<number, [number, [number, number, number][]]> = {
 };
 
 test(
-  "/properties: the property cards fit the screen and none covers another",
+  "/properties: the property cards fit the screen, hold their text, and none covers another",
   { tag: "@smoke" },
   async ({ browser }) => {
     for (const javaScriptEnabled of [true, false]) {
@@ -478,12 +486,32 @@ test(
         });
         const page = await context.newPage();
         await page.goto("/properties");
+        // The scripts lay the cards out again, so judge them once those ran.
+        if (javaScriptEnabled)
+          await expect(page.locator("#page-block-8 .caslider")).toHaveAttribute(
+            "aria-roledescription",
+            "carousel",
+          );
         const faults = () =>
           page.evaluate(() => {
-            const cards = [...document.querySelectorAll("#page-block-5 .cagrid > *")].map((el) =>
-              el.getBoundingClientRect(),
-            );
+            const els = [...document.querySelectorAll("#page-block-5 .cagrid > *")];
+            const cards = els.map((el) => el.getBoundingClientRect());
             const out = cards.length > 1 ? [] : ["no cards"];
+            els.forEach((el, i) => {
+              const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+              const range = document.createRange();
+              for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+                if (!n.textContent!.trim()) continue;
+                range.selectNodeContents(n);
+                const t = range.getBoundingClientRect();
+                const c = cards[i]!;
+                if (
+                  t.width &&
+                  (t.left < c.left - 1 || t.right > c.right + 1 || t.bottom > c.bottom + 1)
+                )
+                  out.push(`card ${i} cuts off "${n.textContent!.trim().slice(0, 30)}"`);
+              }
+            });
             cards.forEach((a, i) => {
               if (!a.width || !a.height || a.left < 0 || a.right > window.innerWidth + 1)
                 out.push(`card ${i} is off the screen`);

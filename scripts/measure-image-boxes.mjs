@@ -163,10 +163,15 @@ function measure() {
 
 // Name pages after the address to measure only those.
 const only = process.argv.slice(3);
-const uids = readdirSync(dir)
+const all = readdirSync(dir)
   .filter((f) => f.endsWith(".image-boxes.json"))
-  .map((f) => f.slice(0, -".image-boxes.json".length))
-  .filter((uid) => !only.length || only.includes(uid));
+  .map((f) => f.slice(0, -".image-boxes.json".length));
+const unknown = only.filter((uid) => !all.includes(uid));
+if (unknown.length) {
+  console.error(`No such page: ${unknown.join(", ")}. The pages are ${all.join(", ")}.`);
+  process.exit(1);
+}
+const uids = only.length ? only : all;
 
 const browser = await chromium.launch();
 try {
