@@ -5,6 +5,9 @@ import { expect, test, type Page } from "@playwright/test";
 // matching/LEDGER.md has each one's measurement against live). Each assertion
 // is the visible outcome, not a rule's text, so a rule that is present but
 // outranked still fails.
+//
+// The tests that hold live's own numbers (an offset, a weight, a colour) are
+// untagged: they were written to match live, and a design change may move them.
 
 const PAGES = ["/", "/properties", "/amenities", "/burbank", "/3800-alameda", "/central-park"];
 
@@ -14,37 +17,43 @@ async function open(page: Page, path: string, width: number) {
 }
 
 for (const path of PAGES) {
-  test(
-    `${path}: the starter's base styles stay off the page`,
-    { tag: "@smoke" },
-    async ({ page }) => {
-      await open(page, path, 1280);
-      const got = await page.evaluate(() => {
-        const html = getComputedStyle(document.documentElement);
-        const content = document.querySelector("#page-content")!.getBoundingClientRect();
-        return {
-          gutter: html.scrollbarGutter,
-          lineHeight: html.lineHeight,
-          // Live's page starts at the window's corner and is exactly its width.
-          content: [content.left, content.top + scrollY, content.width],
-          sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          // Tailwind's preflight, if it reached the template, zeroes list
-          // margins and gives every element a solid zero border; live keeps
-          // the browser's 16px and none (measured 12-15).
-          listMargin: getComputedStyle(document.querySelector("footer ul")!).marginTop,
-          border: getComputedStyle(document.querySelector("#page-content div")!).borderTopStyle,
-        };
-      });
-      expect(got).toEqual({
-        gutter: "auto",
-        lineHeight: "normal",
-        content: [0, 0, 1280],
-        sideways: 0,
-        listMargin: "16px",
-        border: "none",
-      });
-    },
-  );
+  test(`${path}: the starter's base styles stay off the page`, async ({ page }) => {
+    await open(page, path, 1280);
+    const got = await page.evaluate(() => {
+      const html = getComputedStyle(document.documentElement);
+      const content = document.querySelector("#page-content")!.getBoundingClientRect();
+      return {
+        gutter: html.scrollbarGutter,
+        lineHeight: html.lineHeight,
+        // Live's page starts at the window's corner and is exactly its width.
+        content: [content.left, content.top + scrollY, content.width],
+        sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        // Tailwind's preflight, if it reached the template, zeroes list
+        // margins and gives every element a solid zero border; live keeps
+        // the browser's 16px and none (measured 12-15).
+        listMargin: getComputedStyle(document.querySelector("footer ul")!).marginTop,
+        border: getComputedStyle(document.querySelector("#page-content div")!).borderTopStyle,
+      };
+    });
+    expect(got).toEqual({
+      gutter: "auto",
+      lineHeight: "normal",
+      content: [0, 0, 1280],
+      sideways: 0,
+      listMargin: "16px",
+      border: "none",
+    });
+  });
+
+  test(`${path}: the page never scrolls sideways`, { tag: "@smoke" }, async ({ page }) => {
+    for (const width of [390, 900, 1280]) {
+      await open(page, path, width);
+      const sideways = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(sideways, `${width}px`).toBe(0);
+    }
+  });
 
   test(`${path}: every inline SVG keeps its own shapes`, { tag: "@smoke" }, async ({ page }) => {
     // An SVG's presentation attributes are author style, so a revert that
@@ -100,104 +109,135 @@ for (const path of PAGES) {
   );
 }
 
-test(
-  "the frozen pages' body and nav text is Montserrat, self-hosted",
-  { tag: "@smoke" },
-  async ({ page }) => {
-    await open(page, "/properties", 1280);
-    await page.evaluate(() => document.fonts.ready);
-    const got = await page.evaluate(() => ({
-      loaded: [...document.fonts].some(
-        (f) => f.family.replace(/"/g, "") === "Montserrat" && f.status === "loaded",
-      ),
-      nav: getComputedStyle(document.querySelector("nav .navigation0ullia")!).fontFamily,
-    }));
-    expect(got.loaded).toBe(true);
-    expect(got.nav.replace(/"/g, "")).toMatch(/^Montserrat/);
-    const weights = await page.evaluate(() => {
-      // Whether a unicodeRange ("U+41, U+4??, U+0-7F") covers code point 0x41.
-      const coversA = (range: string) =>
-        range.split(",").some((part) => {
-          const p = part.trim().replace(/^U\+/i, "");
-          const [lo, hi] = p.includes("?")
-            ? [parseInt(p.replace(/\?/g, "0"), 16), parseInt(p.replace(/\?/g, "F"), 16)]
-            : p.includes("-")
-              ? p.split("-").map((h) => parseInt(h, 16))
-              : [parseInt(p, 16), parseInt(p, 16)];
-          return lo <= 0x41 && 0x41 <= hi;
-        });
-      return [...document.fonts]
-        .filter((f) => f.family.replace(/"/g, "") === "Montserrat" && coversA(f.unicodeRange))
-        .map((f) => f.weight);
-    });
-    // Live declares one face per weight (400, 500, 600) and none at 300, so its
-    // font-weight:300 rules render at 400. A single "300 600" range face would
-    // render them at 300 (LEDGER "[fix] Montserrat faces"). Each weight must
-    // have a face covering Latin capital A; a set of weights alone let a deleted
-    // latin face through (review round 2).
-    expect([...new Set(weights)].sort()).toEqual(["400", "500", "600"]);
-  },
-);
+test("the pages' own web font arrives", { tag: "@smoke" }, async ({ page }) => {
+  await open(page, "/properties", 1280);
+  await expect
+    .poll(() => page.evaluate(() => [...document.fonts].some((f) => f.status === "loaded")))
+    .toBe(true);
+});
+
+test("the frozen pages' body and nav text is Montserrat, self-hosted", async ({ page }) => {
+  await open(page, "/properties", 1280);
+  await page.evaluate(() => document.fonts.ready);
+  const got = await page.evaluate(() => ({
+    loaded: [...document.fonts].some(
+      (f) => f.family.replace(/"/g, "") === "Montserrat" && f.status === "loaded",
+    ),
+    nav: getComputedStyle(document.querySelector("nav .navigation0ullia")!).fontFamily,
+  }));
+  expect(got.loaded).toBe(true);
+  expect(got.nav.replace(/"/g, "")).toMatch(/^Montserrat/);
+  const weights = await page.evaluate(() => {
+    // Whether a unicodeRange ("U+41, U+4??, U+0-7F") covers code point 0x41.
+    const coversA = (range: string) =>
+      range.split(",").some((part) => {
+        const p = part.trim().replace(/^U\+/i, "");
+        const [lo, hi] = p.includes("?")
+          ? [parseInt(p.replace(/\?/g, "0"), 16), parseInt(p.replace(/\?/g, "F"), 16)]
+          : p.includes("-")
+            ? p.split("-").map((h) => parseInt(h, 16))
+            : [parseInt(p, 16), parseInt(p, 16)];
+        return lo <= 0x41 && 0x41 <= hi;
+      });
+    return [...document.fonts]
+      .filter((f) => f.family.replace(/"/g, "") === "Montserrat" && coversA(f.unicodeRange))
+      .map((f) => f.weight);
+  });
+  // Live declares one face per weight (400, 500, 600) and none at 300, so its
+  // font-weight:300 rules render at 400. A single "300 600" range face would
+  // render them at 300 (LEDGER "[fix] Montserrat faces"). Each weight must
+  // have a face covering Latin capital A; a set of weights alone let a deleted
+  // latin face through (review round 2).
+  expect([...new Set(weights)].sort()).toEqual(["400", "500", "600"]);
+});
 
 test(
-  "the mobile menu opens where live's does: close button at the top, live's links",
+  "the mobile menu opens, shows its links, and closes again",
   { tag: "@smoke" },
   async ({ page }) => {
     for (const width of [320, 390]) {
       await open(page, "/properties", width);
-      await page.locator("#navigation0-menuicon").check({ force: true });
-      // Measured on live at 320 and 390 (12-15): the button at the bar's top,
-      // the four links in Montserrat 400.
-      await expect
-        .poll(() =>
-          page.evaluate(() => ({
-            button: Math.round(
-              document.querySelector(".navigation0-menu")!.getBoundingClientRect().top,
-            ),
-            links: [...document.querySelectorAll<HTMLElement>(".navigation0h-d a.navigation0ullia")]
-              .filter((a) => a.textContent!.trim())
-              .map((a) => [a.textContent!.trim(), getComputedStyle(a).fontWeight]),
-          })),
-        )
-        .toEqual({
-          button: 10,
-          links: [
-            ["Properties", "400"],
-            ["Amenities", "400"],
-            ["Burbank", "400"],
-            ["Contact Us", "400"],
-          ],
-        });
-      // Live's links are full-width rows (its runtime swaps in the `-m` classes,
-      // display:block). Each link fills its li, and the li fits the viewport
-      // (live at 320: each link fills its row, 294px).
-      const rows = await page.evaluate(() =>
-        [...document.querySelectorAll<HTMLAnchorElement>(".navigation0h-d a.navigation0ullia")].map(
-          (a) => {
-            const box = a.getBoundingClientRect();
-            return {
-              link: box.width,
-              row: a.parentElement!.getBoundingClientRect().width,
-              left: box.left,
-              right: box.right,
-              vw: document.documentElement.clientWidth,
-            };
-          },
-        ),
-      );
-      for (const r of rows) {
-        // A closed menu measures 0 against a 0-wide row, so the width match
-        // alone passes; a visible link must be wider than half the viewport.
-        expect(r.link, `link visible at ${width}px`).toBeGreaterThan(r.vw / 2);
-        expect(Math.abs(r.link - r.row), `link width at ${width}px`).toBeLessThanOrEqual(1);
-        expect(r.left).toBeGreaterThanOrEqual(0);
-        expect(r.right).toBeLessThanOrEqual(r.vw);
-      }
+      const contact = page.locator("nav .navigation0h-d a", { hasText: "Contact Us" });
+      const button = page.locator('label[for="navigation0-menuicon"]');
+      await expect(contact).not.toBeInViewport();
+      await button.click();
+      await expect(contact).toBeInViewport({ ratio: 1 });
+      await button.click();
+      await expect(contact).not.toBeInViewport();
     }
   },
 );
 
+test("the mobile menu opens where live's does: close button at the top, live's links", async ({
+  page,
+}) => {
+  for (const width of [320, 390]) {
+    await open(page, "/properties", width);
+    await page.locator("#navigation0-menuicon").check({ force: true });
+    // Measured on live at 320 and 390 (12-15): the button at the bar's top,
+    // the four links in Montserrat 400.
+    await expect
+      .poll(() =>
+        page.evaluate(() => ({
+          button: Math.round(
+            document.querySelector(".navigation0-menu")!.getBoundingClientRect().top,
+          ),
+          links: [...document.querySelectorAll<HTMLElement>(".navigation0h-d a.navigation0ullia")]
+            .filter((a) => a.textContent!.trim())
+            .map((a) => [a.textContent!.trim(), getComputedStyle(a).fontWeight]),
+        })),
+      )
+      .toEqual({
+        button: 10,
+        links: [
+          ["Properties", "400"],
+          ["Amenities", "400"],
+          ["Burbank", "400"],
+          ["Contact Us", "400"],
+        ],
+      });
+    // Live's links are full-width rows (its runtime swaps in the `-m` classes,
+    // display:block). Each link fills its li, and the li fits the viewport
+    // (live at 320: each link fills its row, 294px).
+    const rows = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLAnchorElement>(".navigation0h-d a.navigation0ullia")].map(
+        (a) => {
+          const box = a.getBoundingClientRect();
+          return {
+            link: box.width,
+            row: a.parentElement!.getBoundingClientRect().width,
+            left: box.left,
+            right: box.right,
+            vw: document.documentElement.clientWidth,
+          };
+        },
+      ),
+    );
+    for (const r of rows) {
+      // A closed menu measures 0 against a 0-wide row, so the width match
+      // alone passes; a visible link must be wider than half the viewport.
+      expect(r.link, `link visible at ${width}px`).toBeGreaterThan(r.vw / 2);
+      expect(Math.abs(r.link - r.row), `link width at ${width}px`).toBeLessThanOrEqual(1);
+      expect(r.left).toBeGreaterThanOrEqual(0);
+      expect(r.right).toBeLessThanOrEqual(r.vw);
+    }
+  }
+});
+
 test("keyboard focus shows on the slider arrows", { tag: "@smoke" }, async ({ page }) => {
+  await open(page, "/amenities", 1280);
+  await page.locator("#page-block-7-left").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#page-block-7-right")).toBeFocused();
+  const outlined = () =>
+    page.evaluate(() => {
+      const { outlineStyle, outlineWidth } = getComputedStyle(document.activeElement!);
+      return outlineStyle !== "none" && parseFloat(outlineWidth) > 0;
+    });
+  await expect.poll(outlined).toBe(true);
+});
+
+test("the slider arrows' focus ring is live's outline and the repair's ring", async ({ page }) => {
   await open(page, "/amenities", 1280);
   await page.locator("#page-block-7-left").focus();
   await page.keyboard.press("Tab");
@@ -269,79 +309,111 @@ const SLIDERS: Record<string, string[]> = {
 
 for (const [path, ids] of Object.entries(SLIDERS)) {
   test(
-    `${path}: every slider keeps one height, whichever slide shows, and its no-JS height`,
+    `${path}: every slider steps through its slides and back to the first`,
     { tag: "@smoke" },
-    async ({ browser }) => {
-      for (const width of [390, 900]) {
-        const heights = async (javaScriptEnabled: boolean) => {
-          const context = await browser.newContext({
-            viewport: { width, height: 900 },
-            javaScriptEnabled,
-          });
-          const page = await context.newPage();
-          await page.goto(path);
-          const out: Record<string, number[]> = {};
-          for (const id of ids) {
-            const box = () =>
-              page.evaluate(
-                (id) => document.getElementById(id)!.getBoundingClientRect().height,
-                id,
-              );
-            out[id] = [await box()];
-            if (javaScriptEnabled) {
-              const n = await page.evaluate(
-                (id) => document.getElementById(id)!.querySelector(".caslider")!.children.length,
-                id,
-              );
-              for (let i = 1; i < n; i++) {
-                await page.locator(`#${id}-right`).dispatchEvent("click");
-                await page.waitForTimeout(700);
-                out[id]!.push(await box());
-              }
-            }
-          }
-          await context.close();
-          return out;
-        };
-        const withJs = await heights(true);
-        const without = await heights(false);
+    async ({ page }) => {
+      for (const width of [390, 1280]) {
+        await open(page, path, width);
         for (const id of ids) {
-          const hs = withJs[id]!;
-          // Within a pixel (sub-pixel layout). Live holds one height on all of
-          // them (measured 12-15 at 390, 900 and 1280).
-          expect(Math.max(...hs) - Math.min(...hs), `${id} at ${width}px`).toBeLessThanOrEqual(1);
-          expect(
-            Math.abs(hs[0]! - without[id]![0]!),
-            `${id} at ${width}px, JS against none`,
-          ).toBeLessThan(1);
+          const shown = () =>
+            page.evaluate(
+              (id) =>
+                [...document.getElementById(id)!.querySelector(".caslider")!.children]
+                  .map((el, i) => (getComputedStyle(el).display === "none" ? -1 : i))
+                  .filter((i) => i >= 0),
+              id,
+            );
+          await expect(page.locator(`#${id} .caslider`)).toHaveAttribute(
+            "aria-roledescription",
+            "carousel",
+          );
+          const n = await page.locator(`#${id} .caslider`).evaluate((el) => el.children.length);
+          expect(n, `slides in ${id}`).toBeGreaterThan(1);
+          for (let i = 0; i < n; i++) {
+            await expect.poll(shown, `${id} at ${width}px`).toEqual([i]);
+            await page.locator(`#${id}-right`).dispatchEvent("click");
+          }
+          await expect.poll(shown, `${id} at ${width}px, back to the first`).toEqual([0]);
         }
       }
     },
   );
+
+  test(`${path}: every slider keeps one height, whichever slide shows, and its no-JS height`, async ({
+    browser,
+  }) => {
+    for (const width of [390, 900]) {
+      const heights = async (javaScriptEnabled: boolean) => {
+        const context = await browser.newContext({
+          viewport: { width, height: 900 },
+          javaScriptEnabled,
+        });
+        const page = await context.newPage();
+        await page.goto(path);
+        const out: Record<string, number[]> = {};
+        for (const id of ids) {
+          const box = () =>
+            page.evaluate((id) => document.getElementById(id)!.getBoundingClientRect().height, id);
+          out[id] = [await box()];
+          if (javaScriptEnabled) {
+            const n = await page.evaluate(
+              (id) => document.getElementById(id)!.querySelector(".caslider")!.children.length,
+              id,
+            );
+            for (let i = 1; i < n; i++) {
+              await page.locator(`#${id}-right`).dispatchEvent("click");
+              await page.waitForTimeout(700);
+              out[id]!.push(await box());
+            }
+          }
+        }
+        await context.close();
+        return out;
+      };
+      const withJs = await heights(true);
+      const without = await heights(false);
+      for (const id of ids) {
+        const hs = withJs[id]!;
+        // Within a pixel (sub-pixel layout). Live holds one height on all of
+        // them (measured 12-15 at 390, 900 and 1280).
+        expect(Math.max(...hs) - Math.min(...hs), `${id} at ${width}px`).toBeLessThanOrEqual(1);
+        expect(
+          Math.abs(hs[0]! - without[id]![0]!),
+          `${id} at ${width}px, JS against none`,
+        ).toBeLessThan(1);
+      }
+    }
+  });
 }
 
-test(
-  "the nav pins past 600px, and on the splash stays hidden until then",
-  { tag: "@smoke" },
-  async ({ page }) => {
-    const state = () =>
-      page.evaluate(() => {
-        const nav = document.querySelector<HTMLElement>('nav[data-type^="sticky"]')!;
-        return [getComputedStyle(nav).position, getComputedStyle(nav).opacity];
-      });
-    for (const [path, hiddenAtTop] of [
-      ["/", true],
-      ["/properties", false],
-    ] as const) {
-      await open(page, path, 1280);
-      await expect.poll(state, path).toEqual(["absolute", hiddenAtTop ? "0" : "1"]);
-      await page.evaluate(() => window.scrollTo(0, 601));
-      await expect.poll(state, path).toEqual(["fixed", "1"]);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await expect.poll(state, path).toEqual(["absolute", hiddenAtTop ? "0" : "1"]);
-    }
-  },
-);
+test("the menu follows a reader down the page", { tag: "@smoke" }, async ({ page }) => {
+  for (const path of ["/", "/properties"]) {
+    await open(page, path, 1280);
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    const contact = page.locator("nav .navigation0h-d a", { hasText: "Contact Us" });
+    await expect(contact, path).toBeInViewport();
+    await expect(page.locator('nav[data-type^="sticky"]'), path).not.toHaveCSS("opacity", "0");
+  }
+});
+
+test("the nav pins past 600px, and on the splash stays hidden until then", async ({ page }) => {
+  const state = () =>
+    page.evaluate(() => {
+      const nav = document.querySelector<HTMLElement>('nav[data-type^="sticky"]')!;
+      return [getComputedStyle(nav).position, getComputedStyle(nav).opacity];
+    });
+  for (const [path, hiddenAtTop] of [
+    ["/", true],
+    ["/properties", false],
+  ] as const) {
+    await open(page, path, 1280);
+    await expect.poll(state, path).toEqual(["absolute", hiddenAtTop ? "0" : "1"]);
+    await page.evaluate(() => window.scrollTo(0, 601));
+    await expect.poll(state, path).toEqual(["fixed", "1"]);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(state, path).toEqual(["absolute", hiddenAtTop ? "0" : "1"]);
+  }
+});
 
 test(
   "Contact Us lands on the leasing contacts without JS",
@@ -395,38 +467,72 @@ const MASONRY: Record<number, [number, [number, number, number][]]> = {
 };
 
 test(
-  "/properties: the property cards take live's layout at 390, 900 and 1440, and a phone's without JS",
+  "/properties: the property cards fit the screen and none covers another",
   { tag: "@smoke" },
   async ({ browser }) => {
-    const layout = async (width: number, javaScriptEnabled: boolean) => {
-      const context = await browser.newContext({
-        viewport: { width, height: 900 },
-        javaScriptEnabled,
-      });
-      const page = await context.newPage();
-      await page.goto("/properties");
-      if (javaScriptEnabled) await page.waitForTimeout(400);
-      const out = await page.evaluate(() => {
-        const g = document.querySelector<HTMLElement>("#page-block-5 .cagrid")!;
-        const gr = g.getBoundingClientRect();
-        return [
-          Math.round(gr.height),
-          [...g.children].map((c) => {
-            const b = c.getBoundingClientRect();
-            return [Math.round(b.left - gr.left), Math.round(b.top - gr.top), Math.round(b.width)];
-          }),
-        ];
-      });
-      await context.close();
-      return out;
-    };
-    for (const [width, want] of Object.entries(MASONRY)) {
-      expect(await layout(+width, true), `at ${width}px`).toEqual(want);
+    for (const javaScriptEnabled of [true, false]) {
+      for (const width of javaScriptEnabled ? [390, 900, 1440] : [390]) {
+        const context = await browser.newContext({
+          viewport: { width, height: 900 },
+          javaScriptEnabled,
+        });
+        const page = await context.newPage();
+        await page.goto("/properties");
+        const faults = () =>
+          page.evaluate(() => {
+            const cards = [...document.querySelectorAll("#page-block-5 .cagrid > *")].map((el) =>
+              el.getBoundingClientRect(),
+            );
+            const out = cards.length > 1 ? [] : ["no cards"];
+            cards.forEach((a, i) => {
+              if (!a.width || !a.height || a.left < 0 || a.right > window.innerWidth + 1)
+                out.push(`card ${i} is off the screen`);
+              cards.slice(i + 1).forEach((b, j) => {
+                const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                const down = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                if (across > 1 && down > 1) out.push(`card ${i} covers card ${i + 1 + j}`);
+              });
+            });
+            return out;
+          });
+        await expect.poll(faults, `${width}px, scripts ${javaScriptEnabled}`).toEqual([]);
+        await context.close();
+      }
     }
-    // No script yet on a phone: the same single column, so nothing shifts.
-    expect(await layout(390, false), "at 390px without JS").toEqual(MASONRY[390]);
   },
 );
+
+test("/properties: the property cards take live's layout at 390, 900 and 1440, and a phone's without JS", async ({
+  browser,
+}) => {
+  const layout = async (width: number, javaScriptEnabled: boolean) => {
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      javaScriptEnabled,
+    });
+    const page = await context.newPage();
+    await page.goto("/properties");
+    if (javaScriptEnabled) await page.waitForTimeout(400);
+    const out = await page.evaluate(() => {
+      const g = document.querySelector<HTMLElement>("#page-block-5 .cagrid")!;
+      const gr = g.getBoundingClientRect();
+      return [
+        Math.round(gr.height),
+        [...g.children].map((c) => {
+          const b = c.getBoundingClientRect();
+          return [Math.round(b.left - gr.left), Math.round(b.top - gr.top), Math.round(b.width)];
+        }),
+      ];
+    });
+    await context.close();
+    return out;
+  };
+  for (const [width, want] of Object.entries(MASONRY)) {
+    expect(await layout(+width, true), `at ${width}px`).toEqual(want);
+  }
+  // No script yet on a phone: the same single column, so nothing shifts.
+  expect(await layout(390, false), "at 390px without JS").toEqual(MASONRY[390]);
+});
 
 // The splash logo on `/` swaps by its own width, as live's media loader does
 // (`data-swaps="700,500"`). Measured on live 12-15: the stacked cut at 390 and
@@ -440,7 +546,23 @@ const LOGO: [number, string, string][] = [
   [1440, "b9524c8e", "18.75%"],
 ];
 
-test("the splash logo takes live's cut at each width", { tag: "@smoke" }, async ({ page }) => {
+test("the splash logo shows a picture at each width", { tag: "@smoke" }, async ({ page }) => {
+  for (const width of [390, 720, 1440]) {
+    await open(page, "/", width);
+    const logo = page.locator("[data-rd-swap]");
+    await expect(logo).toBeVisible();
+    const drawn = await logo.evaluate(async (el) => {
+      const url = getComputedStyle(el).backgroundImage.match(/url\("(.+?)"\)/)?.[1];
+      const img = new Image();
+      img.src = url ?? "";
+      await img.decode().catch(() => {});
+      return img.naturalWidth > 0;
+    });
+    expect(drawn, `logo at ${width}px`).toBe(true);
+  }
+});
+
+test("the splash logo takes live's cut at each width", async ({ page }) => {
   for (const [width, file, ratio] of LOGO) {
     await open(page, "/", width);
     const got = await page.evaluate(() => {
