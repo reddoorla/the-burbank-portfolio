@@ -62,7 +62,7 @@ source. It is the fastest way to recognise what a thing does.
 | [`frozen-map.ts`](../src/lib/frozen-page/frozen-map.ts) | `MAP_MOUNT_ID`, `MAP_HIGHLIGHT`, `MAP_LABEL`, `mapChips`, `mapPanels`, `selectTab`, `hydrateFrozenMap` | — | The frozen page's Burbank map, drawn with MapLibre |
 | [`frozen-page-doc.ts`](../src/lib/frozen-page/frozen-page-doc.ts) | `FROZEN_PAGE_TYPE`, `getFrozenPageDoc` | 3 |  |
 | [`glide.ts`](../src/lib/frozen-page/glide.ts) | `GLIDE_CLASS`, `glideOnceLoaded` | 14 | A link opened straight to a section lands on it, and the glide on in-page links waits until it has |
-| [`image-size.ts`](../src/lib/frozen-page/image-size.ts) | `DPR`, `TIERS`, `WIDE_MIN`, `LINE_ART_WHOLE`, `SIZED_ATTR`, `resizable`, `withWidth`, `painted`, `slotWidths` | 21 | Ask Prismic's image CDN for the width a frozen page paints, not the original |
+| [`image-size.ts`](../src/lib/frozen-page/image-size.ts) | `DPR`, `TIERS`, `WIDE_MIN`, `WIDE_QUERY`, `LINE_ART_WHOLE`, `SIZED_ATTR`, `resizable`, `withWidth`, `painted`, `slotWidths` | 21 | Ask Prismic's image CDN for the width a frozen page paints, not the original |
 | [`load.ts`](../src/lib/frozen-page/load.ts) | `DECORATIVE_SLOTS`, `buildFrozenData`, `resolveFrozen` | 9 |  |
 | [`map-config.ts`](../src/lib/frozen-page/map-config.ts) | `MAP_STYLE_URL`, `LAYER_BASE`, `MAP_TABS`, `ALL_LAYERS`, `layersFor`, `highlightNames`, `highlightPaint`, `fallbackStyle`, `PORTFOLIO_BOUNDS`, `MAP_PAINT_TOKENS`, `mapPaint` | — |  |
 | [`masonry.ts`](../src/lib/frozen-page/masonry.ts) | `MASONRY`, `layoutMasonry`, `hydrateMasonry` | 6 | Live's masonry grid, re-laid out at every width as live's runtime does |
