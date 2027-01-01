@@ -956,3 +956,26 @@ The half-a-screen test had moved the page without moving `scrollY`, which is the
 `linkDataLinks` lost a regex that could reject nothing and a `section` branch that matched nothing (#11). The handoff doc no longer says the headline serif is a Newsreader substitute with an open licence question (#12).
 
 `glide.ts` is shared by hand with the Pointe, the Pinnacle and the Tower; they do not have this change.
+
+## 2026-12-30: `@reddoorla/maintenance` 0.122.0 to 0.127.0 (`fix/tools-0.127-and-slider-height`)
+
+0.127.0 puts a time limit on the Prismic read behind a contact form's reply
+wording, so a hung read can no longer lose a message. No form here calls
+`src/lib/server/reply-copy.ts` today, so nothing was at risk; it now passes the
+read's `params` on, as the starters do, so the first form that does is safe, and
+its new test holds that. The built pages are the same as before the bump
+(6 of 6, ignoring hashes).
+
+## 2027-01-01: Sharper photographs above 1440, and a gate without live's pixel values (`fix/wide-pictures`)
+
+**Photographs.** Every picture is a CSS background, sized from boxes measured at widths up to 1440, so a wider screen stretched a file cut for 1440. On live, at 1920 on a 2x screen, 5 of the 42 large pictures in view at load got 75% of the pixels they could use; none was soft at 1x. The Pinnacle's wide tier is ported: a box is also measured up to 2560, and where the picture paints wider there, a `min-width:1441px` rule asks for a bigger file, on screens denser than 1x. The review caught the first version charging 1x screens too, for files they cannot show: at 1x the markup's own width covers a screen to 2560, and only a wider one gets the bigger file. The markup's own width stays as it was, so at 390, 900, 1280 and 1440 no request changes on any of the six pages. At 1920, 16 pictures change on five pages (`/burbank` needs none).
+
+It costs weight, on those screens only. At 1920 and 2x: `/` 143 to 164 kB, `/3800-alameda` 754 to 1598, `/amenities` 810 to 2295, `/central-park` 1296 to 2397, `/properties` 3640 to 5780. The 810 looks low and may be load timing. Several originals are only 1920 wide, so no code can sharpen those further; a low ratio by itself is not a fault until it is compared with the original.
+
+`measure-image-boxes.mjs` measures the pages at the same time now, and takes page names to measure fewer. The older tiers came out identical on five pages. `/amenities` moved on two boxes by about one text line; a run alone gave the same numbers as the parallel one, and what changed on the page since December is not known.
+
+**The gate.** `frozen-layout.spec.ts` held live's measured design numbers under `@smoke`, so a deliberate design change would have blocked a merge. Those tests stay, untagged, in the scaffold suite, with the check that the starter's base styles stay off the page, which reads exact style values. What gates now is what a visitor would notice broken on any design: no sideways scroll, the web font arrives, the menu opens and closes, focus shows, the sliders step through and back at one height, the same as without scripts (the old height test slept 700ms a slide; these wait for the slide instead), the menu follows a reader down, property cards fit, hold their text and do not overlap, the splash logo shows. Each new or changed gate test was seen red against a build broken for it (17 of 17, and the six the review changed again).
+
+**The focus check was too easy, and is tighter now (2027-01-01).** The review of reddoorla/the-tower-burbank#47 found that it accepted any change of outline or shadow, so a white ring alone passed, and that vanishes on a light ground. It now waits for the transition to end and asks for a ring colour that stands out from white by 3:1. The menu test also asks that the close button stays in the top quarter of the screen. Both were broken on purpose and seen red.
+
+**vitest 4 to 5 (2027-01-01).** The same 97 files and 930 tests run and pass on 4.1.12 and 5.1.2, with no config or test change (reddoorla/reddoor-maintenance#1949).
